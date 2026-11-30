@@ -139,3 +139,9 @@ These are drawn for effect and are labeled in the tool where they appear: the ra
 - Below 560 px the periodic table scrolls sideways instead of shrinking its cells below reading size.
 - KaTeX stays, for the formula cards (as in the earlier lab).
 - The test scripts in `test/` need Playwright and a static server; they are not part of `npm run build`.
+- Sound is added for effect (space carries no sound), and the tool says so when sound is turned on. It is off by default.
+- With `prefers-reduced-motion`, the zooms between scales and the star's change of size happen at once instead of sweeping; the supernova gets a dim fade instead of a flash.
+- If the graphics check cannot collect 90 frames within its time limit, it judges the device on the frames it did get (at least 15), so a weak device lands on Low instead of staying on Medium.
+- Every font the page can use is preloaded, so nothing is requested after the page has loaded.
+- The origin colors are lighter than a first draft so the dark symbols in colored cells keep at least 4.5:1 contrast, even on a pattern stripe.
+- The cutaway's layer names sit in a column beside the star with leader lines to each layer.
