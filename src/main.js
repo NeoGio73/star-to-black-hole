@@ -97,7 +97,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function measure(n) {
   frameTimes.length = 0; benchmarking = true;
   const t0 = performance.now();
-  while (frameTimes.length < n) { if (performance.now() - t0 > BENCH.timeout) { benchmarking = false; return null; } await sleep(50); }
+  while (frameTimes.length < n) {
+    if (performance.now() - t0 > BENCH.timeout) {
+      // a slow device: judge it on the frames it managed, if there are enough of them
+      benchmarking = false;
+      if (frameTimes.length < 15) return null;
+      break;
+    }
+    await sleep(50);
+  }
   benchmarking = false;
   const s = [...frameTimes].sort((a, b) => a - b);
   return s[Math.floor(s.length * 0.5)] * 0.5 + (s.reduce((a, b) => a + b, 0) / s.length) * 0.5;
