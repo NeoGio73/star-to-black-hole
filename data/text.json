@@ -1,0 +1,415 @@
+{
+  "_about": {
+    "status": "draft",
+    "source": "Written during the first build from the ideas in HANDOFF.md and the other data files. Not yet read by the owner or the physics reviewer.",
+    "what": "Every sentence of science text the tool shows: captions, cards, feedback, questions, the 3D-view description and the About box. Words in braces are filled in by the tool from the other data files (a value and its unit, or a name). Formulas are TeX for KaTeX and take no tokens."
+  },
+  "stages": {
+    "hydrogen": {
+      "name": "Hydrogen burning",
+      "short": "Hydrogen",
+      "remark": "This is by far the longest stage of the star's life."
+    },
+    "helium": {
+      "name": "Helium burning",
+      "short": "Helium",
+      "remark": "With no hydrogen left in the core, the core shrinks and heats until helium can fuse. The outer layers swell and cool: the star becomes a giant."
+    },
+    "carbon": {
+      "name": "Carbon burning",
+      "short": "Carbon",
+      "remark": "From here on each stage is shorter than the one before, by a wide margin."
+    },
+    "neon": {
+      "name": "Neon burning",
+      "short": "Neon",
+      "remark": "Neon burning begins when gamma rays in the hot core break neon nuclei apart."
+    },
+    "oxygen": {
+      "name": "Oxygen burning",
+      "short": "Oxygen",
+      "remark": "Each new fuel needs a hotter core than the one before."
+    },
+    "silicon": {
+      "name": "Silicon burning",
+      "short": "Silicon",
+      "remark": "This is the last fusion stage. It builds the iron group, and then the core has no fuel left."
+    }
+  },
+  "stage_caption": "{stage}. The core, at about {core_temperature}, fuses {fuel} into {products}.",
+  "stage_duration": "This stage lasts {duration}.",
+  "endings": {
+    "nebula": {
+      "name": "The outer layers drift away",
+      "short": "Nebula",
+      "captions": [
+        [
+          0,
+          "The core has run out of helium and never gets hot enough to burn carbon. The star's outer layers drift away into space as a glowing shell, a planetary nebula."
+        ],
+        [
+          0.55,
+          "What is left behind is the star's small, hot core."
+        ]
+      ]
+    },
+    "whitedwarf": {
+      "name": "White dwarf",
+      "short": "White dwarf",
+      "captions": [
+        [
+          0,
+          "The core that remains is a white dwarf: {remnant_mass} packed into a ball about {white_dwarf_radius} in radius."
+        ],
+        [
+          0.5,
+          "That is about the size of Earth, whose radius is {earth_radius}. The white dwarf no longer fuses anything; it cools slowly."
+        ]
+      ]
+    },
+    "collapse": {
+      "name": "The core collapses",
+      "short": "Collapse",
+      "captions": [
+        [
+          0,
+          "The core is now iron-group nuclei. Fusing them would absorb energy, so nothing is left to hold the core up against gravity."
+        ],
+        [
+          0.4,
+          "The core collapses. Electrons are forced into protons, turning them into neutrons and releasing neutrinos."
+        ]
+      ]
+    },
+    "supernova": {
+      "name": "Supernova",
+      "short": "Supernova",
+      "captions": [
+        [
+          0,
+          "The infalling layers rebound off the collapsed core and the star explodes as a supernova."
+        ],
+        [
+          0.4,
+          "Nickel-56 made in the explosion decays to cobalt-56 and then to iron-56. That decay keeps the expanding cloud glowing for months."
+        ]
+      ]
+    },
+    "neutronstar": {
+      "name": "Neutron star",
+      "short": "Neutron star",
+      "captions": [
+        [
+          0,
+          "Left behind is a neutron star: {remnant_mass} packed into a ball about {neutron_star_radius} in radius."
+        ],
+        [
+          0.5,
+          "It is made almost entirely of neutrons, the products of the electron capture in the collapsing core."
+        ]
+      ]
+    },
+    "blackhole": {
+      "name": "Black hole",
+      "short": "Black hole",
+      "captions": [
+        [
+          0,
+          "The collapsed core keeps collapsing. It becomes a black hole of {remnant_mass}: a region whose gravity is so strong that light cannot leave it."
+        ],
+        [
+          0.5,
+          "Its horizon radius is set by its mass. The black disc is an illustration: it bends the light of the stars behind it."
+        ]
+      ]
+    },
+    "beyond": {
+      "name": "Beyond iron",
+      "short": "Beyond iron",
+      "captions": [
+        [
+          0,
+          "Fusion stops at the iron group. Heavier elements are built another way: by neutron capture followed by beta decay."
+        ]
+      ]
+    },
+    "summary": {
+      "name": "What your star made",
+      "short": "Summary",
+      "captions": [
+        [
+          0,
+          "The run is over. The periodic table now shows what this star made, and what it could not."
+        ]
+      ]
+    }
+  },
+  "cards": {
+    "iron_limit": {
+      "title": "The iron-group limit",
+      "text": "Fusing nuclei heavier than the iron group absorbs energy instead of releasing it. The core is now made of iron-group nuclei, so it has no fuel left that releases energy, and nothing to hold it up against gravity."
+    },
+    "iron_chart": {
+      "title": "Reaction energies by stage",
+      "text": "Each bar is one equation from this star's stages, in the order they appear. Bars above the line release energy; bars below it absorb energy. Energies are per reaction, in MeV."
+    },
+    "pressure": {
+      "title": "Pressure against gravity",
+      "text": "Gravity pulls every layer of the star inward. The hot gas pushes outward. The ideal gas law, PV = nRT, says that for a fixed amount of gas in a fixed volume the pressure rises with the temperature: the hotter the core, the harder its gas pushes. While fusion keeps the core hot, the two balance.",
+      "after": "When a fuel runs out, the core cannot replace the energy it loses. Gravity squeezes it smaller, the squeezing heats it, and the hotter core can fuse the next fuel."
+    },
+    "pauli": {
+      "title": "What holds up a white dwarf",
+      "text": "A white dwarf no longer fuses anything, so hot gas does not hold it up. Electrons do. The Pauli exclusion principle says no two electrons can be in the same state, so they cannot all crowd into the lowest energy states. Squeezed this close together, they resist being pushed any closer.",
+      "after": "This electron pressure can hold up a core of at most {chandrasekhar_limit}. A heavier core collapses further."
+    },
+    "horizon": {
+      "title": "The horizon radius",
+      "text": "Nothing that crosses the horizon can come back out, not even light. Its radius depends only on the mass."
+    },
+    "clock": {
+      "title": "Clocks near a black hole",
+      "text": "Seen by a distant observer, a clock close to a black hole runs slow. The plot shows the rate of such a clock against its distance, in horizon radii. Nothing in this tool is placed near the horizon; the plot is for thinking about it."
+    },
+    "neutronstar": {
+      "title": "A neutron star",
+      "text": "The core that survives the explosion is made almost entirely of neutrons."
+    },
+    "lightcurve": {
+      "title": "Why the supernova keeps glowing",
+      "text": "Nickel-56 decays with a half-life of {ni56_half_life} to cobalt-56, which decays with a half-life of {co56_half_life} to stable iron-56. The energy of these decays heats the expanding cloud. The curve shows the heating from both decays together, on a log scale."
+    },
+    "beyond": {
+      "title": "How heavier elements are built",
+      "text": "A nucleus captures a neutron and becomes a heavier isotope of the same element. If that isotope is unstable, one of its neutrons can turn into a proton by beta decay: the mass number stays the same and the atomic number goes up by one, one place along the periodic table. Repeated many times, this builds elements such as gold."
+    },
+    "endothermic": "This step absorbs energy: the products have more mass than the nuclei that went in. The heat of the core drives it.",
+    "net": "A net equation adds up the steps above it. It has no blank: read it and check that it balances.",
+    "elements_note": "Count the protons and neutrons before and after."
+  },
+  "particles": {
+    "positron": {
+      "name": "positron",
+      "plural": "positrons",
+      "symbol": "e"
+    },
+    "electron": {
+      "name": "electron",
+      "plural": "electrons",
+      "symbol": "e",
+      "emitted_name": "beta particle",
+      "emitted_plural": "beta particles"
+    },
+    "neutrino": {
+      "name": "neutrino",
+      "plural": "neutrinos",
+      "symbol": "ν"
+    },
+    "antineutrino": {
+      "name": "antineutrino",
+      "plural": "antineutrinos",
+      "symbol": "ν̄"
+    },
+    "gamma": {
+      "name": "gamma ray",
+      "plural": "gamma rays",
+      "symbol": "γ"
+    },
+    "neutron": {
+      "name": "neutron",
+      "plural": "neutrons",
+      "symbol": "n"
+    }
+  },
+  "conversions": {
+    "positron": "Each positron given off means a proton turned into a neutron.",
+    "electron_emitted": "The beta particle given off means a neutron turned into a proton.",
+    "electron_captured": "Each electron captured turns a proton into a neutron."
+  },
+  "nuclear": {
+    "prompt_A": "Fill in the mass number of the missing nucleus.",
+    "prompt_Z": "Fill in the atomic number of the missing nucleus.",
+    "prompt_symbol": "Fill in the symbol of the missing nucleus.",
+    "wrong_A": "With {guess}, the mass numbers on the right add up to {right}, but on the left they add up to {left}. The two sums must be equal.",
+    "wrong_Z": "With {guess}, the atomic numbers on the right add up to {right}, but on the left they add up to {left}. The two sums must be equal. A positron counts as +1 and a beta particle as −1.",
+    "wrong_symbol": "{guess} is {name}, atomic number {z}. The missing nucleus has atomic number {needed}. Which element is that?",
+    "unknown_symbol": "“{guess}” is not an element symbol. Use the atomic number of the missing nucleus and the periodic table.",
+    "worked_A": "Mass numbers: the left adds up to {left}. On the right, the other terms add up to {others}, so the missing mass number is {left} − {others} = {answer}.",
+    "worked_Z": "Atomic numbers: the left adds up to {left}. On the right, the other terms add up to {others}, so the missing atomic number is {left} − {others} = {answer}.",
+    "worked_symbol": "The missing nucleus has atomic number {answer_z}. Element {answer_z} is {name}, symbol {answer}."
+  },
+  "elements": {
+    "question_protons": "How many protons does the new {nuclide} nucleus have?",
+    "question_neutrons": "How many neutrons does the new {nuclide} nucleus have?",
+    "hint_protons": "Count the protons on the left, then take away the protons in the other products. {conversion}",
+    "hint_neutrons": "The mass number is protons plus neutrons. Subtract the protons from the mass number.",
+    "worked_protons": "Protons on the left: {left}. Protons in the other products: {others}. {conversion} So the new nucleus has {answer} protons: it is {name}, atomic number {answer}.",
+    "worked_neutrons": "{nuclide} has mass number {a} and atomic number {z}, so it has {a} − {z} = {answer} neutrons.",
+    "right_protons": "Right: {answer} protons. That is the atomic number of {name}.",
+    "right_neutrons": "Right: {a} − {z} = {answer} neutrons."
+  },
+  "halflife": {
+    "intro": "Two questions about the decays that keep the supernova glowing.",
+    "questions": [
+      {
+        "id": "hl1",
+        "half_life": "ni56_half_life",
+        "nuclide": "nickel-56",
+        "half_lives": 2,
+        "ask": "fraction",
+        "text": "Nickel-56 has a half-life of {half_life}. What fraction of the nickel-56 made in the explosion is left after {time}?",
+        "why": "{time} is {n} half-lives. Half is left after each one, so the fraction left is (1/2) raised to the power {n}: {answer}."
+      },
+      {
+        "id": "hl2",
+        "half_life": "co56_half_life",
+        "nuclide": "cobalt-56",
+        "half_lives": 3,
+        "ask": "time",
+        "text": "Cobalt-56 has a half-life of {half_life}. How long does it take until one eighth of the cobalt-56 is left?",
+        "why": "One eighth is (1/2) × (1/2) × (1/2): three half-lives. 3 × {half_life} = {answer}."
+      }
+    ]
+  },
+  "origin_prompts": {
+    "intro": "Three questions to close. Answer each from the origin coloring of the periodic table.",
+    "questions": [
+      {
+        "id": "o1",
+        "element": "Ca",
+        "text": "Where did the calcium in your bones come from?"
+      },
+      {
+        "id": "o2",
+        "element": "Fe",
+        "text": "Where did the iron in your blood come from?"
+      },
+      {
+        "id": "o3",
+        "element": "Au",
+        "text": "Where did the gold in a ring come from?"
+      }
+    ],
+    "right": "Right. The origin data lists these sources for {name}, main source first: {sources}.",
+    "wrong": "Not this one. Turn on the origin coloring in the periodic table and find {name}."
+  },
+  "summary": {
+    "made": "Your star made these elements by fusion:",
+    "released": "Released or made when this star dies (the origin data lists “{category}” as one of their sources):",
+    "cannot": "It could not make these, which need a different source:",
+    "none_category": "Elements with no stable isotopes are left out of the lists above."
+  },
+  "periodic": {
+    "made_at": "Made by this star in {stage}.",
+    "released_at_end": "Released or made when this star dies.",
+    "not_made": "Not made by this star.",
+    "fuel_note": "This star starts with it as fuel."
+  },
+  "view": {
+    "star": "{like}, {stage}. The star appears {color} and its radius is about {radius}.",
+    "cutaway": "The cutaway shows the layers inside, from the outside in: {layers}. The thickness of the layers is not to scale.",
+    "nebula": "The outer layers drift away from the star as a glowing shell. The shell is an illustration, not to scale. In the middle is the star's small, hot core.",
+    "whitedwarf": "A small white dwarf, about {white_dwarf_radius} in radius, beside an outline of Earth for size.",
+    "collapse": "The star's core is collapsing.",
+    "supernova": "A bright flash and an expanding shell of gas: the supernova. The shell is an illustration, not to scale.",
+    "neutronstar": "A tiny, very hot neutron star, about {neutron_star_radius} in radius.",
+    "blackhole": "Illustration of a black hole: a black disc whose horizon radius is about {horizon_radius}. The stars behind it appear bent around it.",
+    "summary": "The star's remnant: {remnant}.",
+    "start": "A star like the Sun, shown for decoration while the graphics are checked.",
+    "zoom_out": "The view zoomed out by {factor}.",
+    "zoom_in": "The view zoomed in by {factor}.",
+    "not_to_scale": "Shell thickness not to scale",
+    "illustration": "Illustration",
+    "earth_label": "Earth, for size"
+  },
+  "colors": {
+    "_note": "Words for the star's color by surface temperature, used in the text description of the view. Lower bound of each band in kelvin.",
+    "bands": [
+      [
+        0,
+        "red"
+      ],
+      [
+        3700,
+        "orange-red"
+      ],
+      [
+        4500,
+        "orange"
+      ],
+      [
+        5300,
+        "yellow"
+      ],
+      [
+        6000,
+        "yellow-white"
+      ],
+      [
+        7500,
+        "white"
+      ],
+      [
+        10000,
+        "blue-white"
+      ],
+      [
+        25000,
+        "blue"
+      ]
+    ]
+  },
+  "energy": {
+    "intro": "Fusing hydrogen into helium against burning hydrogen with oxygen, gram for gram.",
+    "fusion_step1": "One helium-4 nucleus made from hydrogen releases {hydrogen_fusion_energy}.",
+    "fusion_step2": "Per mole of helium-4: multiply by the joules in one MeV and by Avogadro's number, then divide by 1000 J per kJ.",
+    "fusion_step3": "Per gram of hydrogen: one mole of helium-4 is made from {n} moles of hydrogen atoms.",
+    "burn_step1": "Burning hydrogen to liquid water releases {h2_combustion_molar}.",
+    "burn_step2": "Per gram of hydrogen: one mole of H₂ has a mass of {h2_molar_mass}.",
+    "ratio": "Divide the two energies per gram.",
+    "note": "The fusion energy comes from atomic masses, so it includes the energy from positron annihilation; the energy carried off by neutrinos is not subtracted."
+  },
+  "equation_energy": {
+    "title": "Energy of this step",
+    "mass_line": "Mass before − mass after",
+    "release": "This step releases energy.",
+    "absorb": "This step absorbs energy (the value is negative)."
+  },
+  "light": {
+    "intro": "A star's color tells its surface temperature, and its dark lines tell what it is made of.",
+    "wien": "Wien's law gives the wavelength at which a glowing body is brightest. A hotter surface is brightest at a shorter wavelength, toward the blue; a cooler one toward the red.",
+    "outside_visible": "That wavelength is outside the visible range ({visible_range}), so the color you see is set by the visible end of the spectrum nearest to it.",
+    "spectrum": "Each element in the star's outer layers absorbs light at its own wavelengths, leaving dark lines. Match each line to the element that made it, using the laboratory wavelengths in the table.",
+    "spectrum_note": "The lines drawn are the ones in the data, all at the same strength. A real spectrum of this star would show them at different strengths.",
+    "right": "Right: {element} absorbs at {nm}.",
+    "wrong": "Not {element}. Compare the wavelength of the line with the table."
+  },
+  "lightcurve": {
+    "x": "Days after the explosion",
+    "y": "Heating by radioactive decay (relative, log scale)",
+    "description": "Heating of the supernova cloud by the decay of nickel-56 and cobalt-56 over the first {days}. It falls quickly at first, while nickel-56 decays, then more slowly as cobalt-56 decays."
+  },
+  "clockplot": {
+    "x": "Distance from the black hole, in horizon radii (log scale)",
+    "y": "Clock rate seen from far away",
+    "description": "Clock rate against distance. The rate is zero at the horizon, rises steeply to about 0.71 at two horizon radii and is close to 1 far away."
+  },
+  "formulas": {
+    "q": "Q = \\left(m_{\\text{before}} - m_{\\text{after}}\\right)c^{2}",
+    "molar": "E_{\\text{per mol}} = Q \\times N_{A}",
+    "horizon": "r_{s} = \\dfrac{2GM}{c^{2}}",
+    "wien": "\\lambda_{\\max} = \\dfrac{b}{T}",
+    "ideal_gas": "PV = nRT \\quad\\Rightarrow\\quad P = \\dfrac{nRT}{V}",
+    "halflife": "\\dfrac{N}{N_{0}} = \\left(\\tfrac{1}{2}\\right)^{t/t_{1/2}}",
+    "clock": "\\dfrac{d\\tau}{dt} = \\sqrt{1 - \\dfrac{r_{s}}{r}}"
+  },
+  "about": [
+    "The stars, their stages, core temperatures and durations come from the data files. Many of these values are still marked “to verify”: they are typical textbook figures waiting for a check.",
+    "The 3D view is an illustration. The star's size and color follow the radius and surface temperature in the data; the thickness of the layers in the cutaway is not to scale, and the glowing shells at the end are drawn for effect.",
+    "Reaction energies are calculated from atomic masses. Atomic masses include the electrons, so the energies include the energy released when positrons meet electrons. The energy carried off by neutrinos is not subtracted.",
+    "Real silicon burning is a rearrangement in which gamma rays break some nuclei apart and the pieces are captured by others. The tool shows the net climb to nickel-56 as a ladder of helium-4 captures.",
+    "Whether a star of 25 solar masses leaves a black hole or a neutron star depends on the model. The reviewer will rule on it.",
+    "The black hole is an illustration. The bending of starlight around it is drawn simply, and nothing is placed near its horizon.",
+    "The origin of each element is draft data adapted from Jennifer Johnson's chart “Origin of the Elements in the Solar System” (CC BY-SA 4.0)."
+  ]
+}
