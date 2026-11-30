@@ -211,7 +211,7 @@
       },
       "reading": [
         "The products of fusion have slightly less mass than the nuclei that went in. The missing mass is not lost: it leaves as energy, by Einstein's E = mc\u00b2. Because c\u00b2, the speed of light squared, is so large, a tiny loss of mass releases a great deal of energy.",
-        "Making helium from hydrogen releases {hydrogen_fusion_per_mol_he}. Per gram of hydrogen, fusion releases {hydrogen_fusion_per_g_h}, while burning hydrogen in oxygen, a chemical reaction, releases {h2_combustion_per_g}. Gram for gram, fusion gives millions of times more energy than burning.",
+        "Making helium from hydrogen releases {hydrogen_fusion_per_mol_he}. Per gram of hydrogen, fusion releases {hydrogen_fusion_per_g_h}, while burning hydrogen in oxygen, a chemical reaction, releases {h2_combustion_per_g}. Gram for gram, fusion gives millions of times more energy than burning. These energies are worked out from atomic masses, so they include the energy released when positrons from fusion meet electrons.",
         "Not every step in a star releases energy. A few steps take energy in: their products have more mass than the nuclei that went in. They happen because the core is so hot that its particles carry the energy those steps need."
       ]
     },

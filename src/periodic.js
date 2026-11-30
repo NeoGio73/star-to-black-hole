@@ -5,13 +5,13 @@ import { ELEMENTS, ORIGIN, ORIGIN_BY_Z, BY_SYMBOL, T, fill, esc, UNVERIFIED, rev
 
 // Presentation only: a letter, a colour and a CSS pattern for each origin category.
 export const ORIGIN_STYLE = {
-  bigbang: { letter: 'B', color: '#5b8fd9', pattern: 'none' },
+  bigbang: { letter: 'B', color: '#74a3e8', pattern: 'none' },
   cosmicray: { letter: 'R', color: '#c9a227', pattern: 'dots' },
-  lowmass: { letter: 'L', color: '#d9773b', pattern: 'diag' },
-  massive: { letter: 'M', color: '#c94f6d', pattern: 'cross' },
+  lowmass: { letter: 'L', color: '#e48d55', pattern: 'diag' },
+  massive: { letter: 'M', color: '#e8879d', pattern: 'cross' },
   whitedwarf: { letter: 'W', color: '#8fc9e8', pattern: 'vert' },
-  merger: { letter: 'N', color: '#9b7fd9', pattern: 'rdiag' },
-  none: { letter: 'X', color: '#5c6670', pattern: 'horiz' },
+  merger: { letter: 'N', color: '#b19ae6', pattern: 'rdiag' },
+  none: { letter: 'X', color: '#9ea7ae', pattern: 'horiz' },
 };
 
 /** Row and column (1-based) in the 18-column table; the f-block sits in rows 9 and 10. */

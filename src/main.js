@@ -35,6 +35,11 @@ const progress = Object.assign({ elements: [], nuclear: [], genchem: [] }, store
 const savePrefs = () => store.set(PREFS, prefs);
 const saveProgress = () => store.set(PROGRESS, progress);
 
+// ---- fonts: load every face now, so nothing is fetched after load ----
+if (document.fonts && document.fonts.load) {
+  for (const f of ['400 16px "Barlow Semi Condensed"', '500 16px "Barlow Semi Condensed"', '600 16px "Barlow Semi Condensed"', '400 16px "IBM Plex Mono"', '500 16px "IBM Plex Mono"', '16px KaTeX_Main', 'italic 16px KaTeX_Math', '16px KaTeX_Size1', '16px KaTeX_Size2']) document.fonts.load(f).catch(() => {});
+}
+
 // ---- title ----
 document.title = CONFIG.title;
 for (const el of document.querySelectorAll('[data-title]')) el.textContent = CONFIG.title;

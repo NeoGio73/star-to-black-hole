@@ -151,7 +151,7 @@
     },
     "iron_chart": {
       "title": "Reaction energies by stage",
-      "text": "Each bar is one equation from this star's stages, in the order they appear. Bars above the line release energy; bars below it absorb energy. Energies are per reaction, in MeV."
+      "text": "Each bar is one equation from this star's stages, in the order they appear. Bars above the line release energy; bars below it absorb energy. Energies are per reaction, in MeV. Energies come from atomic masses, so they include the energy released when positrons meet electrons."
     },
     "pressure": {
       "title": "Pressure against gravity",
