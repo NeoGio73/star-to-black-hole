@@ -1,6 +1,8 @@
 # Review notes
 
-**Branch:** `claude/focused-allen-olkf6y`. The environment allowed only this working branch, so all of the build is on it; nothing has been merged into `main`, and no repository settings or hosting were changed.
+**Branch:** `claude/focused-allen-olkf6y`. The build is done on this working branch and reaches `main` through pull requests that the owner merges. The build changed no repository settings; the owner turned on GitHub Pages.
+
+**Decisions waiting for the owner** are gathered, with options and a recommendation for each, in `DECISIONS.md`.
 
 This file is for the owner and the physics reviewer. It lists every value that is still marked `to-verify` or `draft`, everything added to the data during the build, the text written during the build that the owner has not read yet, and the decisions the brief did not settle.
 

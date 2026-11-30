@@ -14,6 +14,12 @@ The title is set in `data/config.json` and nowhere else.
 
 Other parameters: `?star=m1|m15|m25` picks a star, `?tier=high|medium|low` picks a graphics setting and skips the check, `?review=1` turns on review marks.
 
+### Checking a real device
+
+Add `perf=1` to the address (for example https://neogio73.github.io/star-to-black-hole/?perf=1) to open the device check in the lower left corner. It shows the frame rate, the frame time, the graphics setting the start screen chose, how many pixels are drawn, the graphics chip and what the browser reports about the device. **Time each graphics setting** shows the same four views (a star cut open, a supernova, a planetary nebula and a black hole) in Low, Medium and High and gives the median time per frame of each, then puts the setting back. **Copy the report** copies all of it as text, to paste into an email. Nothing is sent anywhere.
+
+For a class set of devices, the useful figures are the setting Auto chose and the frame times in the table: below 33 ms (30 frames per second) the animation looks smooth.
+
 ### Links for a course page
 
 GitHub Pages publishes the `main` branch (Settings → Pages → deploy from `main`, root). The links are:
@@ -93,6 +99,7 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/tiers.mjs` checks the graphics check, each tier chosen by hand and reduced motion; `node test/nowebgl.mjs` checks the message without WebGL.
 - `node test/paths.mjs` covers the pause turned off, switching stars, resizing, a hidden tab, sound, review marks and the view controls.
 - `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 130 views; it needs `npm install --no-save axe-core`.
+- `node test/perf.mjs` checks the device check (`?perf=1`).
 - `node test/tiercost.mjs` times the same views in each graphics tier, to compare their cost.
 
 GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html` or `print.html` is out of date, so always commit the result of `npm run build`.

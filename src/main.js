@@ -9,6 +9,7 @@ import { createTimeline } from './timeline.js';
 import { createSound } from './audio.js';
 import { createCode } from './codescreen.js';
 import { createGenchem } from './genchem.js';
+import { createPerf } from './perf.js';
 import {
   STARS, C, T, CONFIG, ORIGIN, MASSES, REACTIONS, BY_SYMBOL, fill, cap, esc, valueText, valueByRef, plain, nice, elementName, colorWord, setReview,
   UNVERIFIED, review, unitText,
@@ -52,6 +53,8 @@ if (!webglAvailable()) {
 
 const canvas = $('gl'), viewport = $('viewport');
 const renderer = createRenderer(canvas);
+const perfOn = params.get('perf') === '1';
+renderer.info.autoReset = !perfOn;    // the device check counts every pass of a frame together
 const view = createScene(renderer);
 const camera = view.camera;
 
@@ -98,7 +101,7 @@ function pickTier(k) {
 
 // ---- the start-screen check: about 90 frames at Medium, then High if fast or Low if slow ----
 const frameTimes = [];
-let benchmarking = false;
+let benchmarking = false, benchMs = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function measure(n) {
   frameTimes.length = 0; benchmarking = true;
@@ -132,6 +135,7 @@ async function runBenchmark(first) {
       if (ms2 !== null) ms = ms2;
     }
   }
+  benchMs = ms || 0;
   statusText = ms === null ? `Graphics: ${TIERS[tierKey].label} (could not measure the frame rate)` : `Graphics: ${TIERS[tierKey].label} (${Math.round(1000 / ms)} frames per second measured)`;
   refreshTierButtons();
   setStartEnabled(true);
@@ -586,6 +590,7 @@ function adapt(dt) {
   }
 }
 const sim = { freeze: false };
+let poseOverride = null;    // the device check shows its own views for a moment
 function tick(now) {
   requestAnimationFrame(tick);
   const raw = Math.max(0, (now - lastT) / 1000), dt = Math.min(0.1, raw); lastT = now;
@@ -594,13 +599,15 @@ function tick(now) {
   time += dt * (reduceMotion.matches ? 0.35 : 1);
   if (!document.hidden && raw < 0.5) adapt(raw);
   let o;
-  if (director) {
+  if (poseOverride) { o = poseOverride.frame(0); placeCamera(poseOverride.look, time); }
+  else if (director) {
     o = director.frame(dt);
     if (director.beat > maxBeat) { maxBeat = director.beat; if (maxBeat === run.beats.length - 1) checkFinished(); }
     if (director.beat !== syncedBeat) { syncedBeat = director.beat; sync(); }
     placeCamera(director.look, time);
   } else { o = startPose(); placeCamera(look, time); }
   view.update(dt, time, o);
+  if (perfOn) renderer.info.reset();
   view.render();
   const w = viewport.clientWidth, h = viewport.clientHeight;
   overlays(o, w, h);
@@ -610,7 +617,7 @@ function tick(now) {
     const held = director.held && !director.playing;
     const cap0 = held ? (heldNudge && !panel.currentDone() ? HELD_OPEN : HELD) : captionText();
     if (cap0 !== lastCaption) { lastCaption = cap0; capEl.innerHTML = held ? cap0 : esc(cap0); }
-    const d = descText(o);
+    const d = poseOverride ? lastDesc : descText(o);
     if (d !== lastDesc) { lastDesc = d; descEl.textContent = d; descVis.textContent = d; }
     if (!director.playing && btnPlay.getAttribute('aria-label') === 'Pause') sync();
     sound.update(director.current.kind, director.p, director.playing, director.current.kind === 'stage' ? director.current.stage.id : null);
@@ -634,6 +641,33 @@ requestAnimationFrame((t) => { lastT = t; tick(t); });
 if (auto) runBenchmark(true); else setStartEnabled(true);
 refreshTierButtons();
 
+// ---- the device check (?perf=1) ----
+const perf = perfOn ? createPerf({
+  renderer, title: CONFIG.title, tiers: TIERS,
+  state: () => ({ tier: tierKey, auto, scale: renderScale, status: statusText, benchMs }),
+  busy: () => benchmarking,
+  begin() {
+    const saved = { tier: tierKey, auto, scale: renderScale, playing: !!director && director.playing };
+    auto = false;
+    if (director) director.playing = false;
+    return () => {
+      setTier(saved.tier); renderScale = saved.scale; applySize();
+      auto = saved.auto;
+      if (director) { director.playing = saved.playing; sync(); }
+      refreshTierButtons();
+    };
+  },
+  setTier,
+  pose(d) { poseOverride = d; },
+  makePose(star, beat, p) {
+    const d = new Director(buildRun(star, 'nuclear'));
+    d.goto(typeof beat === 'number' ? beat : d.beats.findIndex((x) => x.kind === beat), p);
+    d.playing = false;
+    d.label = `${STARS.find((s) => s.id === star).label}: ${d.current.name}`;
+    return d;
+  },
+}) : null;
+
 function buildAbout() {
   const sources = new Set();
   const walk = (n) => {
@@ -656,5 +690,5 @@ function answerOf(item) {
 }
 
 // automated tests and debugging
-Object.defineProperties(sim, Object.getOwnPropertyDescriptors({ get director() { return director; }, get run() { return run; }, get panel() { return panel; }, setTier, TIERS, renderer, view, startRun, get tier() { return tierKey; }, get status() { return statusText; }, progress, answer: answerOf }));
+Object.defineProperties(sim, Object.getOwnPropertyDescriptors({ get director() { return director; }, get run() { return run; }, get panel() { return panel; }, setTier, TIERS, renderer, view, startRun, get tier() { return tierKey; }, get status() { return statusText; }, progress, answer: answerOf, perf }));
 window.__sim = sim;

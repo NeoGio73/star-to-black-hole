@@ -59,6 +59,8 @@ jobs:
         run: node test/tiers.mjs
       - name: No WebGL
         run: node test/nowebgl.mjs
+      - name: Device check (?perf=1)
+        run: node test/perf.mjs
       - name: Accessibility audit (axe-core, WCAG 2.2 A and AA)
         run: node test/a11y.mjs
       - name: Pause off, switching stars, resizing, sound, review marks
