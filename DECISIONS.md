@@ -94,7 +94,7 @@ Your answer:
 
 ## 7. The answer key, and the print page
 
-**Now.** Three worksheets are published with the site (`worksheet/elements.html`, `nuclear.html`, `genchem.html`, linked from the About box): each star's stages, every equation of the 1 and 15 solar mass runs, and the closing questions of the mode (plus energy from mass and Wien's law in General Chemistry I). The answer key is made from the same questions by `npm run key` into `answer-key/`, which git ignores, so it is not in the public repository or on the site. I sent you the three keys as files.
+**Now.** Three worksheets are published with the site (`worksheet/elements.html`, `nuclear.html`, `genchem.html`, linked from the About box): each star's stages, every equation of the 1 and 15 solar mass runs, the closing questions of the mode, and (since 30 November) a part on the HR diagram; General Chemistry I adds energy from mass, Wien's law and a brightness from radius and temperature. The answer key is made from the same questions by `npm run key` into `answer-key/`, which git ignores, so it is not in the public repository or on the site. I sent you the three keys as files.
 
 **But:** `print.html`, the reviewer's page, is public and linked from the About box, and it shows every equation complete. A student who finds it has most of the nuclear-equation answers. (The tool's own code also contains every answer, as any web page that checks answers must; that takes more effort to read.)
 

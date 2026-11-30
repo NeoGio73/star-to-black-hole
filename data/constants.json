@@ -120,6 +120,13 @@
       "source": "NASA, The Lives, Times, and Deaths of Stars",
       "status": "sourced"
     },
+    "black_hole_boundary": {
+      "value": 40.0,
+      "unit": "solar masses (starting mass)",
+      "source": "OpenStax Astronomy 2e, section 23.2, Table 23.1: stars of 10 to 40 solar masses leave a neutron star; stars of more than 40 solar masses end in a supernova explosion that leaves a black hole; checked 2026-11-30",
+      "status": "sourced",
+      "note": "A textbook rule of thumb, the one the tool follows for its stars. Models differ: Limongi and Chieffi 2018 (arXiv:1805.09640) have stars above 25 solar masses collapse whole into a black hole. Added for the pre-lab."
+    },
     "chandrasekhar_limit": {
       "value": 1.44,
       "unit": "solar masses",

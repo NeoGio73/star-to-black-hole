@@ -3,7 +3,7 @@
     "status": "draft",
     "source": "Written for the first build. The owner reviews the chemistry; the physics reviewer sees it on the print page.",
     "what": "Sections and self-check questions of the pre-lab page. 'points' are the ideas each section must teach; the builder writes the prose from them at the reading level of an introductory chemistry textbook. Tokens in braces are filled from constants.json at build time, value and unit together.",
-    "reading_note": "The readings, diagram labels and explorer help were written during the first build from the points of each section. Not yet read by the owner. [[A,Z,Symbol]] is nuclear notation; words in braces are filled from constants.json."
+    "reading_note": "The readings, diagram labels and explorer help were written during the first build from the points of each section. Not yet read by the owner. [[A,Z,Symbol]] is nuclear notation; words in braces are filled from constants.json. The HR section and questions q16 to q18 were added on 30 November 2026, after the tool's HR tab."
   },
   "sections": [
     {
@@ -246,6 +246,40 @@
       }
     },
     {
+      "id": "hr",
+      "title": "Reading an HR diagram",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "An HR diagram places stars by surface temperature (across, hotter to the left) and brightness (up), both on scales that go up in steps of ten.",
+        "Stars burning hydrogen in their cores lie on a band called the main sequence; a heavier star sits higher and further left on it.",
+        "A star moves on the diagram as it ages: to the right and usually up when it swells into a giant and its surface cools.",
+        "Brightness depends on size as well as surface temperature, so a cool star near the top of the chart must be enormous."
+      ],
+      "explorer": {
+        "id": "hr",
+        "title": "Follow a star",
+        "what": "The tool's stars on the HR diagram above; the student picks a star and steps through its stages.",
+        "help": "Pick a star, then step through its life. Its line is drawn darker on the diagram above, a dot marks the stage, and the box gives the numbers and which way the star moved."
+      },
+      "reading": [
+        "An HR diagram, named after the astronomers Hertzsprung and Russell, places stars by their surface temperature and their brightness. Temperature runs along the bottom, with the hottest stars on the left. Brightness, the total light a star gives off compared with the Sun's, runs up the side. Both scales go up in steps of ten.",
+        "Stars burning hydrogen in their cores lie on a band from the top left to the bottom right, the main sequence. The heavier the star, the higher and further left it sits.",
+        "As a star ages, its point moves. A star that swells into a giant cools at its surface, so it moves right, and usually up. A very heavy star can instead lose its outer layers to strong winds and move left, small and very hot.",
+        "Brightness depends on size as well as temperature, so a cool star near the top of the chart must be enormous: a red supergiant."
+      ],
+      "diagram": {
+        "id": "hr",
+        "labels": {
+          "desc": "An HR diagram. Surface temperature runs along the bottom, from hot on the left to cool on the right; brightness, in Suns, runs up the side. Both scales go up in steps of ten. A shaded band from the top left to the bottom right is the main sequence. Each of the tool's stars is a line through its stages, labeled with its mass in solar masses where it starts. A circle marks the Sun. Dashed lines join points of equal radius.",
+          "caption": "The tool's stars on an HR diagram, from the same sizes and surface temperatures the 3D view draws. Each line starts on the main sequence, at the star's mass in solar masses, and joins its later stages. Dashed lines join points of the same radius."
+        }
+      }
+    },
+    {
       "id": "origin",
       "title": "Where the elements come from",
       "modes": [
@@ -276,12 +310,12 @@
       ],
       "points": [
         "A star of up to about {low_high_mass_boundary} sheds its outer layers and leaves a white dwarf, about the size of Earth.",
-        "A heavier star's core collapses and the star explodes as a supernova, leaving a neutron star or a black hole.",
+        "A heavier star's core collapses and the star explodes as a supernova, leaving a neutron star or, for a star of more than about {black_hole_boundary}, a black hole.",
         "A black hole is a region whose gravity is so strong that light cannot leave it. Its size is set by its mass: about {horizon_radius_per_solar_mass}."
       ],
       "reading": [
         "A star of up to about {low_high_mass_boundary} ends quietly. When its fuel runs out, its outer layers drift away into space as a glowing shell, and its hot core is left behind as a white dwarf, about the size of Earth.",
-        "A heavier star ends with an explosion. Its core collapses and the star blows apart as a supernova. The collapsed core is left behind as a neutron star or, if it is heavy enough, a black hole.",
+        "A heavier star ends with an explosion. Its core collapses and the star blows apart as a supernova. The collapsed core is left behind as a neutron star or, if it is heavy enough, a black hole. In the textbook picture the tool follows, a star that starts with more than about {black_hole_boundary} leaves a black hole.",
         "A black hole is a region whose gravity is so strong that light cannot leave it. For a black hole that does not spin, its size is set by its mass: the radius of its edge, the horizon, is about {horizon_radius_per_solar_mass}."
       ],
       "diagram": {
@@ -292,7 +326,8 @@
           "bh": "black hole",
           "light": "up to about {low_high_mass_boundary}",
           "heavy": "heavier stars",
-          "note": "not to scale"
+          "note": "not to scale",
+          "heaviest": "more than about {black_hole_boundary}"
         }
       }
     }
@@ -536,6 +571,55 @@
       ],
       "correct": 0,
       "why": "This is the Pauli exclusion principle at work. It holds only up to {chandrasekhar_limit}."
+    },
+    {
+      "id": "q16",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "On an HR diagram, where is a star that is hot and very bright?",
+      "options": [
+        "At the top left",
+        "At the top right",
+        "At the bottom left",
+        "At the bottom right"
+      ],
+      "correct": 0,
+      "why": "Brightness goes up the chart, and temperature goes down from left to right, so the hottest, brightest stars are at the top left."
+    },
+    {
+      "id": "q17",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "A red supergiant has a cooler surface than the Sun, yet it gives off many thousands of times as much light. Why?",
+      "options": [
+        "It is enormous, so it has a huge surface giving off light",
+        "Each square meter of its surface gives off more light than the Sun's",
+        "It burns hydrogen faster than any other star",
+        "Its red color makes it look brighter"
+      ],
+      "correct": 0,
+      "why": "Each square meter of a cool surface gives off less light than a square meter of the Sun, but a red supergiant has so many more square meters that it outshines the Sun many thousands of times over."
+    },
+    {
+      "id": "q18",
+      "modes": [
+        "genchem"
+      ],
+      "text": "A star has the same surface temperature as the Sun and gives off 100 times as much light. How does its radius compare with the Sun's?",
+      "options": [
+        "10 times the Sun's",
+        "100 times the Sun's",
+        "10,000 times the Sun's",
+        "The same as the Sun's"
+      ],
+      "correct": 0,
+      "why": "At the same temperature, the light given off grows with the square of the radius (L = R\u00b2T\u2074 in units of the Sun's). 100 times the light needs \u221a100 = 10 times the radius."
     }
   ]
 }

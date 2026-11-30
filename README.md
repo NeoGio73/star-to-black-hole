@@ -34,7 +34,7 @@ Without a `mode` the tool opens on a start screen with the three modes, and the 
 
 ### Worksheets and the answer key
 
-Three printable worksheets, one per mode, are published with the tool: https://neogio73.github.io/star-to-black-hole/worksheet/elements.html, `.../worksheet/nuclear.html` and `.../worksheet/genchem.html` (also linked from the About box). Each has the stages of every star, every equation of the 1 and 15 solar mass runs asked as the tool asks it, and the mode's closing questions; General Chemistry I adds energy from atomic masses and Wien's law. They are made from the same data and questions as the tool, so they change when the data does.
+Three printable worksheets, one per mode, are published with the tool: https://neogio73.github.io/star-to-black-hole/worksheet/elements.html, `.../worksheet/nuclear.html` and `.../worksheet/genchem.html` (also linked from the About box). Each has the stages of every star, every equation of the 1 and 15 solar mass runs asked as the tool asks it, the mode's closing questions, and a part on the HR diagram (where the 1, 15 and 60 solar mass stars start and end, and which way they move); General Chemistry I adds energy from atomic masses, Wien's law and a brightness worked out from radius and temperature. They are made from the same data and questions as the tool, so they change when the data does.
 
 The answer key is not published. `npm run key` writes it to `answer-key/` (ignored by git, so it never reaches the public repository): open a file there and print it.
 
@@ -89,7 +89,7 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `src/director.js` | The beats of a run and what the 3D view shows at each moment |
 | `src/panel.js`, `src/equations.js` | The panel, the equation cards, feedback and worked answers |
 | `src/periodic.js`, `src/timeline.js`, `src/plots.js` | Periodic table, timeline, light curve and other plots |
-| `src/hr.js` | The HR diagram tab: every star's path, with a dot that follows the run |
+| `src/hr.js`, `src/hrchart.js` | The HR diagram tab: every star's path, with a dot that follows the run; the chart itself is shared with the pre-lab |
 | `src/genchem.js`, `src/codescreen.js`, `src/code.js` | Energy and Light tabs, the completion code |
 | `src/perf.js` | The device check (`?perf=1`) |
 | `src/audio.js` | Sound, made in the browser with the Web Audio API |

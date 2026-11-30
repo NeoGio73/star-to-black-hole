@@ -10,7 +10,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export async function loadData() {
   const res = await esbuild.build({
-    stdin: { contents: "export * from './src/data.js'; export * from './src/questions.js'; export { buildRun } from './src/director.js';", resolveDir: ROOT },
+    stdin: { contents: "export * from './src/data.js'; export * from './src/questions.js'; export { buildRun } from './src/director.js'; export * from './src/hrchart.js';", resolveDir: ROOT },
     bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'error',
   });
   const code = res.outputFiles[0].text;

@@ -220,6 +220,11 @@ for rid in ws["energy"]["reactions"]:
 for c in ws["energy"]["constants"]:
     ok(c in constants, "worksheet: unknown constant %s" % c)
 ok(set(ws["equations"]["missing"]) == {"A", "Z", "symbol"}, "worksheet: a label for each kind of blank")
+for sid in ws["hr"]["stars"] + [ws["hr"]["size_star"], ws["hr"]["calc_star"]]:
+    ok(sid in star_ids, "worksheet: unknown star %s in the HR part" % sid)
+calc = [s_ for s_ in stars if s_["id"] == ws["hr"]["calc_star"]]
+ok(bool(calc) and any(st["id"] == ws["hr"]["calc_stage"] for st in calc[0]["stages"]), "worksheet: the HR calculation names a stage the star does not have")
+ok("{accept}" in ws["origin"]["text"], "worksheet: the origin part should give the share the tool accepts")
 
 # 8: no film or franchise words
 def scan(path):

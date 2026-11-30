@@ -125,20 +125,22 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 - **`data/stars.json`**: a `radius` (solar radii) and a `surface_temperature` (K) for every stage of every star, because the brief asks for the star's color and size to change by stage and for Wien's law from the surface temperature. The Sun's values follow the IAU 2015 nominal values; the others are typical textbook figures, marked as such. The giant and supergiant radii are the least certain.
 - **`data/constants.json`**: `sun_surface_temperature` (5772 K, IAU 2015 nominal, for the color of the Sun drawn beside each star), `planck_constant` and `boltzmann_constant` (SI, for the blackbody curve), `hydrogen_molar_mass` (1.00794 g/mol, the value `tools/check.py` uses) and `h2_molar_mass`, `days_per_year` and `days_per_month` (for the timeline's log scale), `visible_range`, and `display_rgb_wavelengths` (a rendering choice for the star's on-screen color, marked `draft`).
 - **`data/text.json`** (new file): every sentence of science text the tool shows (captions, cards, feedback, questions, the description of the 3D view, the About box) and the formulas as TeX. Status `draft`.
-- **`data/prelab.json`**: a `reading` for each section (the pre-lab prose), `diagram` labels and explorer `help` text. The `points`, explorers and questions are unchanged.
+- **`data/prelab.json`**: a `reading` for each section (the pre-lab prose), `diagram` labels and explorer `help` text. On 30 November 2026, after the tool's HR tab: a new section, "Reading an HR diagram" (`hr`, with its points, reading, the chart drawn from the star data and a "Follow a star" explorer), self-check questions `q16` to `q18`, and a sentence in the ending section on which stars leave black holes.
+- **`data/constants.json`**: `black_hole_boundary` (40 solar masses, starting mass; `sourced`, OpenStax Astronomy 2e, Table 23.1, the source the 60 solar mass star's ending already cites), for the pre-lab's ending section and its diagram.
 - **`data/config.json`**: `minutes_per_star` (15, an estimate for the pre-lab's “Before you start”), with a note.
 
 ## 3. Text written during the build that the owner has not read
 
 - `data/text.json`: all of it.
-- `data/prelab.json`: the ten readings (111 to 147 words each), the diagram labels and the explorer help.
+- `data/prelab.json`: the eleven readings (114 to 156 words each), the diagram labels and caption, the explorer help, and questions `q16` to `q18`.
 - `prelab/template.html`: the header, the “Before you start” section (credit, controls, what you need, progress and privacy) and the explorer interface text.
-- `tools/build-prelab.mjs`: the text descriptions (`aria-label`) of the seven pre-lab diagrams.
+- `tools/build-prelab.mjs`: the text descriptions (`aria-label`) of the pre-lab diagrams (the HR diagram's is in `data/prelab.json`).
+- `prelab/template.html`: the "Follow a star" explorer's sentences (which way the star moved since the stage before).
 - `index.html`: the start screen, the Graphics and About dialogs, and the privacy note.
 - `src/codescreen.js`: the code screen.
 - `data/stars.json` (60 solar masses): the hydrogen and carbon stage `note`s and the helium stage `remark` (Wolf-Rayet star); `data/text.json`: `view.layer_envelope_he`, `view.sun_bigger` and the About sentence on which stars leave black holes.
 - `data/text.json`: the HR diagram tab's text (`hr`) and its formula (`formulas.luminosity`).
-- `data/worksheet.json`: the worksheets' headings, instructions and the choice of what they cover (the equations of the 1 and 15 solar mass runs; three reactions for the energy part). The questions and answers themselves are the tool's own (`src/questions.js`).
+- `data/worksheet.json`: the worksheets' headings, instructions and the choice of what they cover (the equations of the 1 and 15 solar mass runs; three reactions for the energy part). The questions and answers themselves are the tool's own (`src/questions.js`), except the HR part, added on 30 November: its three questions and the key's answer on size (`hr.size_key`) are written in that file; the key's numbers and directions are worked out from the star data.
 - `index.html`: the “Without a connection” note in the About box.
 
 ## 4. Open questions for the reviewer

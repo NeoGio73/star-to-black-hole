@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { loadData, ROOT } from './lib.mjs';
 
 const D = await loadData();
-const { prelab, config, C, ELEMENTS, REACTIONS, SPECTRAL, ORIGIN, T, valueText, plain, esc, sciText, REQUIRED, STARS } = D;
+const { prelab, config, C, ELEMENTS, REACTIONS, SPECTRAL, ORIGIN, T, valueText, plain, esc, sciText, REQUIRED, STARS, hrSVG, pointsOf, px, py, lumWords, tempWords, radiusWords } = D;
 // how many stars the completion code needs, in words (a star marked optional in the data is an extra)
 const NEEDED = ['no', 'one', 'two', 'three', 'four', 'five', 'six'][REQUIRED.length] || String(REQUIRED.length);
 const EXTRA = STARS.filter((s) => s.optional).map((s) => plain(s.mass_solar));
@@ -90,18 +90,31 @@ const DIAGRAMS = {
   },
   remnants(sec) {
     const l = sec.diagram.labels;
-    return `<svg viewBox="0 0 470 170" role="img" aria-label="Three remnants: a white dwarf from stars up to the boundary mass; a neutron star or a black hole from heavier stars. Not to scale.">
-      <circle cx="70" cy="70" r="22" class="wd"/><circle cx="235" cy="70" r="10" class="ns"/><circle cx="390" cy="70" r="16" class="bh"/>
-      <text x="70" y="115" class="lab mid">${esc(l.wd)}</text><text x="235" y="115" class="lab mid">${esc(l.ns)}</text><text x="390" y="115" class="lab mid">${esc(l.bh)}</text>
-      <text x="70" y="140" class="lab sm mid">${prose(l.light).replace(/<[^>]+>/g, '')}</text><text x="312" y="140" class="lab sm mid">${esc(l.heavy)}</text>
-      <text x="235" y="165" class="note mid">${esc(l.note)}</text></svg>`;
+    const flat = (t) => prose(t).replace(/<[^>]+>/g, '');
+    // a label in lines of at most 22 characters, so each fits under its own remnant
+    const lines = (x, y, t) => {
+      const out = [];
+      // a number stays with its unit, and words in brackets stay together
+      const words = flat(t).replace(/\d[\d,.]*( [a-z]+)+/g, (m) => m.replace(/ /g, '\u00a0')).replace(/\([^)]*\)/g, (m) => m.replace(/ /g, '\u00a0')).split(' ');
+      for (const w of words) { if (out.length && (out[out.length - 1] + ' ' + w).length <= 22) out[out.length - 1] += ' ' + w; else out.push(w); }
+      return `<text x="${x}" y="${y}" class="lab sm mid">${out.map((ln, i) => `<tspan x="${x}" dy="${i ? 15 : 0}">${ln}</tspan>`).join('')}</text>`;
+    };
+    return `<svg viewBox="0 0 470 210" role="img" aria-label="Three remnants: a white dwarf, from stars ${esc(flat(l.light))}; a neutron star, from ${esc(flat(l.heavy))}; a black hole, from stars of ${esc(flat(l.heaviest))}. Not to scale.">
+      <circle cx="78" cy="70" r="22" class="wd"/><circle cx="235" cy="70" r="10" class="ns"/><circle cx="392" cy="70" r="16" class="bh"/>
+      <text x="78" y="115" class="lab mid">${esc(l.wd)}</text><text x="235" y="115" class="lab mid">${esc(l.ns)}</text><text x="392" y="115" class="lab mid">${esc(l.bh)}</text>
+      ${lines(78, 138, l.light)}${lines(235, 138, l.heavy)}${lines(392, 138, l.heaviest)}
+      <text x="235" y="200" class="note mid">${esc(l.note)}</text></svg>`;
+  },
+  hr(sec) {
+    return hrSVG({ clip: 'prelab-hr-clip', label: sec.diagram.labels.desc });
   },
 };
 
 // ---- sections ---------------------------------------------------------------------------------------
 const sections = prelab.sections.map((s, i) => {
   const ex = s.explorer;
-  const diagram = s.diagram ? `<figure class="diagram">${DIAGRAMS[s.diagram.id](s)}</figure>` : '';
+  const cap = s.diagram && s.diagram.labels.caption ? `<figcaption>${prose(s.diagram.labels.caption)}</figcaption>` : '';
+  const diagram = s.diagram ? `<figure class="diagram${s.diagram.id === 'hr' ? ' hr-fig' : ''}">${DIAGRAMS[s.diagram.id](s)}${cap}</figure>` : '';
   const explorer = ex ? `<div class="explorer" data-explorer="${ex.id}" id="ex-${ex.id}">
       <header><b>Explorer · ${esc(ex.title)}</b><span>${esc(ex.what)}</span></header>
       <div class="body"><p class="help">${esc(ex.help)}</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>` : '';
@@ -141,6 +154,11 @@ const data = {
   clock: { half: C.ni56_half_life.value, unit: C.ni56_half_life.unit, text: valueText(C.ni56_half_life) },
   compare: { fusion: C.hydrogen_fusion_per_g_h.value, fusionUnit: C.hydrogen_fusion_per_g_h.unit, burn: C.h2_combustion_per_g.value, burnUnit: C.h2_combustion_per_g.unit },
   lines: SPECTRAL.lines, visible: C.visible_range.value, colors: T.light.spectrum_colors,
+  // the HR explorer: each star's stages, placed on the chart drawn by src/hrchart.js
+  hr: STARS.map((s) => ({ id: s.id, label: s.label, extra: !!s.optional, stages: pointsOf(s).map((p, i) => ({
+    name: T.stages[s.stages[i].id].name, temp: tempWords(p.t), lum: lumWords(p.l), rad: radiusWords(p.r),
+    t: p.t, l: p.l, r: p.r, x: Number(px(p.t).toFixed(1)), y: Number(py(p.l).toFixed(1)),
+  })) })),
   questions,
 };
 for (const k of Object.keys(data.particles)) data.particles[k][0] = T.particles[k].symbol;
@@ -176,6 +194,13 @@ for (const k of used) addSrc(C[k].source, k.replace(/_/g, ' '));
 addSrc(SPECTRAL._about.source, 'spectral line wavelengths');
 addSrc(`${ORIGIN._about.source} (${ORIGIN._about.license})`, 'cosmic origin of the elements');
 addSrc(D.MASSES._about.source, 'atomic masses behind the reaction energies');
+// the HR diagram: each stage's radius and surface temperature, by source (the print page lists them one by one)
+let hrToVerify = 0;
+for (const st of STARS.flatMap((x) => x.stages)) for (const v of [st.radius, st.surface_temperature]) {
+  if (v.status === 'to-verify' || v.status === 'draft') hrToVerify++;
+  else addSrc(v.source.split(/: |; /)[0], 'star sizes and surface temperatures on the HR diagram');
+}
+if (hrToVerify) addSrc('Typical values added during the build, not yet checked against a source; the print page lists each one', `${hrToVerify} more star sizes and surface temperatures on the HR diagram`);
 const sources = [...srcMap.entries()].map(([src, whats]) => `<li>${esc(src)} <span class="for">(${esc([...new Set(whats)].join('; '))})</span></li>`).join('\n');
 
 const modeChooser = MODES.map((m) => `<a class="modelink" href="?mode=${m}" data-mode="${m}"><b>${esc(config.modes[m].label)}</b><span>${esc(config.modes[m].for)}</span></a>`).join('');
