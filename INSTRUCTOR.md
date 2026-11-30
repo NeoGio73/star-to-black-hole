@@ -99,7 +99,8 @@ The tool simplifies in places that suit introductory chemistry. Students who rea
 9. **Where the elements come from.** Each source's share was measured from the areas on Jennifer Johnson's chart and is shown to the nearest 5%. The "merging neutron stars" source stands for the rapid neutron-capture process, whose site is still debated. The closing questions accept any source with at least 25% of an element.
 10. **The HR diagram** works out brightness from the radius and surface temperature in the data. The 15 solar mass star has one set of surface values for its last four stages, so its point does not move while its core burns carbon, neon, oxygen and silicon.
 11. **Nickel-56 decay** is shown as electron capture (`DECISIONS.md`, item 3).
-12. **Values still to verify.** Some values (40 on 30 November 2026) are typical textbook figures that have not yet been checked against a source. `?review=1` marks each with a ⚑ and its source; `REVIEW.md` lists them.
+12. **The 25 solar mass star** stays a red supergiant to the end. Modern models have its winds strip much or all of its hydrogen first (`DECISIONS.md`, item 9).
+13. **Values still to verify.** Some values (29 on 30 November 2026) are typical textbook figures that have not yet been checked against a source. `?review=1` marks each with a ⚑ and its source; `REVIEW.md` lists them.
 
 ## Completion codes and how to check them
 
