@@ -16,7 +16,7 @@ Other parameters: `?star=m1|m15|m25` picks a star, `?tier=high|medium|low` picks
 
 ### Links for a course page
 
-GitHub Pages is not turned on for this repository yet. Once the owner turns it on (Settings → Pages → deploy from this branch's root), the links will be:
+GitHub Pages publishes the `main` branch (Settings → Pages → deploy from `main`, root). The links are:
 
 | | Tool | Pre-lab |
 |---|---|---|
@@ -90,6 +90,12 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/keyboard.mjs` runs every star in every mode with key presses only (`--wrong` answers some wrong three times).
 - `node test/code.mjs` checks the completion code against `certCode()`.
 - `node test/prelab.mjs` checks the pre-lab in each mode on a desktop and a phone, and without JavaScript.
+- `node test/tiers.mjs` checks the graphics check, each tier chosen by hand and reduced motion; `node test/nowebgl.mjs` checks the message without WebGL.
+- `node test/paths.mjs` covers the pause turned off, switching stars, resizing, a hidden tab, sound, review marks and the view controls.
+- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 130 views; it needs `npm install --no-save axe-core`.
+- `node test/tiercost.mjs` times the same views in each graphics tier, to compare their cost.
+
+GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html` or `print.html` is out of date, so always commit the result of `npm run build`.
 
 ## Credits and licenses
 

@@ -116,6 +116,21 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 
 These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
 
+## 6. Proofreading notes (second night)
+
+I read every sentence in `data/text.json` and the ten pre-lab readings against the data and the brief's reading level. Corrected:
+
+- The horizon radius depends only on the mass **for a black hole that does not spin**; spin changes it too. Added in the horizon card, the black-hole caption and the pre-lab's last reading.
+- Light tab, for a peak outside the visible range: the visible light is *tinted* toward the nearer end of the spectrum (a hot star looks blue-white, not violet). The earlier sentence said the color was "set by" that end.
+- Two Energy-tab sentences repeated their own unit ("…releases 26.73 MeV per helium-4 nucleus formed" after "One helium-4 nucleus…"; "to liquid water" twice).
+
+Left for the owner or the reviewer, because they are simplifications rather than errors:
+
+- **Supernova caption:** "the infalling layers rebound off the collapsed core" is the textbook core-bounce picture; current models say neutrinos from the new neutron star drive the explosion.
+- **1 solar mass, nebula caption:** "never gets hot enough to burn carbon" comes from the note in `stars.json`; the star does burn helium in a shell late in life, which the tool does not show.
+- **Pressure card:** uses the ideal gas law for the core. Late in a massive star's life, and in a white dwarf, the core is partly or wholly degenerate; the Pauli card covers the white dwarf.
+- **The iron-group limit** is kept qualitative in every mode, as the brief asks for the two introductory modes; the `genchem` chart shows the energies.
+
 ## Decisions made during the build
 
 - Science text lives in `data/text.json`, so nothing scientific is typed into `src/`; the pre-lab readings live in `data/prelab.json` beside the points they teach.
@@ -145,3 +160,12 @@ These are drawn for effect and are labeled in the tool where they appear: the ra
 - Every font the page can use is preloaded, so nothing is requested after the page has loaded.
 - The origin colors are lighter than a first draft so the dark symbols in colored cells keep at least 4.5:1 contrast, even on a pattern stripe.
 - The cutaway's layer names sit in a column beside the star with leader lines to each layer.
+- On High and Medium the view goes through three.js post-processing (render, light bending, bloom, tone mapping); Low renders directly and skips bloom.
+- Convection cells appear only on cool surfaces (fading out above about 6,000 K); hot blue stars have radiative outer layers and are drawn calm. Starspots likewise appear only on cool stars. Both are rendering choices.
+- The supernova cloud's color cools from white to red as it expands, and the planetary nebula has a brighter ring at its waist. Both are drawn for effect and labeled "Illustration".
+- On Low the sky band is smooth and the glowing shells skip their second noise layer, to keep Low light (`test/tiercost.mjs` measures the tiers).
+- The panels over the 3D view are 88% opaque, so their text meets AA even when the view behind them is white (during the supernova flash).
+- Once a run has reached its summary, an answered item offers "Next open item" (or "back to the summary"), so open items left by running with the pause off can be finished in turn.
+- The pause switch lives in the top bar, which shows once a run starts; the start screen does not have it. The setting is remembered from the last run.
+- GitHub runs `tools/check.py`, the build (the committed built files must match the source), and the browser tests, accessibility audit included, on every push to `main` and every pull request.
+

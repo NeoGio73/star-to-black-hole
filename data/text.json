@@ -119,7 +119,7 @@
         ],
         [
           0.5,
-          "Its horizon radius is set by its mass. The black disc is an illustration: it bends the light of the stars behind it."
+          "For a black hole that does not spin, the horizon radius is set by the mass. The black disc is an illustration: it bends the light of the stars behind it."
         ]
       ]
     },
@@ -165,7 +165,7 @@
     },
     "horizon": {
       "title": "The horizon radius",
-      "text": "Nothing that crosses the horizon can come back out, not even light. Its radius depends only on the mass."
+      "text": "Nothing that crosses the horizon can come back out, not even light. For a black hole that does not spin, the horizon's radius depends only on the mass."
     },
     "clock": {
       "title": "Clocks near a black hole",
@@ -376,10 +376,10 @@
   },
   "energy": {
     "intro": "Fusing hydrogen into helium against burning hydrogen with oxygen, gram for gram.",
-    "fusion_step1": "One helium-4 nucleus made from hydrogen releases {hydrogen_fusion_energy}.",
+    "fusion_step1": "Making helium from hydrogen releases {hydrogen_fusion_energy}.",
     "fusion_step2": "Per mole of helium-4: multiply by the joules in one MeV and by Avogadro's number, then divide by 1000 J per kJ.",
     "fusion_step3": "Per gram of hydrogen: one mole of helium-4 is made from {n} moles of hydrogen atoms.",
-    "burn_step1": "Burning hydrogen to liquid water releases {h2_combustion_molar}.",
+    "burn_step1": "Burning hydrogen releases {h2_combustion_molar}.",
     "burn_step2": "Per gram of hydrogen: one mole of H₂ has a mass of {h2_molar_mass}.",
     "ratio": "Divide the two energies per gram.",
     "note": "The fusion energy comes from atomic masses, so it includes the energy from positron annihilation; the energy carried off by neutrinos is not subtracted.",
@@ -398,7 +398,7 @@
   "light": {
     "intro": "A star's color tells its surface temperature, and its dark lines tell what it is made of.",
     "wien": "Wien's law gives the wavelength at which a glowing body is brightest. A hotter surface is brightest at a shorter wavelength, toward the blue; a cooler one toward the red.",
-    "outside_visible": "That wavelength is outside the visible range ({visible_range}), so the color you see is set by the visible end of the spectrum nearest to it.",
+    "outside_visible": "That wavelength is outside the visible range ({visible_range}). The visible light is still brightest toward the end of the spectrum nearer the peak, which tints the star's color that way.",
     "spectrum": "Each element in the star's outer layers absorbs light at its own wavelengths, leaving dark lines. Match each line to the element that made it, using the laboratory wavelengths in the table.",
     "spectrum_note": "The lines drawn are the ones in the data, all at the same strength. A real spectrum of this star would show them at different strengths.",
     "right": "Right: {element} absorbs at {nm}.",
