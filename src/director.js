@@ -84,15 +84,18 @@ export function horizonKm(star) {
 // ---- layers for the cutaway -------------------------------------------------------------------------
 function stageLayers(run, k, grow) {
   const stages = run.star.stages;
-  const L = [{ fuel: 'H', role: 'envelope', outer: 1, inner: LAYER_EDGES[1], color: ENVELOPE }];
-  for (let j = 0; j <= k; j++) {
-    const fuel = stages[j].fuel, core = j === k;
+  // a star that has lost its hydrogen to winds (the data says "envelope": "He") has helium outer layers and no hydrogen shell
+  const env = stages[k].envelope || 'H';
+  const fuels = stages.slice(0, k + 1).map((s) => s.fuel).filter((f, j) => !(env !== 'H' && f === 'H' && j < k));
+  const L = [{ fuel: env, role: 'envelope', outer: 1, inner: LAYER_EDGES[1], color: env === 'H' ? ENVELOPE : (FUEL_COLORS[env] || [0.8, 0.8, 0.8]).map((x) => x * 0.55) }];
+  fuels.forEach((fuel, j) => {
+    const core = j === fuels.length - 1;
     let outer = LAYER_EDGES[j + 1];
     if (core) outer *= grow;
     const inner = core ? 0 : LAYER_EDGES[j + 2];
     const c = FUEL_COLORS[fuel] || [0.8, 0.8, 0.8];
     L.push({ fuel, role: core ? 'core' : 'shell', outer, inner, color: core ? c.map((x) => Math.min(1, x * 1.35)) : c.map((x) => x * 0.75) });
-  }
+  });
   return L;
 }
 

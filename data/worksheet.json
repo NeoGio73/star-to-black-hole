@@ -26,7 +26,7 @@
     "text_nuclear": "Fill in the missing part of each equation.",
     "text_genchem": "Fill in the missing part of each equation.",
     "stars": ["m1", "m15"],
-    "note": "The 5 and 25 solar mass stars burn their fuels by the same steps as the 15 solar mass star, so their equations are not repeated.",
+    "note": "The 5, 25 and 60 solar mass stars burn their fuels by the same steps as the 15 solar mass star, so their equations are not repeated.",
     "missing": { "A": "Mass number", "Z": "Atomic number", "symbol": "Symbol" }
   },
   "origin": {

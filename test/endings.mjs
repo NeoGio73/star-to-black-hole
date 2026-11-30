@@ -10,7 +10,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 await page.goto(`http://127.0.0.1:8123/?tier=${tier}`);
 await page.waitForTimeout(1000);
-const shots = [['m1', 'nebula', [0.1, 0.4, 0.8]], ['m1', 'whitedwarf', [0.2, 0.6]], ['m15', 'collapse', [0.3, 0.7, 0.95]], ['m15', 'supernova', [0.01, 0.06, 0.3, 0.8]], ['m15', 'neutronstar', [0.1, 0.6]], ['m25', 'blackhole', [0.1, 0.6]]];
+const shots = [['m1', 'nebula', [0.1, 0.4, 0.8]], ['m1', 'whitedwarf', [0.2, 0.6]], ['m15', 'collapse', [0.3, 0.7, 0.95]], ['m15', 'supernova', [0.01, 0.06, 0.3, 0.8]], ['m15', 'neutronstar', [0.1, 0.6]], ['m60', 'blackhole', [0.1, 0.6]]];
 let k = 0;
 for (const [star, kind, ps] of shots) {
   await page.evaluate((s) => window.__sim.startRun('nuclear', s), star);

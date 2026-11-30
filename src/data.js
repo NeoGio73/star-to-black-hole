@@ -96,7 +96,7 @@ export function sigOf(v) {
   return Math.max(1, Math.min(12, m.length));
 }
 
-const SINGULAR = { 'solar radii': 'solar radius', 'solar masses': 'solar mass', years: 'year', months: 'month', days: 'day' };
+const SINGULAR = { 'solar radii': 'solar radius', 'solar masses': 'solar mass', years: 'year', months: 'month', days: 'day', hours: 'hour' };
 const unitFor = (obj) => (obj.value === 1 && SINGULAR[obj.unit] ? SINGULAR[obj.unit] : obj.unit || '');
 
 /** "15 million K", "2 to 3 solar masses (range)". */
@@ -220,5 +220,6 @@ export function durationDays(d) {
   if (/^year/.test(u)) return d.value * C.days_per_year.value;
   if (/^month/.test(u)) return d.value * C.days_per_month.value;
   if (/^day/.test(u)) return d.value;
+  if (/^hour/.test(u)) return d.value / 24;
   return d.value;
 }

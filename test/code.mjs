@@ -16,11 +16,14 @@ for (const mode of Object.keys(config.modes)) {
   await page.reload(); await page.waitForTimeout(500);
   const none = await page.$(`[data-code="${mode}"]`);
   if (none) { console.log(`FAIL ${mode}: code offered with two stars finished`); fail++; }
-  // the optional star does not stand in for a needed one
+  // the optional stars do not stand in for a needed one
+  await page.evaluate((m) => localStorage.setItem('s2bh.progress', JSON.stringify({ [m]: ['m1', 'm15', 'm25'] })), mode);
+  await page.reload(); await page.waitForTimeout(500);
+  if (await page.$(`[data-code="${mode}"]`)) { console.log(`FAIL ${mode}: code offered with the optional 25 solar mass star instead of the 60`); fail++; }
   await page.evaluate((m) => localStorage.setItem('s2bh.progress', JSON.stringify({ [m]: ['m1', 'm5', 'm15'] })), mode);
   await page.reload(); await page.waitForTimeout(500);
   if (await page.$(`[data-code="${mode}"]`)) { console.log(`FAIL ${mode}: code offered with the optional star instead of a needed one`); fail++; }
-  await page.evaluate((m) => localStorage.setItem('s2bh.progress', JSON.stringify({ [m]: ['m1', 'm15', 'm25'] })), mode);
+  await page.evaluate((m) => localStorage.setItem('s2bh.progress', JSON.stringify({ [m]: ['m1', 'm15', 'm60'] })), mode);
   await page.reload(); await page.waitForTimeout(500);
   await page.focus(`[data-code="${mode}"]`); await page.keyboard.press('Enter');
   await page.keyboard.type('  JDoe12@school.edu ');

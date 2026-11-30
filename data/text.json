@@ -331,6 +331,7 @@
     "illustration": "Illustration",
     "earth_label": "Earth, for size",
     "layer_envelope": "Outer layers, mostly hydrogen",
+    "layer_envelope_he": "Outer layers, mostly helium",
     "layer_core": "{fuel} fusing in the core",
     "layer_shell": "{fuel} shell",
     "layer_iron": "Iron-group core: no fuel left",
@@ -342,7 +343,8 @@
     "sun_tiny_label": "The Sun, same scale: here smaller than a dot",
     "pair": "On the left is the whole star; on the right, the same star cut open.",
     "sun": "The Sun is drawn to the left at the same scale: this star is about {ratio} times as wide.",
-    "sun_tiny": "At this scale the Sun would be smaller than a dot, so a small ring marks where it would be: this star is about {ratio} times as wide."
+    "sun_tiny": "At this scale the Sun would be smaller than a dot, so a small ring marks where it would be: this star is about {ratio} times as wide.",
+    "sun_bigger": "The Sun is drawn to the left at the same scale: this star is now smaller than the Sun."
   },
   "colors": {
     "_note": "Words for the star's color by surface temperature, used in the text description of the view. Lower bound of each band in kelvin.",
@@ -483,7 +485,7 @@
     "The 3D view is an illustration. The star's size and color follow the radius and surface temperature in the data; the thickness of the layers in the cutaway is not to scale, and the glowing shells at the end are drawn for effect.",
     "Reaction energies are calculated from atomic masses. Atomic masses include the electrons, so the energies include the energy released when positrons meet electrons. The energy carried off by neutrinos is not subtracted.",
     "Real silicon burning is a rearrangement in which gamma rays break some nuclei apart and the pieces are captured by others. The tool shows the net climb to nickel-56 as a ladder of helium-4 captures.",
-    "Whether a star of 25 solar masses leaves a black hole or a neutron star depends on the model. The reviewer will rule on it.",
+    "Which stars leave black holes depends on the model. The tool follows OpenStax Astronomy 2e: stars of 10 to 40 solar masses leave neutron stars, and heavier ones leave black holes. Some models (Limongi and Chieffi 2018) have stars above 25 solar masses collapse whole into a black hole, without a supernova.",
     "The black hole is an illustration. The bending of starlight around it is drawn simply, and nothing is placed near its horizon.",
     "The origin of each element is draft data adapted from Jennifer Johnson's chart “Origin of the Elements in the Solar System” (CC BY-SA 4.0)."
   ],

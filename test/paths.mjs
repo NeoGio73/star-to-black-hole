@@ -112,7 +112,7 @@ const state = (page) => page.evaluate(() => { const d = window.__sim.director, r
 
 // 4. sound on through a whole run (pause off, fast)
 {
-  const { ctx, page } = await open('genchem', 'm25');
+  const { ctx, page } = await open('genchem', 'm60');
   await page.click('.mode-btn[data-mode="genchem"]');
   await page.click('#btn-sound');
   await page.click('#btn-holds');

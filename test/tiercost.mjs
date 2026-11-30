@@ -5,7 +5,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const views = [['start screen', null, null, null], ['stage, cutaway', 'm25', 5, 0.6], ['supernova', 'm15', 'supernova', 0.3], ['nebula', 'm1', 'nebula', 0.5], ['black hole', 'm25', 'blackhole', 0.6]];
+const views = [['start screen', null, null, null], ['stage, cutaway', 'm25', 5, 0.6], ['supernova', 'm15', 'supernova', 0.3], ['nebula', 'm1', 'nebula', 0.5], ['black hole', 'm60', 'blackhole', 0.6]];
 const res = {};
 for (const tier of ['low', 'medium', 'high']) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

@@ -65,7 +65,7 @@ for (const [w, h, dev] of [[1366, 860, 'desktop'], [390, 844, 'phone']]) {
     }
   }
   // the completion code screen
-  await page.evaluate(() => localStorage.setItem('s2bh.progress', JSON.stringify({ nuclear: ['m1', 'm15', 'm25'] })));
+  await page.evaluate(() => localStorage.setItem('s2bh.progress', JSON.stringify({ nuclear: ['m1', 'm15', 'm60'] })));
   await page.goto(`${BASE}?tier=low`);
   await page.waitForFunction(() => document.querySelector('[data-code="nuclear"]'));
   await page.click('[data-code="nuclear"]');
@@ -73,9 +73,9 @@ for (const [w, h, dev] of [[1366, 860, 'desktop'], [390, 844, 'phone']]) {
   await audit(page, `${dev} code screen`);
   await page.evaluate(() => localStorage.clear());
   // review marks
-  await page.goto(`${BASE}?tier=low&mode=nuclear&star=m25&review=1`);
+  await page.goto(`${BASE}?tier=low&mode=nuclear&star=m60&review=1`);
   await page.waitForFunction(() => { const b = document.querySelector('.mode-btn'); return b && !b.disabled; });
-  await page.evaluate(() => window.__sim.startRun('nuclear', 'm25'));
+  await page.evaluate(() => window.__sim.startRun('nuclear', 'm60'));
   await page.waitForTimeout(200);
   await audit(page, `${dev} review marks`);
   // the pre-lab and the print page

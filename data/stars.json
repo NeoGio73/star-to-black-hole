@@ -1,6 +1,6 @@
 {
   "_about": {
-    "what": "The stars of the tool. Every duration and temperature carries its own source and status. The first build had three stars (1, 15 and 25 solar masses); the 5 solar mass star was added later and is optional: the completion code does not need it.",
+    "what": "The stars of the tool. Every duration and temperature carries its own source and status. The first build had three stars (1, 15 and 25 solar masses); the 5 solar mass star was added later, and on 30 November 2026 a 60 solar mass star took over the black-hole ending, so the 25 solar mass star now ends as a neutron star, as OpenStax Astronomy 2e gives for 10 to 40 solar masses. The 5 and 25 solar mass stars are optional: the completion code needs the 1, 15 and 60 solar mass stars.",
     "added": "radius and surface_temperature of each stage were added during the first build (status to-verify); see REVIEW.md.",
     "optional": "A star with \"optional\": true can be run like any other but is not needed for the completion code. Remove the flag to make it required.",
     "checked": "Source check of 2026-11-30: a value marked sourced or calculated was checked against the source named in its own source field; a value still marked to-verify carries a note where a search found something but not enough. REVIEW.md, section 1, lists them."
@@ -752,16 +752,288 @@
       ],
       "ending": {
         "event": "core-collapse supernova",
+        "remnant": "neutron star",
+        "remnant_mass": {
+          "value": 1.4,
+          "unit": "solar masses",
+          "source": "the typical neutron star mass: Woosley and Janka 2005 (Nature Physics 1, 147; arXiv:astro-ph/0601261), about 1.4 solar masses; checked 2026-11-30",
+          "status": "to-verify",
+          "note": "A typical figure, as for the 15 solar mass star; a 25 solar mass star may leave a somewhat heavier neutron star."
+        },
+        "status": "sourced",
+        "source": "OpenStax Astronomy 2e, section 23.2, Table 23.1: stars of 10 to 40 solar masses end in a supernova explosion that leaves a neutron star; checked 2026-11-30",
+        "note": "Changed on 30 November 2026 from a black hole (a placeholder of 5 solar masses), so the tool agrees with the textbook; the black hole now comes from the 60 solar mass star."
+      },
+      "optional": true
+    },
+    {
+      "id": "m60",
+      "label": "60 solar masses",
+      "mass_solar": 60.0,
+      "like": "a very massive blue star",
+      "origin_category": "massive",
+      "stages": [
+        {
+          "id": "hydrogen",
+          "fuel": "H",
+          "products": [
+            "He"
+          ],
+          "reactions": [
+            "cno1",
+            "cno2",
+            "cno3",
+            "cno4",
+            "cno5",
+            "cno6",
+            "cnonet"
+          ],
+          "core_temperature": {
+            "value": 58000000.0,
+            "unit": "K",
+            "source": "Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found.",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 3820000.0,
+            "unit": "years",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "radius": {
+            "value": 9.7,
+            "unit": "solar radii",
+            "source": "calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 4.69, log L/L_sun = 5.69 at the start of hydrogen burning, with L = 4 pi R^2 sigma T^4 and the IAU nominal solar radius and temperature; checked 2026-11-30",
+            "status": "calculated"
+          },
+          "surface_temperature": {
+            "value": 49000.0,
+            "unit": "K",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 4.69 at the start of hydrogen burning; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "note": "Near the end of this stage the star swells to about 450 solar radii and cools to about 8,100 K, and strong winds carry off much of its mass.",
+          "note_source": "Calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 3.91 and log L/L_sun = 5.90 at the end of hydrogen burning, mass 41.5 solar masses left of 60."
+        },
+        {
+          "id": "helium",
+          "fuel": "He",
+          "products": [
+            "C",
+            "O"
+          ],
+          "reactions": [
+            "he1",
+            "he2",
+            "henet",
+            "he3"
+          ],
+          "core_temperature": {
+            "value": 230000000.0,
+            "unit": "K",
+            "source": "Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found.",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 352000.0,
+            "unit": "years",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "radius": {
+            "value": 0.86,
+            "unit": "solar radii",
+            "source": "calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.23, log L/L_sun = 5.74 at the end of helium burning, with L = 4 pi R^2 sigma T^4 and the IAU nominal solar radius and temperature; checked 2026-11-30",
+            "status": "calculated"
+          },
+          "surface_temperature": {
+            "value": 170000.0,
+            "unit": "K",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.23 at the end of helium burning; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "envelope": "He",
+          "remark": "The winds have now blown away all of the star's hydrogen. What is left is a Wolf-Rayet star: a small, very hot star made mostly of helium.",
+          "remark_source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: at the end of helium burning the hydrogen-rich envelope is gone (bare helium core, 17.0 solar masses left)."
+        },
+        {
+          "id": "carbon",
+          "fuel": "C",
+          "products": [
+            "Ne",
+            "Na",
+            "Mg"
+          ],
+          "reactions": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "core_temperature": {
+            "value": 930000000.0,
+            "unit": "K",
+            "source": "Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found.",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 180.0,
+            "unit": "years",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "radius": {
+            "value": 0.61,
+            "unit": "solar radii",
+            "source": "calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.33, log L/L_sun = 5.84 at the end of carbon burning, with L = 4 pi R^2 sigma T^4 and the IAU nominal solar radius and temperature; checked 2026-11-30",
+            "status": "calculated"
+          },
+          "surface_temperature": {
+            "value": 210000.0,
+            "unit": "K",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.33 at the end of carbon burning; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "envelope": "He",
+          "note": "The star is now smaller than the Sun, yet it shines about 700,000 times as brightly.",
+          "note_source": "Calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log L/L_sun = 5.84 at the end of carbon burning."
+        },
+        {
+          "id": "neon",
+          "fuel": "Ne",
+          "products": [
+            "O",
+            "Mg"
+          ],
+          "reactions": [
+            "ne1",
+            "ne2"
+          ],
+          "core_temperature": {
+            "value": 1700000000.0,
+            "unit": "K",
+            "source": "Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found.",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 39.0,
+            "unit": "days",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30. The table gives 0.106 years.",
+            "status": "sourced"
+          },
+          "radius": {
+            "value": 0.56,
+            "unit": "solar radii",
+            "source": "calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.35, log L/L_sun = 5.85 at the end of neon burning, with L = 4 pi R^2 sigma T^4 and the IAU nominal solar radius and temperature; checked 2026-11-30",
+            "status": "calculated"
+          },
+          "surface_temperature": {
+            "value": 220000.0,
+            "unit": "K",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.35 at the end of neon burning; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "envelope": "He"
+        },
+        {
+          "id": "oxygen",
+          "fuel": "O",
+          "products": [
+            "Si",
+            "P",
+            "S"
+          ],
+          "reactions": [
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "core_temperature": {
+            "value": 2300000000.0,
+            "unit": "K",
+            "source": "Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found.",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 35.0,
+            "unit": "days",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30. The table gives 0.095 years.",
+            "status": "sourced"
+          },
+          "radius": {
+            "value": 0.56,
+            "unit": "solar radii",
+            "source": "calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.35, log L/L_sun = 5.85 at the end of oxygen burning, with L = 4 pi R^2 sigma T^4 and the IAU nominal solar radius and temperature; checked 2026-11-30",
+            "status": "calculated"
+          },
+          "surface_temperature": {
+            "value": 220000.0,
+            "unit": "K",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.35 at the end of oxygen burning; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "envelope": "He"
+        },
+        {
+          "id": "silicon",
+          "fuel": "Si",
+          "products": [
+            "S",
+            "Ar",
+            "Ca",
+            "Ti",
+            "Cr",
+            "Fe",
+            "Ni"
+          ],
+          "reactions": [
+            "si1",
+            "si2",
+            "si3",
+            "si4",
+            "si5",
+            "si6",
+            "si7"
+          ],
+          "core_temperature": {
+            "value": 4100000000.0,
+            "unit": "K",
+            "source": "Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found.",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 6.4,
+            "unit": "hours",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30. The table gives 7.32 × 10^-4 years.",
+            "status": "sourced"
+          },
+          "radius": {
+            "value": 0.56,
+            "unit": "solar radii",
+            "source": "calculated from Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.35, log L/L_sun = 5.85 at the end of silicon burning, with L = 4 pi R^2 sigma T^4 and the IAU nominal solar radius and temperature; checked 2026-11-30",
+            "status": "calculated"
+          },
+          "surface_temperature": {
+            "value": 220000.0,
+            "unit": "K",
+            "source": "Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity: log Teff = 5.35 at the end of silicon burning; checked 2026-11-30",
+            "status": "sourced"
+          },
+          "envelope": "He"
+        }
+      ],
+      "ending": {
+        "event": "core-collapse supernova",
         "remnant": "black hole",
         "remnant_mass": {
-          "value": 5.0,
+          "value": 17.0,
           "unit": "solar masses",
-          "source": "placeholder; the reviewer sets this",
-          "status": "draft"
+          "source": "the star's whole final mass, 17.0 solar masses, in Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30",
+          "status": "to-verify",
+          "note": "An upper limit: Limongi and Chieffi assume stars above 25 solar masses collapse whole into a black hole. If the star explodes, as the tool shows, the black hole is lighter. The reviewer sets this."
         },
-        "status": "draft",
-        "source": "Whether a star of 25 solar masses leaves a black hole depends on the model. Reviewer to rule, or to pick a different starting mass for the black hole case.",
-        "note": "Checked 2026-11-30: OpenStax Astronomy 2e, Table 23.1 gives a neutron star for stars of 10 to 40 solar masses and a black hole above 40. See DECISIONS.md, item 2."
+        "status": "sourced",
+        "source": "OpenStax Astronomy 2e, section 23.2, Table 23.1: stars of more than 40 solar masses end in a supernova explosion that leaves a black hole; checked 2026-11-30",
+        "note": "Models differ: Limongi and Chieffi 2018 (arXiv:1805.09640) assume that stars above 25 solar masses collapse whole into a black hole, without a supernova."
       }
     }
   ]
