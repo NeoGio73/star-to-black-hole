@@ -12,6 +12,8 @@ The title is set in `data/config.json` and nowhere else.
 | `?mode=nuclear` | Introductory chemistry, nuclear chemistry chapter | Completes each nuclear equation (one blank each); two half-life questions at the supernova |
 | `?mode=genchem` | General Chemistry I | Everything in Nuclear equations, plus the energy of every step in MeV and kJ/mol, the Energy tab (fusion against burning), the Light tab (Wien's law and a spectrum to match), and cards on gas pressure and the Pauli exclusion principle |
 
+**Teaching with it:** `INSTRUCTOR.md` is the instructor guide: what students practice in each mode, how long it takes, how to use the worksheets, the simplifications worth mentioning in class, and how completion codes are made and checked.
+
 Other parameters: `?star=m1|m5|m15|m25|m60` picks a star, `?tier=high|medium|low` picks a graphics setting and skips the check, `?review=1` turns on review marks.
 
 ### Checking a real device

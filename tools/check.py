@@ -26,7 +26,7 @@ PARTICLES = {"positron": (0, 1), "electron": (0, -1), "neutrino": (0, 0), "antin
 BANNED = ["gargantua", "romilly", "miller's planet", "millers planet", "miller planet",
           "the endurance", "the ranger", "kip thorne", "star wars", "starkiller", "millennium falcon"]
 SCAN_DIRS = ["src", "data", "prelab"]
-SCAN_FILES = ["index.html", "styles.css", "README.md", "REVIEW.md"]
+SCAN_FILES = ["index.html", "styles.css", "README.md", "REVIEW.md", "INSTRUCTOR.md", "DECISIONS.md"]
 
 fails, passes = [], 0
 
