@@ -222,6 +222,15 @@ input.blank[readonly] { border-color: var(--good); color: var(--good); }
 #finish-note:empty { display: none; }
 #finish-note { padding: 10px 12px; border: 1px solid var(--good); border-radius: 4px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 
+.swatch-row { display: flex; align-items: center; gap: 12px; }
+.swatch { flex: none; width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 18px rgba(255, 255, 255, 0.15); }
+.linelist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.linelist li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14.5px; }
+select { min-height: 40px; padding: 4px 8px; background: var(--ground); border: 1px solid var(--line); border-radius: 4px; }
+.ltable { border-collapse: collapse; font-size: 14px; }
+.ltable th, .ltable td { padding: 4px 10px 4px 0; text-align: left; border-bottom: 1px solid var(--hair); }
+.ltable th { font-size: 12px; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.08em; }
+
 /* periodic table */
 .pt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .pt-key { flex: 1 1 260px; }

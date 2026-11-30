@@ -381,7 +381,12 @@
     "burn_step1": "Burning hydrogen to liquid water releases {h2_combustion_molar}.",
     "burn_step2": "Per gram of hydrogen: one mole of H₂ has a mass of {h2_molar_mass}.",
     "ratio": "Divide the two energies per gram.",
-    "note": "The fusion energy comes from atomic masses, so it includes the energy from positron annihilation; the energy carried off by neutrinos is not subtracted."
+    "note": "The fusion energy comes from atomic masses, so it includes the energy from positron annihilation; the energy carried off by neutrinos is not subtracted.",
+    "fusion_title": "Fusing hydrogen",
+    "burn_title": "Burning hydrogen",
+    "ratio_title": "Fusion against burning",
+    "equation_line": "Net equation",
+    "data_says": "The data file gives"
   },
   "equation_energy": {
     "title": "Energy of this step",
@@ -396,7 +401,55 @@
     "spectrum": "Each element in the star's outer layers absorbs light at its own wavelengths, leaving dark lines. Match each line to the element that made it, using the laboratory wavelengths in the table.",
     "spectrum_note": "The lines drawn are the ones in the data, all at the same strength. A real spectrum of this star would show them at different strengths.",
     "right": "Right: {element} absorbs at {nm}.",
-    "wrong": "Not {element}. Compare the wavelength of the line with the table."
+    "wrong": "Not {element}. Compare the wavelength of the line with the table.",
+    "spectrum_colors_note": "Colors used to draw the visible spectrum, by wavelength in nm. Drawn for effect, not a color standard.",
+    "spectrum_colors": [
+      [
+        380,
+        "#3a0a5e"
+      ],
+      [
+        420,
+        "#4a1dd6"
+      ],
+      [
+        460,
+        "#1d5cff"
+      ],
+      [
+        490,
+        "#13c6e8"
+      ],
+      [
+        520,
+        "#2fd84a"
+      ],
+      [
+        565,
+        "#d6e81a"
+      ],
+      [
+        590,
+        "#ffb21a"
+      ],
+      [
+        620,
+        "#ff5a1a"
+      ],
+      [
+        680,
+        "#d31010"
+      ],
+      [
+        750,
+        "#4a0606"
+      ]
+    ],
+    "planck_title": "Brightness against wavelength",
+    "planck_description": "The glow of a body at {temp}, by wavelength from {from} to {to}. It is brightest at {peak}. The shaded band is visible light.",
+    "match_title": "Which element made this line?",
+    "table_title": "Laboratory wavelengths",
+    "line_prompt": "Line {n} is at {nm}. Which element made it?"
   },
   "lightcurve": {
     "x": "Days after the explosion",

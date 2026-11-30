@@ -71,18 +71,25 @@ export function sciText(v, sig = 3) {
 /** Friendly number: words for millions and billions, scientific beyond, separators below. */
 export function nice(v, { sig = 3, html = false } = {}) {
   const a = Math.abs(v);
-  if (a !== 0 && (a < 1e-3 || a >= 1e12)) return html ? sciHTML(v, sig) : sciText(v, sig);
+  if (a !== 0 && (a < 1e-2 || a >= 1e12)) return html ? sciHTML(v, sig) : sciText(v, sig);
   if (a >= 1e9) return `${plain(v / 1e9, sig)} billion`;
   if (a >= 1e6) return `${plain(v / 1e6, sig)} million`;
-  return plain(v, Math.max(sig, Math.ceil(Math.log10(a + 1))));
+  return plain(v, Math.max(sig, Math.ceil(Math.log10(a + 1e-9))));
 }
 
 /** Units as written in the data, with ^n turned into superscripts. */
 export function unitHTML(u) {
-  return String(u).replace(/\^(-?\d+)/g, (_, n) => `<sup>${minus(n)}</sup>`);
+  return String(u).replace(/\^(-?\d+)/g, (_, n) => `<sup>${minus(n)}</sup>`).replace(/\bH2\b/g, 'H<sub>2</sub>');
 }
 export function unitText(u) {
-  return String(u).replace(/\^(-?\d+)/g, (_, n) => supText(n));
+  return String(u).replace(/\^(-?\d+)/g, (_, n) => supText(n)).replace(/\bH2\b/g, 'H\u2082');
+}
+
+/** Significant figures as written in the data: 26.73 -> 4, 15000000 -> 2, 2579000000 -> 4. */
+export function sigOf(v) {
+  if (!v) return 1;
+  const m = Math.abs(v).toExponential(12).split('e')[0].replace('.', '').replace(/0+$/, '');
+  return Math.max(1, Math.min(12, m.length));
 }
 
 const SINGULAR = { 'solar radii': 'solar radius', 'solar masses': 'solar mass', years: 'year', months: 'month', days: 'day' };
@@ -94,18 +101,18 @@ export function valueText(obj, opts = {}) {
   const u = unitText(unitFor(obj));
   if (Array.isArray(obj.value)) {
     const unit = u.replace(/\s*\(range\)\s*$/, '');
-    return `${obj.value.map((x) => nice(x, opts)).join(' to ')} ${unit}`.trim();
+    return `${obj.value.map((x) => nice(x, { sig: sigOf(x), ...opts })).join(' to ')} ${unit}`.trim();
   }
-  return `${nice(obj.value, opts)} ${u}`.trim();
+  return `${nice(obj.value, { sig: sigOf(obj.value), ...opts })} ${u}`.trim();
 }
 export function valueHTMLText(obj, opts = {}) {
   if (!obj) return '';
   const u = unitHTML(unitFor(obj));
   if (Array.isArray(obj.value)) {
     const unit = u.replace(/\s*\(range\)\s*$/, '');
-    return `${obj.value.map((x) => nice(x, { ...opts, html: true })).join(' to ')} ${unit}`.trim();
+    return `${obj.value.map((x) => nice(x, { sig: sigOf(x), ...opts, html: true })).join(' to ')} ${unit}`.trim();
   }
-  return `${nice(obj.value, { ...opts, html: true })} ${u}`.trim();
+  return `${nice(obj.value, { sig: sigOf(obj.value), ...opts, html: true })} ${u}`.trim();
 }
 
 // ---- values with "About this value" -----------------------------------------------------------------
