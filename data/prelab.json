@@ -257,13 +257,13 @@
         "Hydrogen and most helium date from the first minutes of the universe.",
         "Stars make the elements up to the iron group by fusion and release them when they die.",
         "Elements heavier than the iron group are built by neutron capture, in dying stars and in collisions of neutron stars.",
-        "The periodic table in the tool is colored by these sources. That coloring is draft data in this build."
+        "The periodic table in the tool is colored by these sources, from Jennifer Johnson's chart of the origin of the elements."
       ],
       "reading": [
         "Hydrogen and most of the helium in the universe were made in its first few minutes, in the Big Bang. Almost everything heavier was made later, by stars.",
         "Stars build the elements up to the iron group by fusion in their cores. When the stars die, they release those elements into space, where they become part of new stars and planets, and of us.",
         "Elements heavier than the iron group are not made by fusion. They are built by neutron capture: a nucleus captures neutrons, and some of the neutrons then turn into protons by beta decay. This happens in dying stars and when neutron stars collide.",
-        "The tool colors the periodic table by these sources. In this build that coloring is draft data that has not yet been checked."
+        "The tool colors the periodic table by these sources, following Jennifer Johnson's chart of the origin of the solar system's elements. Many elements have more than one source: the element's card gives the share of each."
       ]
     },
     {

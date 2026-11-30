@@ -164,6 +164,11 @@ for e in origin["elements"]:
     ok(e["symbol"] == elements[e["Z"] - 1]["symbol"], "origin: symbol mismatch at Z = %d" % e["Z"])
     ok(len(e["sources"]) >= 1 and all(c in origin["categories"] for c in e["sources"]), "origin: bad category at Z = %d" % e["Z"])
 ok(origin["_about"]["status"] in STATUSES, "origin table has no status")
+for e in origin["elements"]:
+    if "shares" in e:
+        ok(list(e["shares"]) == [c for c in e["sources"] if c in e["shares"]] and set(e["shares"]) == set(e["sources"]), "origin: shares and sources disagree at Z = %d" % e["Z"])
+        ok(abs(sum(e["shares"].values()) - 1) < 0.01, "origin: shares do not add up to 1 at Z = %d" % e["Z"])
+ok(0 <= origin["_about"].get("accept_share", 0) < 1 and 0 <= origin["_about"].get("letter_share", 0) < 1, "origin: accept_share and letter_share are fractions")
 
 # 9: pre-lab
 prelab = load("prelab.json")

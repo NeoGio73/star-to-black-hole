@@ -63,7 +63,7 @@ function page(mode) {
   if (mode === 'elements') {
     parts.push(H(W.origin.title, W.origin.text) + `<ol class="qs">${T.origin_prompts.questions.map((x) => {
       const q = originQuestion(x.id);
-      return `<li><p>${esc(q.prompt)}</p><p>${esc(W.origin.main_source)}: ${ans(KEY ? `${q.sources[0]}${q.sources.length > 1 ? ` (also accepted: ${q.sources.slice(1).join('; ')})` : ''}` : '', 18)}</p></li>`;
+      return `<li><p>${esc(q.prompt)}</p><p>${esc(W.origin.main_source)}: ${ans(KEY ? `${q.sources[0]}${q.accepted.length > 1 ? ` (also accepted: ${q.accepted.slice(1).join('; ')})` : ''}` : '', 18)}</p></li>`;
     }).join('')}</ol>`);
   } else {
     parts.push(H(W.halflife.title, W.halflife.text) + `<ol class="qs">${T.halflife.questions.map((x) => {

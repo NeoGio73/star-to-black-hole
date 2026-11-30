@@ -34,14 +34,18 @@ export function halflifeQuestion(id) {
   return { id, prompt: fill(q.text, ctx), options, answer, why: fill(q.why, { ...ctx, answer }) };
 }
 
-/** An origin question: the element, every origin category as an option (any of its sources is right). */
+/** An origin question: the element and every origin category as an option. The main source is right, and so
+ *  is any other with at least the share the data sets (ORIGIN._about.accept_share); a smaller share is not. */
 export function originQuestion(id) {
   const q = T.origin_prompts.questions.find((x) => x.id === id);
   const e = BY_SYMBOL[q.element], o = ORIGIN_BY_Z[e.Z];
   const sources = o.sources.map((c) => ORIGIN.categories[c]);
-  const options = Object.entries(ORIGIN.categories).filter(([k]) => k !== 'none').map(([key, name]) => ({ key, name, right: o.sources.includes(key) }));
+  const min = ORIGIN._about.accept_share || 0;
+  const ok = (k) => o.sources[0] === k || (o.sources.includes(k) && (!o.shares || (o.shares[k] || 0) >= min));
+  const options = Object.entries(ORIGIN.categories).filter(([k]) => k !== 'none').map(([key, name]) => ({ key, name, right: ok(key) }));
+  const accepted = options.filter((x) => x.right).map((x) => x.name);
   return {
-    id, element: e, prompt: q.text, options, sources,
+    id, element: e, prompt: q.text, options, sources, accepted,
     right: fill(T.origin_prompts.right, { name: e.name.toLowerCase(), sources: sources.join('; ') }),
     wrong: fill(T.origin_prompts.wrong, { name: e.name.toLowerCase() }),
   };

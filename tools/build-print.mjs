@@ -66,7 +66,7 @@ const massRows = Object.entries(MASSES).filter(([k]) => k !== '_about').map(([k,
 const lineRows = SPECTRAL.lines.map((l) => `<tr><td>${esc(l.element)}</td><td>${esc(l.name)}</td><td class="num">${l.nm.toFixed(1)} nm</td>${note}</tr>`).join('');
 
 // ---- origin ------------------------------------------------------------------------------------------
-const originRows = ORIGIN.elements.map((e) => `<tr><td class="num">${e.Z}</td><td>${e.symbol}</td><td>${esc(ELEMENTS[e.Z - 1].name)}</td><td>${e.sources.map((c) => esc(ORIGIN.categories[c])).join('; ')}</td>${note}</tr>`).join('');
+const originRows = ORIGIN.elements.map((e) => `<tr><td class="num">${e.Z}</td><td>${e.symbol}</td><td>${esc(ELEMENTS[e.Z - 1].name)}</td><td>${e.sources.map((c) => `${esc(ORIGIN.categories[c])}${e.shares && e.sources.length > 1 ? ` (${Math.round(e.shares[c] * 1000) / 10}%)` : ''}`).join('; ')}${e.note ? `<br><i>${esc(e.note)}</i>` : ''}</td>${note}</tr>`).join('');
 
 // ---- science text shown by the tool (data/text.json) ----------------------------------------------------
 function textList(obj, path = '') {

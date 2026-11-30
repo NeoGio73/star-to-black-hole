@@ -10,7 +10,7 @@ This file is for the owner and the physics reviewer. It lists every value that i
 
 - **On paper:** open `print.html` and print it (about 34 pages, black and white). It lists, for each star, every stage, value, unit, source and status; every equation with its energy; the constants, atomic masses and origin table; every sentence of science text the tool shows; the pre-lab readings and questions; and every flagged value, each with a notes column.
 - **In the tool:** add `?review=1` to the address (for example `index.html?mode=nuclear&star=m15&review=1`). Every value marked `to-verify` or `draft` gets a ⚑ and its source inline. Every value is a button: select it for “About this value” (source and status). The same parameter works on the pre-lab page.
-- **Regenerating this list:** `python3 tools/check.py --list` prints the flagged values. The count below matches the check script at the time of writing: **41** (79 before the source check of 30 November 2026, section 1a, which left 35; the 60 solar mass star, section 2, added 7 and its change to the 25 solar mass star's ending removed 1).
+- **Regenerating this list:** `python3 tools/check.py --list` prints the flagged values. The count below matches the check script at the time of writing: **40** (79 before the source check of 30 November 2026, section 1a, which left 35; the 60 solar mass star, section 2, added 7 and its change to the 25 solar mass star's ending removed 1; the origin table, section 1b, is now sourced).
 
 ## 1. Values marked to-verify or draft
 
@@ -58,7 +58,6 @@ This file is for the owner and the physics reviewer. It lists every value that i
 | to-verify | `stars[4]/stages[4]/core_temperature (m60 oxygen)` | 2300000000.0 K | Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found. | yes |
 | to-verify | `stars[4]/stages[5]/core_temperature (m60 silicon)` | 4100000000.0 K | Not yet sourced for 60 solar masses. The temperature each fuel needs depends only weakly on the star's mass, so this is the 25 solar mass value (LBNL Nuclear Science Wall Chart, Table 10-1; Weaver and Woosley 1978, Table I), used until a source for 60 solar masses is found. | yes |
 | to-verify | `stars[4]/ending/remnant_mass (m60)` | 17.0 solar masses | the star's whole final mass, 17.0 solar masses, in Limongi and Chieffi 2018, Presupernova Evolution and Explosive Nucleosynthesis of Rotating Massive Stars in the Metallicity Range -3 ≤ [Fe/H] ≤ 0, ApJS 237, 13 (arXiv:1805.09640), Table 5: the 60 solar mass model without rotation at solar metallicity; checked 2026-11-30 — An upper limit: Limongi and Chieffi assume stars above 25 solar masses collapse whole into a black hole. If the star explodes, as the tool shows, the black hole is lighter. The reviewer sets this. | yes |
-| draft | `origin (data/origin/origin.json, all 118 elements)` | categories | Draft assignment written from memory of Jennifer Johnson's Origin of the Elements chart. It has NOT been transcribed from the chart. Replace it with a checked transcription before any student sees the tool. |  |
 
 ## 1a. Source check of 30 November 2026
 
@@ -98,6 +97,25 @@ Not reachable: Woosley, Heger and Weaver 2002 (Rev. Mod. Phys. 74, 1015), which 
 - **Hydrogen's molar mass**, 1.00794 g/mol: inside the CIAAW interval [1.00784, 1.00811], but current textbooks print 1.008 (`DECISIONS.md`, item 8).
 - **Drafts:** the display wavelengths (a rendering choice) and the origin table. (The 25 solar mass ending, a draft at the time of the check, was settled the same day: it now leaves a neutron star, and a 60 solar mass star leaves the black hole. See section 2 and `DECISIONS.md`, item 2.)
 
+## 1b. The origin table, transcribed from the chart (30 November 2026)
+
+`data/origin/origin.json` is now transcribed from Jennifer Johnson's chart "The Origin of the Solar System Elements", from her post on the SDSS blog of 9 January 2017 (full-size image, 3000 × 2100 pixels), and its status is `sourced`. The post says the chart shows "the approximate amount due to each process … by the amount of area". `tools/measure-origin-chart.py` measures the area of each legend color in each cell, so each element now lists its sources largest first with a measured `shares` entry. Anyone with the image can rerun it.
+
+- **58 of the 92 elements changed from the draft.** Examples:
+  - Rubidium: the draft said merging neutron stars; the chart says exploding massive stars.
+  - Polonium to protactinium: the draft said "no stable isotopes"; the chart colors them merging neutron stars, through the decay of uranium and thorium.
+  - Many elements gain a small second source: magnesium, aluminium and phosphorus from exploding white dwarfs; gold and platinum from dying low-mass stars.
+- **Near-even cells, worth a glance:**
+  - Calcium, cadmium, praseodymium and tungsten carry a note that the order of their first two sources is uncertain.
+  - Lead is split about evenly on the chart. It lists dying low-mass stars first because the post's text says they "make … most of the Pb in the solar system".
+- **Elements 93 to 118** are not on the chart (it ends at uranium). They keep "no stable isotopes", with a note.
+- **In the tool:**
+  - The cell letters mark sources with at least 5% of the element (`letter_share`).
+  - The element card gives each share ("about 50%").
+  - In the Elements mode's closing questions, the main source and any source with at least 25% (`accept_share`) count as right. So for gold, "dying low-mass stars" (7%) is not accepted.
+  - The "Draft data" badge is gone.
+- **Category label:** in the post's comments, Johnson writes that the "merging neutron stars" color would most correctly be labeled "r-process". The tool keeps the chart's label; `CREDITS.md` notes it.
+
 ## 2. Added to the data during the build
 
 All additions carry a `source` and a status of `to-verify` or `draft`. No source was invented: where no reference was checked, the source says so.
@@ -126,7 +144,7 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 
 - **The black-hole star** is now 60 solar masses (section 2); the 25 solar mass star ends as a neutron star, as OpenStax Astronomy 2e, Table 23.1 gives for 10 to 40 solar masses. Open: the black hole's mass (17 solar masses, the model's whole final mass; a supernova would leave less) and the 60 solar mass star's core temperatures (`DECISIONS.md`, item 2).
 - **Nickel-56 decay (`d1`):** the data notes that electron capture is the main channel and that the reviewer decides which form the tool shows. The tool shows the equation as it is in the data (electron capture).
-- **Origin table:** draft data written from memory of the published chart. The periodic table shows a “Draft data” badge on the origin coloring, and the closing prompts in Elements mode are answered from it.
+- **Origin table:** transcribed from the chart on 30 November 2026 (section 1b). Open: a glance at the five near-even cells, and the 25% share that counts as a right answer in the closing questions.
 - **Reaction energies** include positron annihilation (atomic masses); the tool says so wherever an energy appears. Steps with negative energies (`he1`, `c3`, `ne1`, `ec1`) are shown as steps that absorb energy.
 - **Surface temperatures and radii:** the 1 solar mass star's and the 15 solar mass star's red-supergiant values are now sourced (section 1a); the others still need checking before the colors and sizes in the 3D view can be trusted.
 
