@@ -13,7 +13,7 @@ import { createPerf } from './perf.js';
 import { blankQuestion } from './questions.js';
 import {
   STARS, C, T, CONFIG, ORIGIN, MASSES, REACTIONS, BY_SYMBOL, fill, cap, esc, valueText, valueByRef, plain, nice, elementName, colorWord, setReview,
-  UNVERIFIED, review, unitText, REQUIRED, whiteDwarfRadius,
+  UNVERIFIED, review, unitText, REQUIRED, whiteDwarfRadius, starRGB,
 } from './data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -421,6 +421,8 @@ function placeCamera(L, time) {
 // ---- overlays: scale bar, labels, badges, flash ----
 const labelHost = $('labels'), badges = $('badges'), scalebar = $('scalebar'), flashEl = $('flash');
 const tags = new Map();
+const sunMarker = document.createElement('div');
+sunMarker.className = 'sun-marker'; labelHost.appendChild(sunMarker);
 // leader lines from each layer to its label, in one SVG over the view
 const leaderSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 leaderSvg.setAttribute('class', 'leaders'); leaderSvg.setAttribute('aria-hidden', 'true');
@@ -489,7 +491,7 @@ function overlays(o, w, h) {
       if (anchor) list.push({ key: 'layer' + i, name, anchor, order: l.role === 'iron' ? 1e3 : i });
     });
     list.sort((a, b) => a.order - b.order);
-    const c = view.project(v3.set(0, 0, 0), w, h);
+    const c = view.project(view.starCenter(v3), w, h);
     const rPx = (o.starRadius / o.kmPerUnit) * ppu;
     if (c && w >= 520) {
       const tagsNow = list.map((x) => { const t = tag(x.key, x.name); if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; } return t; });
@@ -509,6 +511,33 @@ function overlays(o, w, h) {
     }
   }
   drawLeaders(leaders);
+  // the whole star, the cut one and the Sun: a label under each star, one above the Sun
+  const L = o.layout;
+  const below = (key, text, center, r) => {
+    const p = view.project(center, w, h);
+    if (!p) return;
+    const t = tag(key, text);
+    if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; }
+    t._fixed = { x: Math.max(6, Math.min(w - t._w - 6, p.x - t._w / 2)), y: Math.min(h - t._h - 60, p.y + r + 10) };
+  };
+  if (run && L && L.twin !== null && L.pairT > 0.6 && o.starVisible) {
+    const r = (o.starRadius / o.kmPerUnit) * ppu;
+    below('twin', T.view.whole_label, view.twinCenter(v3), r);
+    below('cut', T.view.cut_label, view.starCenter(v3), r);
+  }
+  let marker = false;
+  if (run && L && L.sun !== null && o.starVisible) {
+    const p = view.project(view.sunCenter(v3), w, h);
+    if (p) {
+      const t = tag('sun', L.sunDraw ? T.view.sun_label : T.view.sun_tiny_label);
+      t.classList.add('sun-tag');
+      if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; }
+      const r = L.sunDraw ? L.sunR * ppu : 7;
+      t._fixed = { x: Math.max(6, Math.min(w - t._w - 6, p.x - t._w / 2)), y: Math.max(56, p.y - r - 10 - t._h) };
+      if (!L.sunDraw) { marker = true; sunMarker.style.transform = `translate(${(p.x - 7).toFixed(1)}px, ${(p.y - 7).toFixed(1)}px)`; }
+    }
+  }
+  sunMarker.style.opacity = marker ? '1' : '0';
   if (o.earthLabel) {
     // the Earth sits to the viewer's right of the white dwarf
     v3.set(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(o.earthOffset / o.kmPerUnit);
@@ -572,8 +601,59 @@ function descText(o) {
     d = fill(T.view.star, { mass: s.label, stage: b.kind === 'stage' ? b.name : T.endings.collapse.name, color: colorWord(st.surface_temperature.value), radius: st.radius });
     if (o.cut > 0.5) d += ' ' + fill(T.view.cutaway, { layers: o.layers.map((l) => (l.role === 'envelope' ? T.view.layer_envelope : l.role === 'iron' ? T.view.layer_iron : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: elementName(l.fuel) }))).join('; ') });
     if (b.kind === 'collapse') d += ' ' + T.view.collapse;
+    if (o.layout && b.kind === 'stage') {
+      if (o.layout.pairOn) d += ' ' + T.view.pair;
+      if (o.layout.sunOn) d += ' ' + fill(o.layout.sunDraw ? T.view.sun : T.view.sun_tiny, { ratio: plain(st.radius.value) });
+    }
   } else d = fill(T.view[o.view] || T.view.summary, { ...endCtx(), remnant: s.ending.remnant });
   return `${d}${zoom} Scale bar: ${lastScaleLabel}.`;
+}
+
+// ---- the whole star beside the cut-open one, and the Sun at the same scale ----
+// On a wide view with the cutaway on, a stage shows the whole star on the left and the same star cut open on
+// the right, both drawn smaller so the layer labels still fit (the scale bar follows). The Sun is drawn to
+// the left at the same scale, unless the star is about its size; when it would be under a few pixels, a ring
+// marks where it would be. Everything here is placement: the sizes come from the data.
+let pairT = 0;
+const SUN_RGB = starRGB(C.sun_surface_temperature.value);
+function layout(o, dt) {
+  const b = director.current;
+  if (b.kind !== 'stage' || !o.starVisible) { pairT = 0; return; }
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  const pairOn = o.cut > 0.5 && w >= 600 && w / h >= 1.1;
+  const goal = pairOn ? 1 : 0;
+  pairT = reduceMotion.matches ? goal : pairT + (goal - pairT) * Math.min(1, dt * 5);
+  if (Math.abs(pairT - goal) < 0.003) pairT = goal;
+  const ppu = view.pixelsPerUnit(h);
+  const Rpx = (o.starRadius / o.kmPerUnit) * ppu;       // the star's radius on screen, as the director frames it
+  const ratio = o.starRadius / C.solar_radius.value;    // the star's radius in solar radii
+  const sunOn = ratio >= 2;
+  const gap = 18, MARK = 14;
+  // one star, centred: smaller only if the Sun would not fit to its left
+  const f1 = sunOn ? Math.min(1, (w / 2 - 10 - gap) / (Rpx * (1 + 2 / ratio))) : 1;
+  const sun1 = -(Rpx * f1 + gap + Math.max(MARK, (2 * Rpx * f1) / ratio) / 2);
+  // two stars side by side, the cut one on the right with room for its labels
+  const SEP = 1.2;                                     // centre to centre, in star diameters
+  const A = w - (w >= 520 ? 200 : 0) - 48;
+  let D = sunOn ? (A - gap) / (1 + SEP + 1 / ratio) : A / (1 + SEP);
+  if (sunOn && D / ratio < MARK) D = (A - gap - MARK) / (1 + SEP);
+  D = Math.min(D, 2 * Rpx);
+  const sunD = sunOn ? Math.max(MARK, D / ratio) : 0;
+  const total = (sunOn ? sunD + gap : 0) + (1 + SEP) * D;
+  const left = 28 + (A - total) / 2;
+  const twinX = left + (sunOn ? sunD + gap : 0) + D / 2;
+  const u = (x) => (x - w / 2) / ppu;
+  const fP = D / (2 * Rpx);
+  const lerpT = (a, c) => a + (c - a) * pairT;
+  const f = lerpT(f1, fP);
+  o.kmPerUnit /= f;
+  const sunR = C.solar_radius.value / o.kmPerUnit;
+  o.layout = {
+    main: lerpT(0, u(twinX + SEP * D)),
+    twin: pairT > 0.01 ? lerpT(0, u(twinX)) : null,
+    sun: sunOn ? lerpT(sun1 / ppu, u(left + sunD / 2)) : null,
+    sunR, sunDraw: 2 * sunR * ppu >= 3, sunRgb: SUN_RGB, pairOn, sunOn, pairT,
+  };
 }
 
 // ---- render loop ----
@@ -606,6 +686,7 @@ function tick(now) {
     if (director.beat > maxBeat) { maxBeat = director.beat; if (maxBeat === run.beats.length - 1) checkFinished(); }
     if (director.beat !== syncedBeat) { syncedBeat = director.beat; sync(); }
     placeCamera(director.look, time);
+    layout(o, dt);
   } else { o = startPose(); placeCamera(look, time); }
   view.update(dt, time, o);
   if (perfOn) renderer.info.reset();

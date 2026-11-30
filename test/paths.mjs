@@ -145,6 +145,8 @@ for (const mode of ['elements', 'nuclear', 'genchem']) {
   check(cut === false, `${mode}: the C key turns the cutaway off`);
   await page.click('#btn-cut');
   if (mode === 'genchem') {
+    // paused, so a new equation does not switch the panel to its tab while the keys are pressed
+    await page.evaluate(() => { window.__sim.director.playing = false; });
     await page.click('#tab-light');
     const n = await page.$$eval('#panel-light select', (x) => x.length);
     // answer every line by keyboard: focus the select and pick with the arrow keys until right
@@ -154,11 +156,11 @@ for (const mode of ['elements', 'nuclear', 'genchem']) {
       const want = await page.evaluate((i) => { const t = document.querySelector(`#line-${i}`).closest('li').querySelector('label').textContent; return t; }, i);
       for (let k = 0; k < 4; k++) {
         if (await sel.isDisabled()) break;
-        await sel.focus(); await page.keyboard.press('ArrowDown'); await page.waitForTimeout(40);
+        await sel.focus(); await page.keyboard.press('ArrowDown'); await page.waitForTimeout(60);
       }
       if (await page.$eval(`#line-${i}`, (s) => s.closest('li').querySelector('.feedback').textContent.length > 0)) right++;
     }
-    check(right === n, `genchem Light tab: all ${n} lines matched or shown by keyboard`);
+    check(right === n, `genchem Light tab: all ${n} lines matched or shown by keyboard (${right} of ${n})`);
   }
   check(!page.errors.length, `${mode} review and controls: no console errors ${page.errors.slice(0, 2).join(' | ')}`);
   await ctx.close();

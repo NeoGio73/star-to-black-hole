@@ -335,7 +335,14 @@
     "layer_shell": "{fuel} shell",
     "layer_iron": "Iron-group core: no fuel left",
     "shell_label": "Glowing shell",
-    "sound_note": "Sound is added for effect: space carries no sound."
+    "sound_note": "Sound is added for effect: space carries no sound.",
+    "whole_label": "The whole star",
+    "cut_label": "Cut open",
+    "sun_label": "The Sun, same scale",
+    "sun_tiny_label": "The Sun, same scale: here smaller than a dot",
+    "pair": "On the left is the whole star; on the right, the same star cut open.",
+    "sun": "The Sun is drawn to the left at the same scale: this star is about {ratio} times as wide.",
+    "sun_tiny": "At this scale the Sun would be smaller than a dot, so a small ring marks where it would be: this star is about {ratio} times as wide."
   },
   "colors": {
     "_note": "Words for the star's color by surface temperature, used in the text description of the view. Lower bound of each band in kelvin.",

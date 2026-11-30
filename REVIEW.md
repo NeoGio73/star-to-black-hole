@@ -10,7 +10,7 @@ This file is for the owner and the physics reviewer. It lists every value that i
 
 - **On paper:** open `print.html` and print it (about 34 pages, black and white). It lists, for each star, every stage, value, unit, source and status; every equation with its energy; the constants, atomic masses and origin table; every sentence of science text the tool shows; the pre-lab readings and questions; and every flagged value, each with a notes column.
 - **In the tool:** add `?review=1` to the address (for example `index.html?mode=nuclear&star=m15&review=1`). Every value marked `to-verify` or `draft` gets a ⚑ and its source inline. Every value is a button: select it for “About this value” (source and status). The same parameter works on the pre-lab page.
-- **Regenerating this list:** `python3 tools/check.py --list` prints the flagged values. The count below matches the check script at the time of writing: **78**.
+- **Regenerating this list:** `python3 tools/check.py --list` prints the flagged values. The count below matches the check script at the time of writing: **79**.
 
 ## 1. Values marked to-verify or draft
 
@@ -21,6 +21,7 @@ This file is for the owner and the physics reviewer. It lists every value that i
 | to-verify | `constants/gravitational_constant` | 6.6743e-11 m^3 kg^-1 s^-2 | CODATA 2018 |  |
 | to-verify | `constants/solar_mass` | 1.98847e+30 kg | IAU nominal value GM_sun divided by CODATA 2018 G |  |
 | to-verify | `constants/solar_radius` | 695700.0 km | IAU 2015 nominal solar radius |  |
+| to-verify | `constants/sun_surface_temperature` | 5772.0 K | IAU 2015 nominal solar values (Resolution B3): effective temperature 5772 K; added during the build for the Sun drawn beside each star | yes |
 | to-verify | `constants/earth_radius` | 6371.0 km | mean Earth radius, textbook value |  |
 | to-verify | `constants/u_to_MeV` | 931.49410242 MeV/u | CODATA 2018 |  |
 | to-verify | `constants/wien_constant` | 0.002897771955 m K | CODATA 2018 (exact from SI constants) |  |
@@ -103,7 +104,7 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 
 - **`data/stars.json`**, a fourth star: **5 solar masses** (`m5`), added on the owner's request for more stars. It is marked `optional`, so the completion code still needs only the first three; every value is `to-verify`, with a source that says no reference was checked. It also brings `ending.remnant_radius`, a white dwarf radius for this star (about 6,000 km for 0.9 solar masses, from the Nauenberg approximation as remembered): a heavier white dwarf is smaller, so the general `white_dwarf_radius` (7,000 km) is used only where a star has no value of its own.
 - **`data/stars.json`**: a `radius` (solar radii) and a `surface_temperature` (K) for every stage of every star, because the brief asks for the star's color and size to change by stage and for Wien's law from the surface temperature. The Sun's values follow the IAU 2015 nominal values; the others are typical textbook figures, marked as such. The giant and supergiant radii are the least certain.
-- **`data/constants.json`**: `planck_constant` and `boltzmann_constant` (SI, for the blackbody curve), `hydrogen_molar_mass` (1.00794 g/mol, the value `tools/check.py` uses) and `h2_molar_mass`, `days_per_year` and `days_per_month` (for the timeline's log scale), `visible_range`, and `display_rgb_wavelengths` (a rendering choice for the star's on-screen color, marked `draft`).
+- **`data/constants.json`**: `sun_surface_temperature` (5772 K, IAU 2015 nominal, for the color of the Sun drawn beside each star), `planck_constant` and `boltzmann_constant` (SI, for the blackbody curve), `hydrogen_molar_mass` (1.00794 g/mol, the value `tools/check.py` uses) and `h2_molar_mass`, `days_per_year` and `days_per_month` (for the timeline's log scale), `visible_range`, and `display_rgb_wavelengths` (a rendering choice for the star's on-screen color, marked `draft`).
 - **`data/text.json`** (new file): every sentence of science text the tool shows (captions, cards, feedback, questions, the description of the 3D view, the About box) and the formulas as TeX. Status `draft`.
 - **`data/prelab.json`**: a `reading` for each section (the pre-lab prose), `diagram` labels and explorer `help` text. The `points`, explorers and questions are unchanged.
 - **`data/config.json`**: `minutes_per_star` (15, an estimate for the pre-lab's “Before you start”), with a note.
@@ -129,7 +130,7 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 
 ## 5. Rendering choices (not science values)
 
-These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
+The Sun beside each star and the whole star beside the cut-open one are drawn at the true scale of the data (the scale bar follows when both stars are made smaller to fit); only their placement is chosen. When the Sun would be under 3 pixels across, a ring marks where it would be and the label says it would be smaller than a dot. When the star is less than twice the Sun's radius, the Sun is not drawn. These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
 
 ## 6. Proofreading notes (second night)
 

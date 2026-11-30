@@ -365,3 +365,7 @@ dialog h2[tabindex="-1"]:focus { outline: none; }
 .perf-table th, .perf-table td { padding: 3px 6px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
 .perf-table td { font-family: var(--mono); font-size: 12px; }
 .perf textarea { width: 100%; margin-top: 6px; background: var(--ground); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; font-family: var(--mono); font-size: 12px; }
+
+/* the Sun beside the star, for size */
+.tag.sun-tag { white-space: normal; max-width: 200px; border-left-color: #F2CE86; }
+.sun-marker { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border: 1.5px solid #F2CE86; border-radius: 50%; opacity: 0; transition: opacity 0.25s; pointer-events: none; }

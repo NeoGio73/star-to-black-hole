@@ -56,6 +56,18 @@ const sums = await page.locator('#eq-now .sumrow').first().evaluate((r) => r.tex
 ok(/^Mass numbers: left .+ = .+; right .+ = .+\.$/.test(sums), `the sums read with pauses: "${sums}"`);
 ok(!snap.includes('"open '), 'item list does not start a button name with "open"');
 
+// the whole star beside the cut one, and the Sun, are in the description
+const desc2 = async (cut) => {
+  await page.evaluate((cut) => { const d = window.__sim.director; d.goto(0, 0.6); d.playing = false; d.cutaway = cut; }, cut);
+  await page.waitForTimeout(1200);
+  return page.locator('#view-desc-visible').innerText();
+};
+const withCut = await desc2(true), noCut = await desc2(false);
+ok(/whole star/.test(withCut) && /Sun is drawn to the left at the same scale/.test(withCut), 'the description names the whole star beside the cut one, and the Sun');
+ok(!/whole star/.test(noCut) && /Sun is drawn/.test(noCut), 'without the cutaway: one star, and the Sun');
+const tags = await page.evaluate(() => [...document.querySelectorAll('#labels .tag')].filter((t) => t.style.opacity === '1').map((t) => t.textContent));
+ok(tags.some((t) => /The Sun/.test(t)), `the Sun is labeled in the view (${tags.join(' | ')})`);
+
 // the clock plot in General Chemistry I
 await page.goto(`${BASE}?tier=low&mode=genchem&star=m25`);
 await page.waitForFunction(() => { const b = document.querySelector('.mode-btn'); return b && !b.disabled; });

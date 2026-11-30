@@ -1,6 +1,6 @@
 # Star to Black Hole (working title)
 
-A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15 or 25 solar masses) and runs its life in stages. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
+A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15 or 25 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
 
 The title is set in `data/config.json` and nowhere else.
 
