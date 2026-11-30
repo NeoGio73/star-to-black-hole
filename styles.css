@@ -59,6 +59,8 @@ a { color: var(--blue); }
 .chip:hover { background: var(--raised); }
 .chip[aria-pressed=true] { border-color: var(--amber); background: rgba(227, 165, 53, 0.16); }
 .chip small { font-weight: 400; color: var(--ink2); font-size: 13px; }
+.narrow-only { display: none; }
+@media (max-width: 900px) { .narrow-only { display: inline; } }
 .linkbtn { background: none; border: 0; padding: 0; color: var(--blue); text-decoration: underline; cursor: pointer; font-size: inherit; }
 
 /* stage */
@@ -341,3 +343,4 @@ body.no-webgl #app { display: none; }
   .tag, .card, #flash { transition: none; }
   .round.held { animation: none; box-shadow: 0 0 0 3px rgba(227, 165, 53, 0.6); }
 }
+dialog h2[tabindex="-1"]:focus { outline: none; }

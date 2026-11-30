@@ -235,8 +235,15 @@ function checkFinished() {
 
 // ---- transport ----
 const btnPlay = $('btn-play');
-const HELD = 'Paused on a new item. Work it in the panel card marked <b>Now</b>, then press <b>Continue</b>.';
-const HELD_OPEN = 'Answer the card marked <b>Now</b> to go on. After three tries the worked answer is shown.';
+const GOTO = ' <button type="button" class="linkbtn narrow-only" data-goto-now>Go to the card</button>';
+const HELD = 'Paused on a new item. Work it in the panel card marked <b>Now</b>, then press <b>Continue</b>.' + GOTO;
+const HELD_OPEN = 'Answer the card marked <b>Now</b> to go on. After three tries the worked answer is shown.' + GOTO;
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-goto-now]')) return;
+  panel.showTab('eq');
+  const card = document.querySelector('#eq-now .card');
+  if (card) { card.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' }); const f = card.querySelector('input:not([readonly]), .opt:not([disabled])'); if (f) f.focus({ preventScroll: true }); }
+});
 let heldNudge = false;
 function togglePlay() {
   if (!director) return;
@@ -314,7 +321,12 @@ window.addEventListener('pointerdown', () => { if (prefs.sound && !sound.ready) 
 window.addEventListener('keydown', () => { if (prefs.sound && !sound.ready) sound.enable().then(() => { sound.on = prefs.sound; }); }, { once: true });
 
 // dialogs
-const openDialog = (d) => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+// open at the top, with focus on the dialog's heading (not on its last link)
+const openDialog = (d) => {
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  const h = d.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  d.scrollTop = 0; const f = d.querySelector('form'); if (f) f.scrollTop = 0;
+};
 $('btn-about').addEventListener('click', () => openDialog($('about')));
 $('btn-graphics').addEventListener('click', () => openDialog($('graphics')));
 $('start-about').addEventListener('click', () => openDialog($('about')));
