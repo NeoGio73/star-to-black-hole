@@ -30,7 +30,7 @@ export function elementSets(run, b) {
 
 export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }) {
   const panelEl = document.querySelector('.panel');
-  const TABS = ['star', 'eq', 'table'].concat(mode === 'genchem' ? ['energy', 'light'] : []);
+  const TABS = ['star', 'eq', 'table', 'hr'].concat(mode === 'genchem' ? ['energy', 'light'] : []);
   for (const t of ['energy', 'light']) { const b = $('tab-' + t); if (b) b.hidden = !TABS.includes(t); }
   let current = 'star', userTook = false;
   function showTab(name, focus = false) {

@@ -478,7 +478,8 @@
     "wien": "\\lambda_{\\max} = \\dfrac{b}{T}",
     "ideal_gas": "PV = nRT \\quad\\Rightarrow\\quad P = \\dfrac{nRT}{V}",
     "halflife": "\\dfrac{N}{N_{0}} = \\left(\\tfrac{1}{2}\\right)^{t/t_{1/2}}",
-    "clock": "\\dfrac{d\\tau}{dt} = \\sqrt{1 - \\dfrac{r_{s}}{r}}"
+    "clock": "\\dfrac{d\\tau}{dt} = \\sqrt{1 - \\dfrac{r_{s}}{r}}",
+    "luminosity": "\\frac{L}{L_\\odot} = \\left(\\frac{R}{R_\\odot}\\right)^{2}\\left(\\frac{T}{T_\\odot}\\right)^{4}"
   },
   "about": [
     "The stars, their stages, core temperatures and durations come from the data files. Many of these values are still marked “to verify”: they are typical textbook figures waiting for a check.",
@@ -497,5 +498,27 @@
     "first": "Answer this one to go on. After three tries the worked answer is shown.",
     "empty": "Type an answer first.",
     "whole_number": "Type a whole number."
+  },
+  "hr": {
+    "tab": "HR diagram",
+    "title": "The star on an HR diagram",
+    "intro": "An HR diagram, named after Hertzsprung and Russell, places a star by its surface temperature and its brightness. Hot stars are to the left and bright stars at the top. The line shows where this star goes as it ages; the dot shows where it is now.",
+    "how": "The brightness is worked out from the star's radius and surface temperature, in units of the Sun's:",
+    "x": "Surface temperature (K), hotter to the left",
+    "y": "Brightness, in Suns (log scale)",
+    "main_sequence": "Hydrogen burning (main sequence)",
+    "radius_line": "{r} solar radii",
+    "radius_line_one": "1 solar radius",
+    "sun": "Sun",
+    "others": "The other stars in the tool are drawn faintly for comparison. The dashed lines join stars of the same size.",
+    "gone": "The star has ended its life. What it leaves behind is far fainter and is not drawn here.",
+    "table_caption": "This star's stages on the diagram",
+    "col_stage": "Stage",
+    "col_temp": "Surface temperature",
+    "col_lum": "Brightness",
+    "col_radius": "Radius",
+    "times_sun": "{n} × the Sun",
+    "description": "HR diagram for the star of {mass}. It starts hydrogen burning at {t0}, {l0} times as bright as the Sun; its last stage, {last}, is at {t1}, {l1} times as bright as the Sun.",
+    "description_now": "Now: {stage}, at {t}, {l} times as bright as the Sun."
   }
 }

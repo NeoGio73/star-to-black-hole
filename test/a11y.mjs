@@ -41,7 +41,7 @@ for (const [w, h, dev] of [[1366, 860, 'desktop'], [390, 844, 'phone']]) {
     for (const [pick, label] of [[(d) => d.beats[0].items[1], 'equation'], [(d) => d.beats[5].items[d.beats[5].items.length - 1], 'iron limit'], [(d) => d.beats.find((b) => b.kind === 'supernova').items.slice(-1)[0], 'supernova'], [(d) => d.beats[d.beats.length - 1].items.slice(-1)[0], 'summary']]) {
       await page.evaluate((src) => { const d = window.__sim.director; const it = (new Function('return ' + src))()(d); d.gotoItem(it); window.__sim.panel.showItem(it); }, pick.toString());
       await page.waitForTimeout(250);
-      for (const tab of ['star', 'eq', 'table'].concat(mode === 'genchem' ? ['energy', 'light'] : [])) {
+      for (const tab of ['star', 'eq', 'table', 'hr'].concat(mode === 'genchem' ? ['energy', 'light'] : [])) {
         await page.click(`#tab-${tab}`);
         await page.waitForTimeout(80);
         await audit(page, `${dev} ${mode} ${label} ${tab} tab`);

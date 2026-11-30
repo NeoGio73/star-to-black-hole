@@ -1,6 +1,6 @@
 # Star to Black Hole (working title)
 
-A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15, 25 or 60 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
+A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15, 25 or 60 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, an HR diagram shows where the star is on the chart of temperature against brightness, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
 
 The title is set in `data/config.json` and nowhere else.
 
@@ -89,6 +89,7 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `src/director.js` | The beats of a run and what the 3D view shows at each moment |
 | `src/panel.js`, `src/equations.js` | The panel, the equation cards, feedback and worked answers |
 | `src/periodic.js`, `src/timeline.js`, `src/plots.js` | Periodic table, timeline, light curve and other plots |
+| `src/hr.js` | The HR diagram tab: every star's path, with a dot that follows the run |
 | `src/genchem.js`, `src/codescreen.js`, `src/code.js` | Energy and Light tabs, the completion code |
 | `src/perf.js` | The device check (`?perf=1`) |
 | `src/audio.js` | Sound, made in the browser with the Web Audio API |
@@ -108,7 +109,7 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/prelab.mjs` checks the pre-lab in each mode on a desktop and a phone, and without JavaScript.
 - `node test/tiers.mjs` checks the graphics check, each tier chosen by hand and reduced motion; `node test/nowebgl.mjs` checks the message without WebGL.
 - `node test/paths.mjs` covers the pause turned off, switching stars, resizing, a hidden tab, sound, review marks and the view controls.
-- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 136 views, the worksheets included; it needs `npm install --no-save axe-core`.
+- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 160 views, the worksheets and the HR diagram included; it needs `npm install --no-save axe-core`.
 - `node test/perf.mjs` checks the device check (`?perf=1`).
 - `node test/offline.mjs` opens the tool, the pre-lab and the print page with the network off after one visit online.
 - `node test/screenreader.mjs` checks what a screen reader hears: how often the live regions speak, card titles, the blank, the balance sums and the clock plot.

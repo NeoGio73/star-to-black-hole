@@ -137,6 +137,7 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 - `index.html`: the start screen, the Graphics and About dialogs, and the privacy note.
 - `src/codescreen.js`: the code screen.
 - `data/stars.json` (60 solar masses): the hydrogen and carbon stage `note`s and the helium stage `remark` (Wolf-Rayet star); `data/text.json`: `view.layer_envelope_he`, `view.sun_bigger` and the About sentence on which stars leave black holes.
+- `data/text.json`: the HR diagram tab's text (`hr`) and its formula (`formulas.luminosity`).
 - `data/worksheet.json`: the worksheets' headings, instructions and the choice of what they cover (the equations of the 1 and 15 solar mass runs; three reactions for the energy part). The questions and answers themselves are the tool's own (`src/questions.js`).
 - `index.html`: the “Without a connection” note in the About box.
 
@@ -149,6 +150,8 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 - **Surface temperatures and radii:** the 1 solar mass star's and the 15 solar mass star's red-supergiant values are now sourced (section 1a); the others still need checking before the colors and sizes in the 3D view can be trusted.
 
 ## 5. Rendering choices (not science values)
+
+- **HR diagram tab** (all modes): each star's brightness is worked out from its radius and surface temperature in the data, L = R² T⁴ in units of the Sun's, so the diagram has no values of its own; it is as good as those radii and temperatures. For the 1 solar mass star's helium stage this gives 48 times the Sun (OpenStax Table 22.4 gives 50); for the 60 solar mass star it gives back Limongi and Chieffi's luminosities. The "main sequence" band joins the five stars' hydrogen-burning points; the dashed lines join points of equal radius. The stars' remnants are not drawn.
 
 The Sun beside each star and the whole star beside the cut-open one are drawn at the true scale of the data (the scale bar follows when both stars are made smaller to fit); only their placement is chosen. When the Sun would be under 3 pixels across, a ring marks where it would be and the label says it would be smaller than a dot. When the star is less than twice the Sun's radius, the Sun is not drawn. These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
 
