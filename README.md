@@ -109,7 +109,7 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/prelab.mjs` checks the pre-lab in each mode on a desktop and a phone, and without JavaScript.
 - `node test/tiers.mjs` checks the graphics check, each tier chosen by hand and reduced motion; `node test/nowebgl.mjs` checks the message without WebGL.
 - `node test/paths.mjs` covers the pause turned off, switching stars, resizing, a hidden tab, sound, review marks and the view controls.
-- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 136 views, the worksheets included; it needs `npm install --no-save axe-core`.
+- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 160 views, the worksheets and the HR diagram included; it needs `npm install --no-save axe-core`.
 - `node test/perf.mjs` checks the device check (`?perf=1`).
 - `node test/offline.mjs` opens the tool, the pre-lab and the print page with the network off after one visit online.
 - `node test/screenreader.mjs` checks what a screen reader hears: how often the live regions speak, card titles, the blank, the balance sums and the clock plot.
