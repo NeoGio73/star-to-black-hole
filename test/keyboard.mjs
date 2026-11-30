@@ -18,6 +18,8 @@ for (const mode of modes) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   for (const star of stars) {
     const page = await context.newPage();
+    // THROTTLE=4 slows the CPU fourfold, to see the test as a slow machine would run it
+    if (process.env.THROTTLE) { const cdp = await context.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.THROTTLE) }); }
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
@@ -43,7 +45,8 @@ for (const mode of modes) {
       if (s.beat === s.n - 1 && !s.playing && s.p >= 1 && s.allDone) break;
       if (s.playing) { await page.waitForTimeout(60); continue; }
       if (s.held && s.needs && !s.done) {
-        await page.waitForTimeout(150);
+        // the tool moves focus into the card a moment after it stops; on a slow machine that moment is longer
+        await page.waitForFunction(() => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#eq-now')), null, { timeout: 2000 }).catch(() => {});
         s.inPanel = await page.evaluate(() => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#eq-now')));
         s.focus = await page.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.className));
         if (!s.inPanel) { problems.push(`answer box not focused at ${s.id} (focus: ${s.focus})`); await page.evaluate(() => window.__sim.panel.focusAnswer()); }
@@ -81,7 +84,8 @@ for (const mode of modes) {
           }
         }
         answered++;
-        await page.waitForTimeout(120);
+        // after an answer the tool moves focus to Continue once the result has been announced
+        await page.waitForFunction(() => { const it = window.__sim.director.item; const st = it && window.__sim.run.state.get(it.key); return st && st.done && document.activeElement && document.activeElement.id === 'btn-play'; }, null, { timeout: 2000 }).catch(() => {});
         const after = await page.evaluate(() => { const sim = window.__sim, it = sim.director.item; return { done: sim.run.state.get(it.key).done, focus: document.activeElement && document.activeElement.id }; });
         if (!after.done) problems.push(`item ${s.id} not done after answering`);
         if (after.focus !== 'btn-play') problems.push(`focus not on Continue after ${s.id} (${after.focus})`);
