@@ -236,7 +236,11 @@
     "unknown_symbol": "“{guess}” is not an element symbol. Use the atomic number of the missing nucleus and the periodic table.",
     "worked_A": "Mass numbers: the left adds up to {left}. On the right, the other terms add up to {others}, so the missing mass number is {left} − {others} = {answer}.",
     "worked_Z": "Atomic numbers: the left adds up to {left}. On the right, the other terms add up to {others}, so the missing atomic number is {left} − {others} = {answer}.",
-    "worked_symbol": "The missing nucleus has atomic number {answer_z}. Element {answer_z} is {name}, symbol {answer}."
+    "worked_symbol": "The missing nucleus has atomic number {answer_z}. Element {answer_z} is {name}, symbol {answer}.",
+    "check_A": "Mass numbers",
+    "check_Z": "Atomic numbers",
+    "balanced": "balanced",
+    "not_balanced": "not balanced yet"
   },
   "elements": {
     "question_protons": "How many protons does the new {nuclide} nucleus have?",
@@ -246,7 +250,12 @@
     "worked_protons": "Protons on the left: {left}. Protons in the other products: {others}. {conversion} So the new nucleus has {answer} protons: it is {name}, atomic number {answer}.",
     "worked_neutrons": "{nuclide} has mass number {a} and atomic number {z}, so it has {a} − {z} = {answer} neutrons.",
     "right_protons": "Right: {answer} protons. That is the atomic number of {name}.",
-    "right_neutrons": "Right: {a} − {z} = {answer} neutrons."
+    "right_neutrons": "Right: {a} − {z} = {answer} neutrons.",
+    "question_free_neutron": "The proton has become a neutron. How many protons does a neutron have?",
+    "worked_free_neutron": "A neutron has no charge and is not a proton: its atomic number is 0, so it has 0 protons. The captured electron's charge cancelled the proton's.",
+    "right_free_neutron": "Right: a neutron has 0 protons.",
+    "before": "Before",
+    "after": "After"
   },
   "halflife": {
     "intro": "Two questions about the decays that keep the supernova glowing.",
@@ -320,7 +329,12 @@
     "zoom_in": "The view zoomed in by {factor}.",
     "not_to_scale": "Shell thickness not to scale",
     "illustration": "Illustration",
-    "earth_label": "Earth, for size"
+    "earth_label": "Earth, for size",
+    "layer_envelope": "Outer layers, mostly hydrogen",
+    "layer_core": "{fuel} fusing in the core",
+    "layer_shell": "{fuel} shell",
+    "layer_iron": "Iron-group core: no fuel left",
+    "shell_label": "Glowing shell"
   },
   "colors": {
     "_note": "Words for the star's color by surface temperature, used in the text description of the view. Lower bound of each band in kelvin.",
@@ -411,5 +425,14 @@
     "Whether a star of 25 solar masses leaves a black hole or a neutron star depends on the model. The reviewer will rule on it.",
     "The black hole is an illustration. The bending of starlight around it is drawn simply, and nothing is placed near its horizon.",
     "The origin of each element is draft data adapted from Jennifer Johnson's chart “Origin of the Elements in the Solar System” (CC BY-SA 4.0)."
-  ]
+  ],
+  "tries": {
+    "right": "Right.",
+    "try_again": "Try again.",
+    "tries_left": "{n} of 3 tries used.",
+    "revealed": "Here is the worked answer. You can go on.",
+    "first": "Answer this one to go on. After three tries the worked answer is shown.",
+    "empty": "Type an answer first.",
+    "whole_number": "Type a whole number."
+  }
 }
