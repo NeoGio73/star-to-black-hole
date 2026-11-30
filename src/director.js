@@ -222,6 +222,8 @@ export class Director {
     } else if (b.kind === 'collapse') {
       o.starRadius = lastS.radiusKm; o.temp = lastS.temp;
       o.layers = stageLayers(run, lastS.stageIndex, 1);
+      // silicon now burns in a shell around the new iron-group core
+      const si = o.layers[o.layers.length - 1]; si.role = 'shell'; si.inner = LAYER_EDGES[7];
       // the iron-group core appears, then collapses
       const appear = smooth(seg(p, 0.04, 0.3)), fall = smooth(seg(p, 0.5, 0.78));
       o.layers.push({ fuel: 'Fe', role: 'iron', outer: LAYER_EDGES[7] * appear * (1 - 0.97 * fall), inner: 0, color: FUEL_COLORS.Fe });

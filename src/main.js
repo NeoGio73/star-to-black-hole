@@ -414,6 +414,17 @@ function placeCamera(L, time) {
 // ---- overlays: scale bar, labels, badges, flash ----
 const labelHost = $('labels'), badges = $('badges'), scalebar = $('scalebar'), flashEl = $('flash');
 const tags = new Map();
+// leader lines from each layer to its label, in one SVG over the view
+const leaderSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+leaderSvg.setAttribute('class', 'leaders'); leaderSvg.setAttribute('aria-hidden', 'true');
+$('labels').appendChild(leaderSvg);
+let leaderKey = '';
+function drawLeaders(list) {
+  const key = list.map((l) => l.map((v) => v.toFixed(0)).join(',')).join(';');
+  if (key === leaderKey) return;
+  leaderKey = key;
+  leaderSvg.innerHTML = list.map(([x1, y1, x2, y2]) => `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.6"/><polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${(x2 - 10).toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/>`).join('');
+}
 function tag(key, text) {
   let t = tags.get(key);
   if (!t) { t = document.createElement('div'); t.className = 'tag'; labelHost.appendChild(t); tags.set(key, t); t._text = ''; }
@@ -458,19 +469,39 @@ function overlays(o, w, h) {
   if (flashEl._f !== f) { flashEl._f = f; flashEl.style.opacity = String(f); }
 
   // labels
-  for (const t of tags.values()) t._used = false;
+  for (const t of tags.values()) { t._used = false; t._fixed = null; }
+  const leaders = [];
   if (run && o.cut > 0.5 && o.layers && o.layers.length && o.starVisible) {
+    // the layers' names in a column beside the star, outside in, each with a line to its layer
+    const list = [];
     o.layers.forEach((l, i) => {
       if (l.outer < 0.02) return;
       const name = l.role === 'envelope' ? T.view.layer_envelope : l.role === 'iron' ? T.view.layer_iron
         : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: cap(elementName(l.fuel)) });
-      const anchor = view.layerAnchor(i, l.inner, l.outer, v3);
-      const s = view.project(anchor, w, h);
-      if (!s) return;
-      const t = tag('layer' + i, name);
-      t._x = s.x; t._y = s.y;
+      const anchor = view.project(view.layerAnchor(i, l.inner, l.outer, v3), w, h);
+      if (anchor) list.push({ key: 'layer' + i, name, anchor, order: l.role === 'iron' ? 1e3 : i });
     });
+    list.sort((a, b) => a.order - b.order);
+    const c = view.project(v3.set(0, 0, 0), w, h);
+    const rPx = (o.starRadius / o.kmPerUnit) * ppu;
+    if (c && w >= 520) {
+      const tagsNow = list.map((x) => { const t = tag(x.key, x.name); if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; } return t; });
+      const colW = Math.max(...tagsNow.map((t) => t._w));
+      const rowH = (tagsNow[0] ? tagsNow[0]._h : 24) + 5;
+      let x = c.x + rPx * 0.98 + 26;
+      if (x + colW > w - 8) x = Math.max(8, w - colW - 8);
+      let y = c.y - ((list.length - 1) * rowH) / 2;
+      y = Math.max(52, Math.min(h - 70 - list.length * rowH, y));
+      list.forEach((item, k) => {
+        const t = tagsNow[k];
+        t._fixed = { x, y: y + k * rowH };
+        leaders.push([item.anchor.x, item.anchor.y, x, y + k * rowH + t._h / 2]);
+      });
+    } else {
+      list.forEach((item) => { const t = tag(item.key, item.name); t._x = item.anchor.x; t._y = item.anchor.y; });
+    }
   }
+  drawLeaders(leaders);
   if (o.earthLabel) {
     // the Earth sits to the viewer's right of the white dwarf
     v3.set(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(o.earthOffset / o.kmPerUnit);
@@ -486,7 +517,13 @@ function overlays(o, w, h) {
   }
   // place, stacking labels that would overlap
   const boxes = [];
-  const sorted = [...tags.values()].filter((t) => t._used).sort((a, b) => a._y - b._y);
+  for (const t of tags.values()) {
+    if (!t._used || !t._fixed) continue;
+    boxes.push({ x: t._fixed.x, y: t._fixed.y, w: t._w, h: t._h });
+    t.style.transform = `translate(${t._fixed.x.toFixed(1)}px, ${t._fixed.y.toFixed(1)}px)`;
+    t.style.opacity = '1';
+  }
+  const sorted = [...tags.values()].filter((t) => t._used && !t._fixed).sort((a, b) => a._y - b._y);
   for (const t of sorted) {
     if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; }
     let x = t._x + 10, y = t._y - t._h / 2;

@@ -71,6 +71,9 @@ a { color: var(--blue); }
 #gl { display: block; width: 100%; height: 100%; }
 #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #FFFFFF 0, rgba(255, 247, 228, 0.95) 18%, rgba(255, 214, 150, 0.55) 45%, rgba(255, 190, 120, 0) 80%); opacity: 0; pointer-events: none; }
 #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#labels .leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#labels .leaders polyline { fill: none; stroke: rgba(236, 232, 223, 0.75); stroke-width: 1; }
+#labels .leaders circle { fill: #ECE8DF; stroke: #0B0E11; stroke-width: 1; }
 .tag { position: absolute; left: 0; top: 0; padding: 3px 8px; background: rgba(8, 11, 14, 0.78); border-left: 2px solid var(--amber); border-radius: 2px; font-size: 13.5px; font-weight: 600; line-height: 18px; white-space: nowrap; will-change: transform; transition: opacity 0.25s; opacity: 0; }
 .hud { position: absolute; pointer-events: none; }
 .beat-title { left: 18px; top: 16px; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; background: rgba(8, 11, 14, 0.62); border-radius: 4px; }
