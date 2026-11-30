@@ -5,6 +5,12 @@
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
+// which stars still have values to check: the review-mark checks below follow the data, not a fixed star
+const UNCHECKED = ['to-verify', 'draft'];
+const STARS = JSON.parse(require('fs').readFileSync(new URL('../data/stars.json', import.meta.url), 'utf8')).stars;
+const flaggedDurations = (s) => s.stages.filter((st) => UNCHECKED.includes(st.duration.status)).length;
+const DUR_STAR = STARS.find((s) => flaggedDurations(s) > 0) || STARS.find((s) => s.id === 'm5');
+const MARK_STAR = STARS.find((s) => ['core_temperature', 'duration'].some((k) => UNCHECKED.includes(s.stages[0][k].status))) || STARS.find((s) => s.id === 'm15');
 const BASE = process.env.BASE || 'http://127.0.0.1:8123/';
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
 let fail = 0;
@@ -148,19 +154,20 @@ for (const mode of ['elements', 'nuclear', 'genchem']) {
   await ctx.close();
 }
 
-// 5a. the timeline flags durations still to be checked: the 5 solar mass star has two
+// 5a. the timeline flags durations still to be checked (a star that has some, if any star does)
 {
-  const { ctx, page } = await open('nuclear', 'm5', '&review=1');
+  const { ctx, page } = await open('nuclear', DUR_STAR.id, '&review=1');
   await page.click('.mode-btn[data-mode="nuclear"]');
   await page.waitForTimeout(300);
   const flags = await page.$$eval('#timeline .d', (x) => x.filter((e) => e.textContent.includes('⚑')).length);
-  check(flags === 2, `review marks: the 5 solar mass star's two unchecked durations are flagged on the timeline (${flags})`);
+  check(flags === flaggedDurations(DUR_STAR), `review marks: the ${DUR_STAR.id} star's ${flaggedDurations(DUR_STAR)} unchecked durations are flagged on the timeline (${flags})`);
   await ctx.close();
 }
 
 // 5. review marks in every mode, the timeline, the view controls and keyboard shortcuts
 for (const mode of ['elements', 'nuclear', 'genchem']) {
-  const { ctx, page } = await open(mode, 'm15', '&review=1');
+  // a star whose first stage still has a value to check, so the panel must show marks
+  const { ctx, page } = await open(mode, MARK_STAR.id, '&review=1');
   await page.click(`.mode-btn[data-mode="${mode}"]`);
   await page.waitForTimeout(300);
   const marks = await page.$$eval('.rv-mark, .rv', (x) => x.length);
