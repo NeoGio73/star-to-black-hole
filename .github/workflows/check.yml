@@ -45,7 +45,7 @@ jobs:
           cache: npm
       - run: npm ci
       # Playwright is a test tool only, so it is not in package.json; this is the version the tests were written with
-      - run: npm install --no-save playwright@1.63.0
+      - run: npm install --no-save playwright@1.63.0 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - name: Serve the site
         run: |
@@ -59,6 +59,8 @@ jobs:
         run: node test/tiers.mjs
       - name: No WebGL
         run: node test/nowebgl.mjs
+      - name: Accessibility audit (axe-core, WCAG 2.2 A and AA)
+        run: node test/a11y.mjs
       - name: Every star in every mode, by keyboard only
         run: node test/keyboard.mjs
       - name: Wrong answers never trap the student
