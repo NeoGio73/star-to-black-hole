@@ -227,7 +227,8 @@ input.blank[readonly] { border-color: var(--good); color: var(--good); }
 .pt-key { flex: 1 1 260px; }
 .pt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; }
 .lg { display: inline-flex; align-items: center; gap: 5px; }
-.pt-grid { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(7, auto) 8px repeat(2, auto); gap: 2px; }
+.pt-scroll { overflow-x: auto; padding-bottom: 4px; }
+.pt-grid { min-width: 560px; display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(7, auto) 8px repeat(2, auto); gap: 2px; }
 .pt-el { position: relative; aspect-ratio: 1 / 1.08; min-width: 0; padding: 1px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: #161B20; border: 1px solid #2A323A; border-radius: 2px; color: var(--muted); cursor: pointer; line-height: 1; overflow: hidden; }
 .pt-el .z { position: absolute; left: 2px; top: 1px; font-size: 9px; font-family: var(--mono); }
 .pt-el .sym { font-size: clamp(10px, 1.3vw, 16px); font-weight: 600; }
@@ -307,8 +308,9 @@ body.no-webgl #app { display: none; }
   .controls { flex-wrap: wrap; }
 }
 @media (max-width: 600px) {
-  .tl-seg { min-width: 40px; padding: 3px 4px; }
-  .tl-seg .d { font-size: 10.5px; }
+  .tl-seg { min-width: 40px; padding: 3px 4px; justify-content: flex-start; }
+  .tl-seg .t { font-size: 12.5px; }
+  .tl-seg .d { font-size: 10.5px; white-space: normal; line-height: 1.15; }
   .hud-controls .chip { min-height: 40px; padding: 0 9px; font-size: 13px; }
   .start-title { font-size: 28px; }
   .start-card { padding: 16px; }
@@ -318,7 +320,8 @@ body.no-webgl #app { display: none; }
 }
 @media (max-width: 480px) {
   .tabpanel { padding-left: 12px; padding-right: 12px; }
-  #btn-sound span, #btn-holds span { display: none; }
+  /* icon only, but the name stays for screen readers */
+  #btn-sound span, #btn-holds span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .scalebar { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

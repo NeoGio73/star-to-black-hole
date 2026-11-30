@@ -278,7 +278,13 @@ syncHolds();
 // star picker in the top bar: starts a new run for that star in the same mode
 $('star-pick').innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="false" title="${esc(cap(s.like))}">${esc(s.label)}</button>`).join('');
 for (const b of document.querySelectorAll('#star-pick button')) {
-  b.addEventListener('click', () => { if (mode) startRun(mode, b.dataset.star); });
+  b.addEventListener('click', () => {
+    if (!mode || (run && b.dataset.star === starId)) return;
+    // answered work on an unfinished star would be lost: ask first
+    const started = run && run.beats.flatMap((x) => x.items).some((it) => { const st = run.state.get(it.key) || {}; return it.needs && (st.done || st.tries); });
+    if (started && !progress[mode].includes(starId) && !window.confirm('Start this star? Your answers for the current star are not kept.')) return;
+    startRun(mode, b.dataset.star);
+  });
 }
 
 // sound: off until turned on

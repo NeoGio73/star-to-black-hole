@@ -199,7 +199,7 @@ export function createPanel({ mode, onGoto, onChange }) {
     const chip = (s) => `<span class="chip-el" title="${esc(BY_SYMBOL[s].name)}">${s}</span>`;
     const draft = UNVERIFIED.has(ORIGIN._about.status) ? ' <span class="badge draft">Draft data</span>' : '';
     const open = allItems().filter((it) => it.needs && !(run.state.get(it.key) || {}).done);
-    const openHTML = open.length ? `<div class="open"><p><b>${open.length} ${open.length === 1 ? 'item is' : 'items are'} still open.</b> Finish ${open.length === 1 ? 'it' : 'them'} to complete this star:</p><ul>${open.map((it) => `<li><button type="button" class="btn small-btn" data-goto="${it.key}">${esc(itemTitle(it).where)}: ${esc(itemTitle(it).title)}</button></li>`).join('')}</ul></div>` : '';
+    const openHTML = open.length ? `<div class="open"><p><b>${open.length} ${open.length === 1 ? 'item is' : 'items are'} still open.</b> Finish ${open.length === 1 ? 'it' : 'them'} to complete this star:</p><ul>${open.slice(0, 5).map((it) => `<li><button type="button" class="btn small-btn" data-goto="${it.key}">${esc(itemTitle(it).where)}: ${esc(itemTitle(it).title)}</button></li>`).join('')}</ul>${open.length > 5 ? `<p class="small muted">and ${open.length - 5} more, listed under “Everything in this run”.</p>` : ''}</div>` : '';
     return `<p>${esc(T.summary.made)}</p><p class="chips">${madeSyms.map(chip).join('')}</p>
       <p class="muted small">${esc(listWords(names(madeSyms)))}.</p>
       <p>${fill(T.summary.released, { category: esc(ORIGIN.categories[run.star.origin_category]) })}${draft}</p><p class="chips">${relSyms.map(chip).join('')}</p>

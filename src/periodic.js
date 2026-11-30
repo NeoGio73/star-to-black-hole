@@ -35,7 +35,7 @@ export function createPeriodic(host, { onSelect } = {}) {
       <span class="muted small pt-key">Number in each cell: atomic number. <span class="mk-made" aria-hidden="true"></span> made by this star · <span class="mk-rel" aria-hidden="true"></span> released when it dies</span>
     </div>
     <div class="pt-legend" id="pt-legend" hidden></div>
-    <div class="pt-grid" id="pt-grid" role="group" aria-label="Periodic table. Use the arrow keys to move between elements."></div>
+    <div class="pt-scroll"><div class="pt-grid" id="pt-grid" role="group" aria-label="Periodic table. Use the arrow keys to move between elements."></div></div>
     <div class="pt-card" id="pt-card" aria-live="polite"></div>`;
   const grid = host.querySelector('#pt-grid'), card = host.querySelector('#pt-card'), legend = host.querySelector('#pt-legend');
   const btnOrigin = host.querySelector('#pt-origin');
