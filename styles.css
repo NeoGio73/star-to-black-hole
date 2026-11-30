@@ -380,3 +380,22 @@ dialog h2[tabindex="-1"]:focus { outline: none; }
 .hr-table th, .hr-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--hair); font-weight: 400; }
 .hr-table thead th { color: var(--ink2); font-weight: 600; }
 .hr-table td { font-family: var(--mono); font-size: 12.5px; }
+
+/* the HR chart (markup from src/hrchart.js, shared with the pre-lab, which colors it for paper) */
+.hr-svg .hr-grid { stroke: #2A323A; }
+.hr-svg .hr-tick { font-size: 11px; fill: #8B949C; }
+.hr-svg .hr-axis { font-size: 12px; fill: #A7AFB6; }
+.hr-svg .hr-radius { stroke: #5B6672; stroke-width: 1; stroke-dasharray: 3 4; }
+.hr-svg .hr-radius-label { font-size: 10px; fill: #8B949C; }
+.hr-svg .hr-ms { fill: none; stroke: #6FA8E8; stroke-width: 9; stroke-opacity: .25; stroke-linecap: round; stroke-linejoin: round; }
+.hr-svg .hr-ms-label { font-size: 10px; fill: #6FA8E8; }
+.hr-svg .hr-track polyline { fill: none; stroke: #5B6672; stroke-width: 1.2; stroke-linejoin: round; }
+.hr-svg .hr-track circle { fill: #5B6672; }
+.hr-svg .hr-mass { font-size: 10px; fill: #8B949C; }
+.hr-svg .hr-track.on polyline { stroke: #E3A535; stroke-width: 2.5; }
+.hr-svg .hr-track.on circle { fill: #E3A535; stroke: #E3A535; stroke-width: 3; }
+.hr-svg .hr-track.on .hr-mass { fill: #E3A535; font-weight: 700; }
+.hr-svg .hr-sun { fill: none; stroke: #ECE8DF; stroke-width: 1.2; }
+.hr-svg .hr-sun-label { font-size: 11px; fill: #ECE8DF; }
+.hr-svg .hr-ring { fill: none; stroke: #FFFFFF; stroke-width: 1.5; }
+.hr-svg .hr-dot { fill: #FFFFFF; }

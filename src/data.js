@@ -154,6 +154,8 @@ export function fill(str, ctx = {}, { html = false } = {}) {
 }
 /** Fill and capitalize the first letter. */
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** An element's share from one cosmic source, as the periodic table's card gives it: to the nearest 5%. */
+export const shareWords = (x) => (x >= 0.05 ? `about ${Math.round((x * 100) / 5) * 5}%` : 'less than 5%');
 
 // ---- nuclides and particles -------------------------------------------------------------------------
 export const elementName = (sym) => (BY_SYMBOL[sym] ? BY_SYMBOL[sym].name.toLowerCase() : sym);

@@ -81,7 +81,7 @@ Your answer:
 ## 6. The extra stars (5 and 25 solar masses)
 
 **Now.** Two stars are marked `optional`: students can run them, and the start screen calls them extras, but the completion code does not need them.
-- **5 solar masses:** a blue-white star that ends as a white dwarf of about 0.9 solar masses, smaller than the Sun's. Its values are all `to-verify`: no source consulted covers that mass.
+- **5 solar masses:** a blue-white star that ends as a white dwarf of about 1.0 solar masses, about Sirius B's mass and size (5,600 km), smaller than Earth. Since the second source check (30 November), its lifetimes come from the Geneva grid (Ekström et al. 2012) and its white dwarf from Cummings et al. 2018 and Sirius B; its core temperatures, radii and surface temperatures are still `to-verify` (`REVIEW.md`, section 1c).
 - **25 solar masses:** your original third star. It now ends as a neutron star (item 2).
 
 **Choices**
@@ -94,7 +94,7 @@ Your answer:
 
 ## 7. The answer key, and the print page
 
-**Now.** Three worksheets are published with the site (`worksheet/elements.html`, `nuclear.html`, `genchem.html`, linked from the About box): each star's stages, every equation of the 1 and 15 solar mass runs, and the closing questions of the mode (plus energy from mass and Wien's law in General Chemistry I). The answer key is made from the same questions by `npm run key` into `answer-key/`, which git ignores, so it is not in the public repository or on the site. I sent you the three keys as files.
+**Now.** Three worksheets are published with the site (`worksheet/elements.html`, `nuclear.html`, `genchem.html`, linked from the About box): each star's stages, every equation of the 1 and 15 solar mass runs, the closing questions of the mode, and (since 30 November) a part on the HR diagram; General Chemistry I adds energy from mass, Wien's law and a brightness from radius and temperature. The answer key is made from the same questions by `npm run key` into `answer-key/`, which git ignores, so it is not in the public repository or on the site. I sent you the three keys as files.
 
 **But:** `print.html`, the reviewer's page, is public and linked from the About box, and it shows every equation complete. A student who finds it has most of the nuclear-equation answers. (The tool's own code also contains every answer, as any web page that checks answers must; that takes more effort to read.)
 
@@ -113,7 +113,30 @@ Your answer:
 - **Minutes per star.** `minutes_per_star: 15` is my estimate for the pre-lab's "Before you start". Change after you have timed a run.
 - **The "not registered" warning.** It uses your game's sentence without its "Graybox build:" prefix. Keep or reword.
 - **The pause switch** ("Pause at each equation") is in the top bar, which appears once a run starts. Should the start screen have it too, for running on a projector?
-- **Radii and surface temperatures.** I added these for every stage so the star's size and color can change. The source check confirmed the 1 solar mass star's and the 15 solar mass star's red-supergiant values; the rest are still `to-verify`, with notes giving the nearest source found (`REVIEW.md`, sections 1 and 1a).
+- **Radii and surface temperatures.** I added these for every stage so the star's size and color can change. The 1, 15 and 60 solar mass stars' values are now sourced or calculated; the 5 solar mass star's are still `to-verify`, and the 25 solar mass star's wait on item 9 (`REVIEW.md`, sections 1a and 1c).
 - **Hydrogen's molar mass.** The data uses 1.00794 g/mol (inside the official CIAAW interval, and the value the check script uses); current textbooks and periodic tables print 1.008. Switch to 1.008 so the Energy tab matches what students see? Nothing shown at three or four significant figures changes.
 
 Your answers:
+
+---
+
+## 9. The 25 solar mass star: red supergiant or Wolf-Rayet star?
+
+**Now.** The tool shows the 25 solar mass star as a red supergiant from helium burning to the end: 800 to 1,100 times the Sun's radius, 3,500 to 3,800 K. These are typical figures, still `to-verify`. It ends as a neutron star.
+
+**What the models say.** Both modern model grids make it a red supergiant for part of its helium burning, and both have its winds strip most of its hydrogen afterwards. They disagree on how far:
+- **Limongi and Chieffi 2018**, the source of the 60 solar mass star: by the end of helium burning it has no hydrogen left at its surface. It is a Wolf-Rayet star like the 60 solar mass star: about 145,000 K and smaller than the Sun, to the end.
+- **Ekström et al. 2012** (the Geneva grid): stars of 25 to 40 solar masses "evolve back to the blue after a red supergiant phase", keeping some hydrogen.
+- **Weaver, Zimmerman and Woosley 1978**, older models with weaker winds: still a red supergiant at carbon ignition (960 solar radii, 4,360 K).
+
+**Options**
+- **A. Keep the red supergiant to the end** (now). The textbook picture and the simplest. Students already meet a red supergiant in the 15 solar mass star; this one is a larger version of it.
+- **B. Follow Limongi and Chieffi, as for the 60 solar mass star.** Every value comes from one table, and the star becomes a Wolf-Rayet star from helium burning on. It would then look much like the 60 solar mass star, apart from its ending (a neutron star, not a black hole).
+- **C. Red supergiant in helium burning, then hot and stripped.** The helium stage keeps a red supergiant; the late stages take Limongi and Chieffi's values, with a caption saying the winds have blown its outer layers away. Closest to what both grids share, but it mixes sources within one star.
+- **D. Remove the star.** It is an extra: the completion code does not need it.
+
+**What changes:** only the 25 solar mass star's `radius` and `surface_temperature` in `data/stars.json` (and, for C, one `remark`). I would source every new value as for the 60 solar mass star, and the HR diagram, worksheets and key follow by themselves.
+
+**My recommendation:** A for now, with its values left flagged. The choice is about the outer layers only, and the tool teaches the core. If you or the reviewer prefer the modern picture, C shows students that heavy stars can lose their outer layers before they explode.
+
+Your answer:

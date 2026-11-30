@@ -120,6 +120,13 @@
       "source": "NASA, The Lives, Times, and Deaths of Stars",
       "status": "sourced"
     },
+    "black_hole_boundary": {
+      "value": 40.0,
+      "unit": "solar masses (starting mass)",
+      "source": "OpenStax Astronomy 2e, section 23.2, Table 23.1: stars of 10 to 40 solar masses leave a neutron star; stars of more than 40 solar masses end in a supernova explosion that leaves a black hole; checked 2026-11-30",
+      "status": "sourced",
+      "note": "A textbook rule of thumb, the one the tool follows for its stars. Models differ: Limongi and Chieffi 2018 (arXiv:1805.09640) have stars above 25 solar masses collapse whole into a black hole. Added for the pre-lab."
+    },
     "chandrasekhar_limit": {
       "value": 1.44,
       "unit": "solar masses",
@@ -143,11 +150,11 @@
       "status": "calculated"
     },
     "white_dwarf_radius": {
-      "value": 7000.0,
+      "value": 8600.0,
       "unit": "km",
-      "source": "about Earth-size (NASA describes it as roughly Earth-sized); the number itself is unchecked",
-      "status": "to-verify",
-      "note": "Checked 2026-11-30: OpenStax Astronomy 2e (section 23.1) confirms that a heavier white dwarf is smaller, but gives the radius only in a graph. No numeric source found yet for a white dwarf of 0.6 solar masses."
+      "source": "Bond, Bergeron and Bédard 2017, Astrophysical Implications of a New Dynamical Mass for the Nearby White Dwarf 40 Eridani B, ApJ 848, 16 (arXiv:1709.00478), Table 1: Procyon B, a white dwarf of 0.592 solar masses (the closest measured mass to the tool's 0.57), has a radius of 0.01232 solar radii (8,570 km with the IAU nominal solar radius), rounded to 8,600 km; checked 2026-11-30",
+      "status": "sourced",
+      "note": "Checked 2026-11-30: OpenStax Astronomy 2e (section 23.1) confirms that a heavier white dwarf is smaller, but gives the radius only in a graph. No numeric source found yet for a white dwarf of 0.6 solar masses. Second source check, 30 November 2026: the same table gives 40 Eridani B (0.573 solar masses, hotter) 0.01308 solar radii, about 9,100 km. The earlier figure was 7,000 km."
     },
     "neutron_star_radius": {
       "value": 13.0,
@@ -194,7 +201,7 @@
       "unit": "days per year",
       "source": "Julian year (IAU definition); added during the build",
       "status": "to-verify",
-      "note": "The Julian year is defined as 365.25 days. The IAU page on units could not be fetched on 2026-11-30 (404), so the definition is not yet cited from a page."
+      "note": "The Julian year is defined as 365.25 days. The IAU page on units could not be fetched on 2026-11-30 (404), so the definition is not yet cited from a page. Second source check, 30 November 2026: the IAU pages on units have moved and the new ones were not found; still not cited from a page."
     },
     "days_per_month": {
       "value": 30.4375,
@@ -205,12 +212,12 @@
     "visible_range": {
       "value": [
         380.0,
-        750.0
+        700.0
       ],
       "unit": "nm (range)",
-      "source": "range of visible light as printed in general chemistry textbooks; added during the build",
-      "status": "to-verify",
-      "note": "Checked 2026-11-30: OpenStax Chemistry 2e (section 6.1) shows the visible range only in a figure, not in the text. Still to be checked."
+      "source": "NASA Science, Visible Light (science.nasa.gov/ems/09_visiblelight): “Typically, the human eye can detect wavelengths from 380 to 700 nanometers”; checked 2026-11-30",
+      "status": "sourced",
+      "note": "Checked 2026-11-30: OpenStax Chemistry 2e (section 6.1) shows the visible range only in a figure, not in the text. Still to be checked. Second source check, 30 November 2026. The earlier figure was 380 to 750 nm."
     },
     "display_rgb_wavelengths": {
       "value": [

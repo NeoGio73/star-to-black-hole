@@ -31,8 +31,9 @@
   },
   "origin": {
     "title": "Where the elements in you came from",
-    "text": "At the end of a run, from the origin coloring of the periodic table. Name the main source; the tool accepts any source listed for the element.",
-    "main_source": "Main source"
+    "text": "At the end of a run, from the origin coloring of the periodic table. Name the main source. The tool also accepts any other source that made at least {accept} of the element.",
+    "main_source": "Main source",
+    "not_accepted": "On the chart but too small to count"
   },
   "halflife": {
     "title": "Half-life",
@@ -52,6 +53,24 @@
     "text": "From the Light tab: use Wien's law to find the wavelength at which each star shines brightest while it burns hydrogen.",
     "col_star": "Star",
     "col_temp": "Surface temperature",
-    "col_peak": "Peak wavelength"
+    "col_peak": "Peak wavelength",
+    "constant": "Wien's constant"
+  },
+  "hr": {
+    "title": "The star on an HR diagram",
+    "text": "From the HR diagram tab. For each star, write the surface temperature and the brightness where it starts (hydrogen burning) and in its last stage. Then say which way its point moved on the diagram from the first to the last: left or right, up or down.",
+    "stars": ["m1", "m15", "m60"],
+    "col_star": "Star",
+    "col_stage": "Stage",
+    "col_move": "Moved",
+    "temp": "Surface temperature",
+    "lum": "Brightness",
+    "left_q": "Which of these stars moves to the left on the diagram as it ages, getting hotter at its surface? What happens to it?",
+    "size_q": "In its last stage, the star of {star} is cooler at its surface than the Sun, yet far brighter. What does that tell you about its size?",
+    "size_star": "m15",
+    "size_key": "It is far larger than the Sun: {r}. Each square meter of a cool surface gives off less light than the Sun's, so only a huge surface can make it so bright.",
+    "calc_q": "Use the formula on the HR tab to find the brightness of the star of {star} while it burns helium, from its radius, {r}, and its surface temperature, {t}. The Sun's surface temperature is {tsun}.",
+    "calc_star": "m15",
+    "calc_stage": "helium"
   }
 }

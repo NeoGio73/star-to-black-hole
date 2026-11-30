@@ -73,6 +73,28 @@
   svg .ns { fill: #9ec0ff; stroke: #1f4f9a; stroke-width: 2; }
   svg .bh { fill: #000; stroke: #666; stroke-width: 2; stroke-dasharray: 3 3; }
   svg .ball { stroke: #555; }
+  figure.diagram figcaption { max-width: 560px; margin: 8px auto 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  /* the HR chart (markup from src/hrchart.js, shared with the tool, which colors it for a dark screen) */
+  .hr-svg text { font-family: var(--text); }
+  .hr-svg .hr-grid { stroke: #e2dbc9; }
+  .hr-svg .hr-tick { font-size: 11px; fill: var(--ink-2); }
+  .hr-svg .hr-axis { font-size: 12px; fill: var(--ink); }
+  .hr-svg .hr-radius { stroke: #9a927d; stroke-width: 1; stroke-dasharray: 3 4; }
+  .hr-svg .hr-radius-label { font-size: 10px; fill: #5e5a4c; }
+  .hr-svg .hr-ms { fill: none; stroke: #1f4f9a; stroke-width: 9; stroke-opacity: .16; stroke-linecap: round; stroke-linejoin: round; }
+  .hr-svg .hr-ms-label { font-size: 10px; fill: var(--blue); }
+  .hr-svg .hr-track polyline { fill: none; stroke: #6b665a; stroke-width: 1.4; stroke-linejoin: round; }
+  .hr-svg .hr-track circle { fill: #6b665a; }
+  .hr-svg .hr-mass { font-size: 10.5px; fill: var(--ink); }
+  .hr-svg .hr-track.on polyline { stroke: #b45a00; stroke-width: 2.8; }
+  .hr-svg .hr-track.on circle { fill: #b45a00; stroke: #b45a00; stroke-width: 3; }
+  .hr-svg .hr-track.on .hr-mass { fill: #8a4500; font-weight: 700; }
+  .hr-svg .hr-sun { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+  .hr-svg .hr-sun-label { font-size: 11px; fill: var(--ink); }
+  .hr-svg .hr-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .hr-svg .hr-dot { fill: var(--ink); }
+  .explorer button[aria-pressed="true"] { border: 2px solid var(--blue); background: #e6edf8; font-weight: 700; }
+  .explorer button[aria-disabled="true"] { color: #8f8873; border-style: dashed; cursor: default; }
   .diag-notation { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
   .diag-notation .big { font-size: 64px; line-height: 1; }
   .diag-notation ul { margin: 0; padding-left: 18px; }
@@ -440,6 +462,50 @@
         out.innerHTML = sel.value === l.element ? '<span class="ok">Right: ' + esc(BYS[l.element][2]) + '.</span>' : '<span class="no">Not ' + esc(BYS[sel.value][2]) + '.</span> Compare with the table.';
       });
     });
+  })();
+
+  // ---- explorer: follow a star on the HR diagram (the chart above, drawn at build time) ----
+  (function () {
+    var host = ui('hr'), svg = document.querySelector('#hr figure svg'); if (!host || !svg) return;
+    var stars = DATA.hr, si = -1, k = 0;
+    var dot = svg.querySelector('.hr-dot'), ring = svg.querySelector('.hr-ring'), sun = svg.querySelector('.hr-sun');
+    host.innerHTML = '<div class="ctrl" role="group" aria-label="Star"><span class="lbl">Star</span>' + stars.map(function (s, i) { return '<button type="button" data-s="' + i + '" aria-pressed="false">' + esc(s.label) + '</button>'; }).join('') + '</div>' +
+      '<div class="ctrl" role="group" aria-label="Stage"><span class="lbl">Stage</span><button type="button" id="hr-prev">Previous stage</button><output id="hr-k"></output><button type="button" id="hr-next">Next stage</button></div>' +
+      '<div class="readout" aria-live="polite" id="hr-out"><p>Pick a star.</p></div>';
+    // which way a value went since the stage before: more than 5% either way counts as a change
+    function way(a, b, up, down) { var r = a / b; return r > 1.05 ? up : r < 0.95 ? down : ''; }
+    function list(a) { a = a.filter(Boolean); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+    function draw() {
+      each(host.querySelectorAll('[data-s]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-s') === si)); });
+      if (si < 0) return;
+      var s = stars[si], st = s.stages[k], n = s.stages.length;
+      each(svg.querySelectorAll('.hr-track'), function (g) { g.classList.toggle('on', g.getAttribute('data-star') === s.id); });
+      var g = svg.querySelector('.hr-track[data-star="' + s.id + '"]'); if (g && sun) g.parentNode.insertBefore(g, sun);
+      [dot, ring].forEach(function (c) { c.setAttribute('cx', st.x); c.setAttribute('cy', st.y); c.setAttribute('opacity', '1'); });
+      $('hr-k').textContent = (k + 1) + ' of ' + n;
+      $('hr-prev').setAttribute('aria-disabled', String(k === 0));
+      $('hr-next').setAttribute('aria-disabled', String(k === n - 1));
+      var html = '<p><b>' + esc(s.label) + ': ' + esc(st.name.toLowerCase()) + '</b> (stage ' + (k + 1) + ' of ' + n + ')</p><p>Surface temperature ' + esc(st.temp) + ' · brightness ' + esc(st.lum) + ' · radius ' + esc(st.rad) + '</p>';
+      if (k === 0) html += '<p>It starts on the main sequence, the band of stars burning hydrogen in their cores.</p>';
+      else {
+        var p = s.stages[k - 1];
+        var t = way(st.t, p.t, 'hotter', 'cooler'), l = way(st.l, p.l, 'brighter', 'dimmer'), r = way(st.r, p.r, 'larger', 'smaller');
+        var dir = list([t === 'hotter' ? 'left' : t === 'cooler' ? 'right' : '', l === 'brighter' ? 'up' : l === 'dimmer' ? 'down' : '']);
+        html += t || l || r
+          ? '<p>Since the stage before, it has become ' + list([t, l, r]) + (dir ? ', so its point moves ' + dir : ', though its point hardly moves') + '.</p>'
+          : '<p>Its surface has not changed since the stage before, so its point stays put: the change is in the core.</p>';
+      }
+      $('hr-out').innerHTML = html;
+    }
+    host.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-s')) { si = +b.getAttribute('data-s'); k = 0; }
+      else if (si < 0 || b.getAttribute('aria-disabled') === 'true') return;
+      else if (b.id === 'hr-next') k++;
+      else if (b.id === 'hr-prev') k--;
+      draw();
+    });
+    $('hr-prev').setAttribute('aria-disabled', 'true'); $('hr-next').setAttribute('aria-disabled', 'true');
   })();
 
   // ---- self-check: options shuffled on every load; nothing is scored or saved ----

@@ -26,7 +26,7 @@ PARTICLES = {"positron": (0, 1), "electron": (0, -1), "neutrino": (0, 0), "antin
 BANNED = ["gargantua", "romilly", "miller's planet", "millers planet", "miller planet",
           "the endurance", "the ranger", "kip thorne", "star wars", "starkiller", "millennium falcon"]
 SCAN_DIRS = ["src", "data", "prelab"]
-SCAN_FILES = ["index.html", "styles.css", "README.md", "REVIEW.md"]
+SCAN_FILES = ["index.html", "styles.css", "README.md", "REVIEW.md", "INSTRUCTOR.md", "DECISIONS.md"]
 
 fails, passes = [], 0
 
@@ -220,6 +220,11 @@ for rid in ws["energy"]["reactions"]:
 for c in ws["energy"]["constants"]:
     ok(c in constants, "worksheet: unknown constant %s" % c)
 ok(set(ws["equations"]["missing"]) == {"A", "Z", "symbol"}, "worksheet: a label for each kind of blank")
+for sid in ws["hr"]["stars"] + [ws["hr"]["size_star"], ws["hr"]["calc_star"]]:
+    ok(sid in star_ids, "worksheet: unknown star %s in the HR part" % sid)
+calc = [s_ for s_ in stars if s_["id"] == ws["hr"]["calc_star"]]
+ok(bool(calc) and any(st["id"] == ws["hr"]["calc_stage"] for st in calc[0]["stages"]), "worksheet: the HR calculation names a stage the star does not have")
+ok("{accept}" in ws["origin"]["text"], "worksheet: the origin part should give the share the tool accepts")
 
 # 8: no film or franchise words
 def scan(path):

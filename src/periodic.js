@@ -1,13 +1,12 @@
 // The periodic table: real HTML, one button per element. Elements light up as the star makes them. A toggle
 // colours all 118 by cosmic origin; each origin category also has a letter code and a pattern, so colour is
 // never the only signal. Selecting an element opens its card.
-import { ELEMENTS, ORIGIN, ORIGIN_BY_Z, BY_SYMBOL, T, fill, esc, UNVERIFIED, review } from './data.js';
+import { ELEMENTS, ORIGIN, ORIGIN_BY_Z, BY_SYMBOL, T, fill, esc, UNVERIFIED, review, shareWords } from './data.js';
 
 // Presentation only: a letter, a colour and a CSS pattern for each origin category.
 /** The sources a cell marks with a letter: the main one, and any other with at least ORIGIN._about.letter_share. */
 const lettered = (o) => o.sources.filter((c, i) => i === 0 || !o.shares || (o.shares[c] || 0) >= (ORIGIN._about.letter_share || 0));
 /** A share as words: "about 50%", or "less than 5%". */
-const shareWords = (x) => (x >= 0.05 ? `about ${Math.round((x * 100) / 5) * 5}%` : 'less than 5%');
 
 export const ORIGIN_STYLE = {
   bigbang: { letter: 'B', color: '#74a3e8', pattern: 'none' },

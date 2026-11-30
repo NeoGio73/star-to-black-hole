@@ -6,11 +6,13 @@ import { loadData, ROOT } from './lib.mjs';
 
 const KEY = process.argv.includes('--key');
 const D = await loadData();
-const { config, STARS, REACTIONS, MASSES, C, T, PARTICLES, buildRun, blankQuestion, halflifeQuestion, originQuestion, valueText, esc, fill, plain, cap, sideWords, elementName } = D;
+const { config, STARS, REACTIONS, MASSES, C, T, PARTICLES, buildRun, blankQuestion, halflifeQuestion, originQuestion, valueText, esc, fill, plain, cap, sideWords, elementName, ORIGIN, ORIGIN_BY_Z, shareWords, pointsOf, lumWords, tempWords, radiusWords } = D;
 const W = JSON.parse((await import('fs')).readFileSync(`${ROOT}/data/worksheet.json`, 'utf8'));
 
 const ans = (text, width = 9) => (KEY ? `<span class="ans">${esc(text)}</span>` : `<span class="line" style="min-width:${width}em"></span>`);
 const nuc = (A, Z, s) => `<span class="nuc"><span class="az"><span>${A}</span><span>${typeof Z === 'number' ? String(Z).replace('-', '−') : Z}</span></span><span class="s">${s}</span></span>`;
+// room for a written answer of a sentence or two
+const write = (text, n = 2) => (KEY ? `<p><span class="ans">${esc(text)}</span></p>` : `<div class="write">${'<span class="line"></span>'.repeat(n)}</div>`);
 const BOX = '<span class="box" role="img" aria-label="blank">?</span>';
 function termHTML(t, hide) {
   const coef = t.n > 1 ? `${t.n} ` : '';
@@ -61,9 +63,15 @@ function page(mode) {
 
   // 3. origin (Elements) or half-life (the nuclear modes)
   if (mode === 'elements') {
-    parts.push(H(W.origin.title, W.origin.text) + `<ol class="qs">${T.origin_prompts.questions.map((x) => {
-      const q = originQuestion(x.id);
-      return `<li><p>${esc(q.prompt)}</p><p>${esc(W.origin.main_source)}: ${ans(KEY ? `${q.sources[0]}${q.accepted.length > 1 ? ` (also accepted: ${q.accepted.slice(1).join('; ')})` : ''}` : '', 18)}</p></li>`;
+    const pct = `${Math.round((ORIGIN._about.accept_share || 0) * 100)}%`;
+    parts.push(H(W.origin.title, fill(W.origin.text, { accept: pct })) + `<ol class="qs">${T.origin_prompts.questions.map((x) => {
+      const q = originQuestion(x.id), o = ORIGIN_BY_Z[q.element.Z];
+      // the key: every source on the chart with its share, the ones the tool accepts first
+      const share = (k) => (o.shares && o.sources.length > 1 ? ` (${shareWords(o.shares[k])})` : '');
+      const named = o.sources.map((k) => ({ name: ORIGIN.categories[k], share: share(k) }));
+      const yes = named.filter((n) => q.accepted.includes(n.name)), no = named.filter((n) => !q.accepted.includes(n.name));
+      const key = `${yes.map((n) => n.name + n.share).join('; ')}${no.length ? `. ${W.origin.not_accepted}: ${no.map((n) => n.name + n.share).join('; ')}` : ''}`;
+      return `<li><p>${esc(q.prompt)}</p><p>${esc(W.origin.main_source)}: ${ans(KEY ? key : '', 18)}</p></li>`;
     }).join('')}</ol>`);
   } else {
     parts.push(H(W.halflife.title, W.halflife.text) + `<ol class="qs">${T.halflife.questions.map((x) => {
@@ -85,7 +93,31 @@ function page(mode) {
     // 5. Wien's law
     const b = C.wien_constant.value;
     const rows2 = STARS.map((s) => { const Ts = s.stages[0].surface_temperature; return `<tr><td>${esc(cap(s.label))}</td><td>${esc(valueText(Ts))}</td><td>${ans(`${plain((b / Ts.value) * 1e9, 3)} nm`, 7)}</td></tr>`; }).join('');
-    parts.push(H(W.light.title, W.light.text) + `<p class="small">${esc(valueText(C.wien_constant, { sig: 10 }))}</p><table class="light"><thead><tr><th>${esc(W.light.col_star)}</th><th>${esc(W.light.col_temp)}</th><th>${esc(W.light.col_peak)}</th></tr></thead><tbody>${rows2}</tbody></table>`);
+    parts.push(H(W.light.title, W.light.text) + `<p class="small">${esc(W.light.constant)}: ${esc(valueText(C.wien_constant, { sig: 10 }))}</p><table class="light"><thead><tr><th>${esc(W.light.col_star)}</th><th>${esc(W.light.col_temp)}</th><th>${esc(W.light.col_peak)}</th></tr></thead><tbody>${rows2}</tbody></table>`);
+  }
+
+  // the HR diagram (every mode): where each star starts and ends, which way it moved, and what that means
+  {
+    const R = W.hr, star = (id) => STARS.find((x) => x.id === id);
+    const way = (a, b, up, down) => (a / b > 1.05 ? up : a / b < 0.95 ? down : '');
+    const moves = (s) => {
+      const p = pointsOf(s), a = p[0], b = p[p.length - 1];
+      return [way(b.t, a.t, 'left', 'right'), way(b.l, a.l, 'up', 'down')].filter(Boolean).join(' and ') || 'hardly at all';
+    };
+    // two rows a star: where it starts and its last stage
+    const row = (s, i) => { const p = pointsOf(s)[i], st = s.stages[i]; return `<td>${esc(T.stages[st.id].name)}</td><td>${ans(tempWords(p.t), 6)}</td><td>${ans(lumWords(p.l), 8)}</td>`; };
+    const rows = R.stars.map(star).map((s) => `<tr><td rowspan="2">${esc(cap(s.label))}</td>${row(s, 0)}<td rowspan="2">${ans(moves(s), 7)}</td></tr><tr>${row(s, s.stages.length - 1)}</tr>`).join('');
+    // the star that ends hotter at its surface than it starts, and the remark the tool shows when it changes
+    const hot = R.stars.map(star).filter((s) => { const p = pointsOf(s); return p[p.length - 1].t > p[0].t * 1.05; });
+    const hotKey = hot.map((s) => { const p = pointsOf(s), st = s.stages.find((x) => x.remark); return `${cap(s.label)}: from ${tempWords(p[0].t)} to ${tempWords(p[p.length - 1].t)}.${st ? ` ${st.remark}` : ''}`; }).join(' ');
+    const big = star(R.size_star), bigLast = big.stages[big.stages.length - 1];
+    const qs = [`<li><p>${esc(R.left_q)}</p>${write(hotKey, 3)}</li>`,
+      `<li><p>${esc(fill(R.size_q, { star: big.label }))}</p>${write(fill(R.size_key, { r: radiusWords(bigLast.radius.value) }), 2)}</li>`];
+    if (mode === 'genchem') {
+      const cs = star(R.calc_star), st = cs.stages.find((x) => x.id === R.calc_stage), p = pointsOf(cs)[cs.stages.indexOf(st)];
+      qs.push(`<li><p>${esc(fill(R.calc_q, { star: cs.label, r: radiusWords(st.radius.value), t: valueText(st.surface_temperature), tsun: valueText(C.sun_surface_temperature) }))}</p>${write(`${plain(st.radius.value)}² × (${plain(st.surface_temperature.value)} K ÷ ${plain(C.sun_surface_temperature.value)} K)⁴ = ${lumWords(p.l)}`, 2)}</li>`);
+    }
+    parts.push(H(R.title, R.text) + `<table class="hr"><thead><tr><th>${esc(R.col_star)}</th><th>${esc(R.col_stage)}</th><th>${esc(R.temp)}</th><th>${esc(R.lum)}</th><th>${esc(R.col_move)}</th></tr></thead><tbody>${rows}</tbody></table><ol class="qs">${qs.join('')}</ol>`);
   }
 
   const title = `${config.title}: ${KEY ? W.key_title : W.title}, ${M.label}`;
@@ -122,6 +154,8 @@ function page(mode) {
   ul.opts li.right { font-weight: 700; }
   .why { font-size: 9.5pt; }
   table.ref { width: auto; }
+  table.hr td { height: 2.1em; }
+  .write .line { display: block; width: 100%; height: 1.9em; }
   @media print { a { color: #000; } }
 </style></head>
 <body>
