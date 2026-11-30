@@ -123,6 +123,31 @@ const state = (page) => page.evaluate(() => { const d = window.__sim.director, r
   await ctx.close();
 }
 
+// 5b. the HR diagram: in every mode, one row per stage, a description, and a dot that follows the star
+for (const mode of ['elements', 'nuclear', 'genchem']) {
+  const { ctx, page } = await open(mode, 'm60');
+  await page.click(`.mode-btn[data-mode="${mode}"]`);
+  await page.evaluate(() => { const d = window.__sim.director; d.goto(0, 0.6); d.playing = false; });
+  await page.click('#tab-hr');
+  await page.waitForTimeout(300);
+  const a = await page.evaluate(() => ({ rows: document.querySelectorAll('#hr-rows tr').length, stages: window.__sim.run.star.stages.length, label: document.querySelector('#hr-chart svg').getAttribute('aria-label'), dot: [...document.querySelectorAll('#hr-chart circle')].filter((c) => c.getAttribute('opacity') === '1').map((c) => c.getAttribute('cx')) }));
+  await page.evaluate(() => { const d = window.__sim.director; d.goto(1, 0.6); d.playing = false; });
+  await page.waitForTimeout(200);
+  await page.click('#tab-hr');      // a new stage brings the panel back to its equation
+  await page.waitForTimeout(300);
+  const b = await page.evaluate(() => ({ dot: [...document.querySelectorAll('#hr-chart circle')].filter((c) => c.getAttribute('opacity') === '1').map((c) => c.getAttribute('cx')), label: document.querySelector('#hr-chart svg').getAttribute('aria-label') }));
+  await page.evaluate(() => { const d = window.__sim.director; d.goto(d.beats.findIndex((x) => x.kind === 'blackhole'), 0.5); d.playing = false; });
+  await page.waitForTimeout(200);
+  await page.click('#tab-hr');
+  await page.waitForTimeout(300);
+  const c = await page.evaluate(() => ({ dots: [...document.querySelectorAll('#hr-chart circle')].filter((x) => x.getAttribute('opacity') === '1').length, gone: !document.getElementById('hr-gone').hidden }));
+  check(a.rows === a.stages && /60 solar masses/.test(a.label || ''), `${mode} HR diagram: ${a.rows} rows for ${a.stages} stages, with a description`);
+  check(a.dot.length === 2 && b.dot.length === 2 && Number(b.dot[0]) < Number(a.dot[0]) && /helium burning/.test(b.label), `${mode} HR diagram: the dot moves left as the 60 solar mass star becomes a Wolf-Rayet star (${a.dot[0]} → ${b.dot[0]})`);
+  check(c.dots === 0 && c.gone, `${mode} HR diagram: after the star dies the dot goes and the note says so`);
+  check(!page.errors.length, `${mode} HR diagram: no errors ${page.errors.join(' | ')}`);
+  await ctx.close();
+}
+
 // 5a. the timeline flags durations still to be checked: the 5 solar mass star has two
 {
   const { ctx, page } = await open('nuclear', 'm5', '&review=1');

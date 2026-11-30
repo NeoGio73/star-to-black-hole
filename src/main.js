@@ -10,6 +10,7 @@ import { createSound } from './audio.js';
 import { createCode } from './codescreen.js';
 import { createGenchem } from './genchem.js';
 import { createPerf } from './perf.js';
+import { createHR } from './hr.js';
 import { blankQuestion } from './questions.js';
 import {
   STARS, C, T, CONFIG, ORIGIN, MASSES, REACTIONS, BY_SYMBOL, fill, cap, esc, valueText, valueByRef, plain, nice, elementName, colorWord, setReview,
@@ -178,7 +179,7 @@ function setStartEnabled(on) {
 }
 
 // ---- a run ----
-let run = null, director = null, panel = null, genchem = null;
+let run = null, director = null, panel = null, genchem = null, hr = null;
 const timeline = createTimeline($('timeline'), { onPick: (i) => { director.goto(i, 0); director.playing = true; sync(); } });
 const sound = createSound();
 const code = createCode({ progress, store });
@@ -197,9 +198,11 @@ function startRun(m, sId) {
   if (!panel) {
     panel = createPanel({ mode, onGoto: gotoItem, onChange: onItemChange, reachedEnd: () => !!run && maxBeat >= run.beats.length - 1 });
     if (mode === 'genchem') genchem = createGenchem({ host: $('panel-energy'), light: $('panel-light') });
+    hr = createHR($('panel-hr'));
   }
   panel.setRun(run, director);
   if (genchem) genchem.setRun(run);
+  hr.setRun(run);
   timeline.build(run);
   document.body.classList.remove('starting');
   startEl.hidden = true;
@@ -709,6 +712,7 @@ function tick(now) {
     if (!director.playing && btnPlay.getAttribute('aria-label') === 'Pause') sync();
     sound.update(director.current.kind, director.p, director.playing, director.current.kind === 'stage' ? director.current.stage.id : null);
     if (genchem) genchem.update(director);
+    if (panel.tab === 'hr' && !poseOverride) hr.update(o, director);
   } else {
     const d = `${T.view.start} Scale bar: ${lastScaleLabel}.`;
     if (d !== lastDesc) { lastDesc = d; $('start-desc').textContent = d; }

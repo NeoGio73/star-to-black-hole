@@ -1,6 +1,6 @@
 # Star to Black Hole (working title)
 
-A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15, 25 or 60 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
+A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15, 25 or 60 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, an HR diagram shows where the star is on the chart of temperature against brightness, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
 
 The title is set in `data/config.json` and nowhere else.
 
@@ -89,6 +89,7 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `src/director.js` | The beats of a run and what the 3D view shows at each moment |
 | `src/panel.js`, `src/equations.js` | The panel, the equation cards, feedback and worked answers |
 | `src/periodic.js`, `src/timeline.js`, `src/plots.js` | Periodic table, timeline, light curve and other plots |
+| `src/hr.js` | The HR diagram tab: every star's path, with a dot that follows the run |
 | `src/genchem.js`, `src/codescreen.js`, `src/code.js` | Energy and Light tabs, the completion code |
 | `src/perf.js` | The device check (`?perf=1`) |
 | `src/audio.js` | Sound, made in the browser with the Web Audio API |
