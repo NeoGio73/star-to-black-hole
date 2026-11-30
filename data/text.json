@@ -487,7 +487,7 @@
     "Real silicon burning is a rearrangement in which gamma rays break some nuclei apart and the pieces are captured by others. The tool shows the net climb to nickel-56 as a ladder of helium-4 captures.",
     "Which stars leave black holes depends on the model. The tool follows OpenStax Astronomy 2e: stars of 10 to 40 solar masses leave neutron stars, and heavier ones leave black holes. Some models (Limongi and Chieffi 2018) have stars above 25 solar masses collapse whole into a black hole, without a supernova.",
     "The black hole is an illustration. The bending of starlight around it is drawn simply, and nothing is placed near its horizon.",
-    "The origin of each element is draft data adapted from Jennifer Johnson's chart “Origin of the Elements in the Solar System” (CC BY-SA 4.0)."
+    "The origin of each element is transcribed from Jennifer Johnson's chart “The Origin of the Solar System Elements” (SDSS blog, 2017; CC BY-SA 4.0). The chart shows each source's approximate share as an area; the tool measured those areas."
   ],
   "tries": {
     "right": "Right.",

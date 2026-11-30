@@ -4,6 +4,11 @@
 import { ELEMENTS, ORIGIN, ORIGIN_BY_Z, BY_SYMBOL, T, fill, esc, UNVERIFIED, review } from './data.js';
 
 // Presentation only: a letter, a colour and a CSS pattern for each origin category.
+/** The sources a cell marks with a letter: the main one, and any other with at least ORIGIN._about.letter_share. */
+const lettered = (o) => o.sources.filter((c, i) => i === 0 || !o.shares || (o.shares[c] || 0) >= (ORIGIN._about.letter_share || 0));
+/** A share as words: "about 50%", or "less than 5%". */
+const shareWords = (x) => (x >= 0.05 ? `about ${Math.round((x * 100) / 5) * 5}%` : 'less than 5%');
+
 export const ORIGIN_STYLE = {
   bigbang: { letter: 'B', color: '#74a3e8', pattern: 'none' },
   cosmicray: { letter: 'R', color: '#c9a227', pattern: 'dots' },
@@ -47,7 +52,7 @@ export function createPeriodic(host, { onSelect } = {}) {
     b.style.gridRow = String(row); b.style.gridColumn = String(col);
     const main = ORIGIN_BY_Z[e.Z].sources[0];
     b.dataset.origin = main;
-    b.innerHTML = `<span class="z">${e.Z}</span><span class="sym">${e.symbol}</span><span class="code" aria-hidden="true">${ORIGIN_BY_Z[e.Z].sources.map((c) => ORIGIN_STYLE[c].letter).join('')}</span>`;
+    b.innerHTML = `<span class="z">${e.Z}</span><span class="sym">${e.symbol}</span><span class="code" aria-hidden="true">${lettered(ORIGIN_BY_Z[e.Z]).map((c) => ORIGIN_STYLE[c].letter).join('')}</span>`;
     b.tabIndex = e.Z === 1 ? 0 : -1;
     b.addEventListener('click', () => select(e.Z, true));
     grid.appendChild(b);
@@ -59,7 +64,7 @@ export function createPeriodic(host, { onSelect } = {}) {
     grid.appendChild(s);
   }
   legend.innerHTML = Object.entries(ORIGIN.categories).map(([k, name]) => `<span class="lg"><i class="sw" data-origin="${k}" aria-hidden="true"></i><b>${ORIGIN_STYLE[k].letter}</b> ${esc(name)}</span>`).join('')
-    + `<span class="muted small">Letters in a cell: all sources, main source first. Fill: main source.${draft ? ' Draft data: written from memory of the published chart, not yet checked.' : ''}</span>`;
+    + `<span class="muted small">Letters in a cell: each source with at least ${Math.round((ORIGIN._about.letter_share || 0) * 100)}% of the element, largest first. Fill: main source.${ORIGIN._about.status === 'sourced' ? ' Shares measured from the chart; see About.' : ''}${draft ? ' Draft data: written from memory of the published chart, not yet checked.' : ''}</span>`;
 
   // arrow keys move through the grid by position
   const pos = new Map(ELEMENTS.map((e) => [e.Z, cellOf(e.Z)]));
@@ -126,7 +131,7 @@ export function createPeriodic(host, { onSelect } = {}) {
       <p>Atomic number ${e.Z}: ${e.Z} ${e.Z === 1 ? 'proton' : 'protons'} in each nucleus.</p>
       <p>${status}${fuel.has(e.symbol) ? ' ' + T.periodic.fuel_note : ''}</p>
       <p>Cosmic origin, main source first${draft ? ' <span class="badge draft">Draft data</span>' : ''}:</p>
-      <ul class="origin-list">${o.sources.map((c) => `<li><i class="sw" data-origin="${c}" aria-hidden="true"></i><b>${ORIGIN_STYLE[c].letter}</b> ${esc(ORIGIN.categories[c])}</li>`).join('')}</ul>${rv}</div></div>`;
+      <ul class="origin-list">${o.sources.map((c) => `<li><i class="sw" data-origin="${c}" aria-hidden="true"></i><b>${ORIGIN_STYLE[c].letter}</b> ${esc(ORIGIN.categories[c])}${o.sources.length > 1 && o.shares ? ` <span class="muted">(${shareWords(o.shares[c])})</span>` : ''}</li>`).join('')}</ul>${o.note ? `<p class="small muted">${esc(o.note)}</p>` : ''}${rv}</div></div>`;
   }
   function select(Z, fromClick) {
     selected = Z;

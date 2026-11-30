@@ -6,28 +6,15 @@ Values you can change yourself are named by file and key. After any data edit, r
 
 ---
 
-## 1. The origin table (blocks student use)
+## 1. The origin table (done on 30 November; a quick look)
 
-**Now.** `data/origin/origin.json` is marked `draft`, written from memory of Jennifer Johnson's chart. The periodic table shows a "Draft data" badge on the origin coloring, and the summary and the three closing questions in Elements mode are answered from this table.
+**Done.** I downloaded the full-size chart from the SDSS blog post, at your request. I measured the colored area of every cell and transcribed all 92 elements on it (hydrogen to uranium), each with its sources and their shares. The table is now `sourced`, and the "Draft data" badge is gone. 58 elements differed from the old draft (`REVIEW.md`, section 1b).
 
-**What I checked.** Johnson's 2017 post on the SDSS blog (https://blog.sdss.org/2017/01/09/origin-of-the-elements-in-the-solar-system/) makes these statements in its text. All agree with the draft:
-- lithium: mostly dying low-mass stars, some Big Bang, a little cosmic-ray fission;
-- chromium and manganese: not only massive stars;
-- iron: both massive stars and exploding white dwarfs;
-- lead: mostly dying low-mass stars;
-- gold: mostly merging neutron stars;
-- technetium and promethium: no stable isotopes.
+**Worth a glance:** five near-even cells.
+- **Calcium, cadmium, praseodymium and tungsten:** each now carries a note that its order is uncertain.
+- **Lead:** listed with dying low-mass stars first, as the post's text says.
 
-The other elements need the chart itself, which is only an image. Downloading it was refused by this session's permission settings.
-
-**Also:** the chart's address in `data/origin/CREDITS.md` (`www.astronomy.ohio-state.edu/johnson.3064/nucleo/`) now returns "404 Not Found". The SDSS blog post above has the same chart.
-
-**Options**
-- **A. Let me transcribe it from the chart image** (recommended). Allow the download of `https://live-blog-sdssorg.pantheonsite.io/wp-content/uploads/2017/01/periodic_table.png` and I will read each element's areas, record the sources main-first, cite the image as the source, and list every element where the areas are close so you can look at those first. Status would become `to-verify` until you have looked.
-- **B. Check it yourself** against the chart. `print.html` section 5 lists all 118 rows with a notes column.
-- **C. Keep the draft** with the badge.
-
-And: shall I add the SDSS blog address to `data/origin/CREDITS.md` and the About box, beside the old one?
+**Your choice:** the closing questions accept any source with at least 25% of the element, so a 7% share (gold from low-mass stars) is not a right answer. Keep 25%, or change `accept_share` in `origin.json`.
 
 Your answer:
 

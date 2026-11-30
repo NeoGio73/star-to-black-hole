@@ -79,7 +79,7 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `data/stars.json` | The stars: stages, fuels, products, temperatures, durations, radii, endings |
 | `data/reactions.json` | The 35 nuclear equations, their energies and which part is blank |
 | `data/masses.json`, `data/constants.json` | Atomic masses, constants, spectral lines |
-| `data/elements.json`, `data/origin/` | The elements and their cosmic origin (draft, CC BY-SA 4.0) |
+| `data/elements.json`, `data/origin/` | The elements and their cosmic origin, transcribed from Jennifer Johnson's chart (CC BY-SA 4.0); `tools/measure-origin-chart.py` measures the chart |
 | `data/text.json` | Every sentence of science text the tool shows |
 | `data/prelab.json` | The pre-lab's sections, readings, explorers and questions |
 | `data/config.json` | Title, modes, points, code settings, feature switches |
