@@ -1,8 +1,8 @@
 // The completion code, with the owner's existing scheme (src/code.js, copied unchanged). It is offered only
-// when all three stars are finished in the current mode. The username is used in memory only: it is never
+// when every star the code needs (all but the optional ones) is finished in the current mode. The username is used in memory only: it is never
 // stored or sent.
 import { certCode, dayKey, normalizeUser } from './code.js';
-import { CONFIG, STARS, esc } from './data.js';
+import { CONFIG, REQUIRED, esc } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,7 +19,7 @@ export function createCode({ progress }) {
     dlg.innerHTML = `<div class="dlg">
       <div class="eyebrow accent">${esc(M.label)}</div>
       <h2 id="code-title">Completion code</h2>
-      <p>You finished all ${STARS.length} stars in this mode: ${pts} ${pts === 1 ? 'point' : 'points'} of extra credit.</p>
+      <p>You finished all ${REQUIRED.length} stars in this mode: ${pts} ${pts === 1 ? 'point' : 'points'} of extra credit.</p>
       <label for="code-user">Your course username (the one you sign in with, not your email):</label>
       <div class="answer-row"><input id="code-user" class="blank wide code-user" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="btn primary" id="code-go">Show my code</button></div>
       <p id="code-err" class="no" aria-live="polite"></p>
@@ -57,15 +57,16 @@ export function createCode({ progress }) {
   return {
     enabled: on,
     open,
-    allDone: (mode) => STARS.every((s) => progress[mode].includes(s.id)),
-    /** The note at the end of the summary: finished or not, and the code button when all three are done. */
+    allDone: (mode) => REQUIRED.every((s) => progress[mode].includes(s.id)),
+    /** The note at the end of the summary: finished or not, and the code button once every needed star is done. */
     note(run, finished, mode) {
       const el = $('finish-note');
       if (!el) return;
       if (!finished) { el.innerHTML = ''; return; }
-      const n = STARS.filter((s) => progress[mode].includes(s.id)).length;
-      const all = n === STARS.length;
-      el.innerHTML = `<p><b class="ok">This star is finished in this mode.</b> Stars finished in this mode: ${n} of ${STARS.length}.</p>
+      const n = REQUIRED.filter((s) => progress[mode].includes(s.id)).length;
+      const all = n === REQUIRED.length;
+      const extra = run.star.optional ? ' This is an extra star: the completion code does not need it.' : '';
+      el.innerHTML = `<p><b class="ok">This star is finished in this mode.</b>${extra} Stars finished in this mode${extra ? ' that the code needs' : ''}: ${n} of ${REQUIRED.length}.</p>
         ${all && on ? '<button type="button" class="btn primary" id="btn-code">Get your completion code</button>' : ''}
         ${!all ? `<p class="small muted">Pick another star in the top bar to go on.</p>` : ''}`;
       const b = $('btn-code');

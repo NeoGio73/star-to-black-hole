@@ -1,7 +1,7 @@
 // A run is a list of beats, one per stage of the star and then the ending. Each beat carries the items the
 // panel works through one at a time (equations, cards, questions). As in the earlier lab, what the 3D view
 // shows is a pure function of the beat and the progress p through it, so any point can be jumped to.
-import { STARS, C, T, REACTIONS, starRGB } from './data.js';
+import { STARS, C, T, REACTIONS, starRGB, whiteDwarfRadius } from './data.js';
 
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 const smooth = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
@@ -67,7 +67,7 @@ export function buildRun(starId, mode) {
     if (b.kind === 'stage') {
       const r = b.radiusKm / K;
       if (r < 0.6 || r > 1.5) K = b.radiusKm / 1.1;
-    } else if (b.kind === 'whitedwarf') K = C.white_dwarf_radius.value / 0.5;
+    } else if (b.kind === 'whitedwarf') K = whiteDwarfRadius(star).value / 0.5;
     else if (b.kind === 'neutronstar') K = C.neutron_star_radius.value / 0.5;
     else if (b.kind === 'blackhole') K = horizonKm(star) / 0.42;
     b.K = K;
@@ -181,6 +181,7 @@ export class Director {
     const run = this.run, b = this.current, p = this.p, beats = run.beats;
     const stages = beats.filter((x) => x.kind === 'stage');
     const lastS = run.lastStage;
+    const wdR = whiteDwarfRadius(run.star).value;
     const o = {
       kmPerUnit: b.K, starVisible: true, starRadius: 0, temp: 5772, rgb: null, bright: 1, cut: this.cutaway ? 1 : 0, layers: [],
       glow: 1, nebula: 0, nebulaAlpha: 0, sn: 0, snAlpha: 0, remnant: null, remnantRadius: 0, remnantAlpha: 0, remnantPoint: false,
@@ -206,7 +207,7 @@ export class Director {
       o.notToScale = o.cut > 0;
     } else if (b.kind === 'nebula') {
       const t = smooth(seg(p, 0.12, 0.85));
-      o.starRadius = lerpLog(lastS.radiusKm, C.white_dwarf_radius.value, t);
+      o.starRadius = lerpLog(lastS.radiusKm, wdR, t);
       o.temp = lastS.temp; o.whiten = smooth(seg(p, 0.3, 0.9));
       o.cut = 0;
       o.nebula = lerp(1.0, 1.65, smooth(seg(p, 0.05, 1))) * (lastS.radiusKm / o.kmPerUnit);
@@ -215,10 +216,10 @@ export class Director {
       if (p > 0.8) { o.starVisible = false; o.remnant = 'wd'; o.remnantRadius = o.starRadius; o.remnantAlpha = 1; }
     } else if (b.kind === 'whitedwarf') {
       o.starVisible = false; o.cut = 0;
-      o.remnant = 'wd'; o.remnantRadius = C.white_dwarf_radius.value; o.remnantAlpha = 1; o.remnantPoint = p < 0.3;
+      o.remnant = 'wd'; o.remnantRadius = wdR; o.remnantAlpha = 1; o.remnantPoint = p < 0.3;
       o.nebula = 1.65 * (lastS.radiusKm / o.kmPerUnit); o.nebulaAlpha = 0.65 * (1 - smooth(seg(p, 0, 0.25)));
       const e = smooth(seg(p, 0.3, 0.5));
-      o.earth = e > 0.01; o.earthOffset = C.white_dwarf_radius.value * 2.6; o.earthLabel = e > 0.5;
+      o.earth = e > 0.01; o.earthOffset = wdR * 2.6; o.earthLabel = e > 0.5;
     } else if (b.kind === 'collapse') {
       o.starRadius = lastS.radiusKm; o.temp = lastS.temp;
       o.layers = stageLayers(run, lastS.stageIndex, 1);
@@ -250,7 +251,7 @@ export class Director {
       // beyond iron and the summary keep the view of the remnant
       const endB = beats.find((x) => ['whitedwarf', 'neutronstar', 'blackhole'].includes(x.kind));
       o.starVisible = false; o.cut = 0; o.glow = 0; o.view = endB.kind;
-      if (endB.kind === 'whitedwarf') { o.remnant = 'wd'; o.remnantRadius = C.white_dwarf_radius.value; o.remnantAlpha = 1; o.earth = true; o.earthOffset = C.white_dwarf_radius.value * 2.6; o.earthLabel = true; }
+      if (endB.kind === 'whitedwarf') { o.remnant = 'wd'; o.remnantRadius = wdR; o.remnantAlpha = 1; o.earth = true; o.earthOffset = wdR * 2.6; o.earthLabel = true; }
       else if (endB.kind === 'neutronstar') { o.remnant = 'ns'; o.remnantRadius = C.neutron_star_radius.value; o.remnantAlpha = 1; }
       else { o.bh = true; o.bhRadius = horizonKm(run.star); o.illustration = true; }
     }

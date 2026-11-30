@@ -129,6 +129,15 @@ for s in stars:
         for sym in [st["fuel"]] + st["products"]:
             ok(sym in symbols, "%s/%s: unknown element %s" % (s["id"], st["id"], sym))
 ok(remnants == {"white dwarf", "neutron star", "black hole"}, "the three endings are not all present: %s" % sorted(remnants))
+required = [s for s in stars if not s.get("optional")]
+ok(all(isinstance(s.get("optional", False), bool) for s in stars), "a star's optional flag must be true or false")
+ok(len(required) >= 3, "the completion code needs at least three stars")
+ok({s["ending"]["remnant"] for s in required} == {"white dwarf", "neutron star", "black hole"}, "the stars the code needs must reach all three endings")
+ok(len({s["id"] for s in stars}) == len(stars), "two stars share an id")
+for s in stars:
+    rr = s["ending"].get("remnant_radius")
+    if rr is not None:
+        ok(s["ending"]["remnant"] == "white dwarf" and rr.get("unit") == "km", "%s: remnant_radius is for a white dwarf, in km" % s["id"])
 
 
 # 6: every value object has a source and a status

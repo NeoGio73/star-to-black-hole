@@ -185,7 +185,7 @@
     },
     "endothermic": "This step absorbs energy: the products have more mass than the nuclei that went in. The heat of the core drives it.",
     "net": "A net equation adds up the steps above it. It has no blank: read it and check that it balances.",
-    "elements_note": "Count the protons and neutrons before and after."
+    "no_item": "Nothing to answer at this point of the run. Every item of the run is listed below."
   },
   "particles": {
     "positron": {

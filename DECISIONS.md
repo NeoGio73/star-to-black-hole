@@ -35,7 +35,7 @@ Your answer:
 
 ## 2. Does the 25-solar-mass star leave a black hole?
 
-**Now.** It does, with a remnant of 5 solar masses that the data marks as a placeholder (`stars.json`, `stars[2].ending`, status `draft`). The horizon radius on screen, 14.8 km, follows from that mass.
+**Now.** It does, with a remnant of 5 solar masses that the data marks as a placeholder (`stars.json`, the 25 solar mass star's `ending`, status `draft`). The horizon radius on screen, 14.8 km, follows from that mass.
 
 **Options**
 - **A. Keep the black hole**, and give the remnant mass (the horizon radius follows).
@@ -90,13 +90,15 @@ Your answer:
 
 ---
 
-## 6. The new star (item 8 of the current work)
+## 6. The new star
 
-**Plan.** Add a star of **5 solar masses**: a blue-white main-sequence star that ends as a heavier white dwarf than the Sun's. It shows that the white-dwarf path covers more than Sun-like stars, and how much faster a heavier star lives. All its values will be `to-verify` with honest sources until the reviewer checks them.
+**Now.** A star of **5 solar masses** is in the tool: a blue-white star that burns hydrogen by the CNO cycle, then helium, and ends as a white dwarf of about 0.9 solar masses, smaller than the Sun's (about 6,000 km against 7,000 km): a heavier white dwarf is smaller. It shows that the white-dwarf path covers more than Sun-like stars, and how much faster a heavier star lives (100 million years on hydrogen against 10 billion). Every value is `to-verify`, with a source that says no reference was checked (`REVIEW.md` section 1 lists them).
+
+It is marked `optional` in `data/stars.json`: students can run it, the start screen calls it an extra, and the completion code still needs only the 1, 15 and 25 solar mass stars.
 
 **Choices**
-- **Mass.** 5 solar masses, or another (for example 3, or one just under the boundary of 8).
-- **Completion code.** Optional, so the code still needs the original three stars (planned), or required, so the code needs all four.
+- **Mass.** Keep 5 solar masses, or another (for example 3, or one just under the white-dwarf boundary of about 8).
+- **Completion code.** Keep it optional, or make it required (remove `"optional": true`; the code then needs all four, and the pre-lab and code screen say so by themselves).
 
 Your answer:
 

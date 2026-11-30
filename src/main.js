@@ -13,7 +13,7 @@ import { createPerf } from './perf.js';
 import { blankQuestion } from './questions.js';
 import {
   STARS, C, T, CONFIG, ORIGIN, MASSES, REACTIONS, BY_SYMBOL, fill, cap, esc, valueText, valueByRef, plain, nice, elementName, colorWord, setReview,
-  UNVERIFIED, review, unitText,
+  UNVERIFIED, review, unitText, REQUIRED, whiteDwarfRadius,
 } from './data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -148,18 +148,18 @@ function buildStart() {
   const modesHost = $('start-modes');
   modesHost.innerHTML = MODES.map((m) => {
     const M = CONFIG.modes[m];
-    const done = progress[m].length;
+    const done = REQUIRED.filter((s) => progress[m].includes(s.id)).length;
     const pts = CONFIG.features.completion_code ? ` · ${M.extra_credit_points} ${M.extra_credit_points === 1 ? 'point' : 'points'} of extra credit` : '';
     return `<div class="mode-card${mode === m ? ' chosen' : ''}">
       <button type="button" class="btn mode-btn${!mode || mode === m ? ' primary' : ''}" data-mode="${m}" disabled><span class="mode-name">${esc(M.label)}</span><span class="mode-for">${esc(M.for)}</span></button>
-      <p class="small muted">${done} of ${STARS.length} stars finished${pts} · <a href="prelab/?mode=${m}">Pre-lab for this mode</a></p>
+      <p class="small muted">${done} of ${REQUIRED.length} stars finished${pts} · <a href="prelab/?mode=${m}">Pre-lab for this mode</a></p>
       ${code.enabled && code.allDone(m) ? `<button type="button" class="btn small-btn" data-code="${m}">Get your completion code</button>` : ''}
     </div>`;
   }).join('');
   modesHost.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => startRun(b.dataset.mode, starId)));
   modesHost.querySelectorAll('[data-code]').forEach((b) => b.addEventListener('click', () => code.open(b.dataset.code)));
   const starHost = $('start-stars');
-  starHost.innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="${s.id === starId}">${esc(s.label)} <small>${esc(s.like)}</small></button>`).join('');
+  starHost.innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="${s.id === starId}">${esc(s.label)} <small>${esc(s.like)}${s.optional ? ' · extra' : ''}</small></button>`).join('');
   starHost.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
     starId = b.dataset.star;
     starHost.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -552,7 +552,7 @@ let lastCaption = '', lastDesc = '', saidKey = '', descSince = 0;
 const capEl = $('caption'), descEl = $('view-desc'), descVis = $('view-desc-visible');
 function endCtx() {
   const s = run.star;
-  return { remnant_mass: s.ending.remnant_mass, horizon_radius: { value: Number(horizonKm(s).toPrecision(3)), unit: 'km', status: 'calculated' } };
+  return { remnant_mass: s.ending.remnant_mass, white_dwarf_radius: whiteDwarfRadius(s), horizon_radius: { value: Number(horizonKm(s).toPrecision(3)), unit: 'km', status: 'calculated' } };
 }
 function captionText() {
   const b = director.current;

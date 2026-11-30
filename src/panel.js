@@ -2,7 +2,7 @@
 // the current values, the list of this run's items, and the summary at the end.
 import {
   C, T, REACTIONS, ORIGIN, ORIGIN_BY_Z, ELEMENTS, BY_SYMBOL, CONFIG, fill, cap, esc, valueHTML, valueText, plain, sciHTML,
-  elementName, UNVERIFIED, review,
+  elementName, UNVERIFIED, review, whiteDwarfRadius,
 } from './data.js';
 import { reactionBody, choiceBody } from './equations.js';
 import { createPeriodic, ORIGIN_STYLE } from './periodic.js';
@@ -103,7 +103,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
   }
   /** Called each frame with the director's item; switches the card unless the student is typing in it. */
   function follow(item) {
-    if (!item) { if (shownItem && shownItem.beat !== director.current) { shownItem = null; itemHost.innerHTML = `<p class="muted">${esc(T.cards.elements_note)}</p>`; } return; }
+    if (!item) { if (shownItem && shownItem.beat !== director.current) { shownItem = null; itemHost.innerHTML = `<p class="muted">${esc(T.cards.no_item)}</p>`; } return; }
     if (item === shownItem) { const c = itemHost.firstElementChild; if (c) c.classList.toggle('focus', true); return; }
     const c = itemHost.firstElementChild;
     if (c && shownItem && c.contains(document.activeElement) && !stOf(shownItem).done) { pending = item; return; }
@@ -244,7 +244,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     } else {
       const e = star.ending;
       let extra = '';
-      if (['whitedwarf', 'beyond', 'summary', 'nebula'].includes(beat.kind) && e.remnant === 'white dwarf') extra = `<div class="row"><span class="name">Radius</span><span class="num">${valueHTML(C.white_dwarf_radius)}</span></div><div class="row"><span class="name">Earth's radius, for size</span><span class="num">${valueHTML(C.earth_radius)}</span></div>`;
+      if (['whitedwarf', 'beyond', 'summary', 'nebula'].includes(beat.kind) && e.remnant === 'white dwarf') extra = `<div class="row"><span class="name">Radius</span><span class="num">${valueHTML(whiteDwarfRadius(star))}</span></div><div class="row"><span class="name">Earth's radius, for size</span><span class="num">${valueHTML(C.earth_radius)}</span></div>`;
       if (e.remnant === 'neutron star' && ['neutronstar', 'beyond', 'summary'].includes(beat.kind)) extra = `<div class="row"><span class="name">Radius</span><span class="num">${valueHTML(C.neutron_star_radius)}</span></div>`;
       if (e.remnant === 'black hole' && ['blackhole', 'beyond', 'summary'].includes(beat.kind)) extra = `<div class="row"><span class="name">Horizon radius</span><span class="num">${plain(horizonKm(star), 3)} km</span></div>`;
       host.innerHTML = `<div class="card">
