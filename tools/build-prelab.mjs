@@ -16,7 +16,7 @@ function fillTokens(s) {
   return String(s).replace(/\{([a-z0-9_]+)\}/g, (m, k) => {
     if (!(k in C)) throw new Error(`unknown token {${k}} in prelab.json`);
     used.add(k);
-    return `<span class="v" data-status="${C[k].status}">${esc(valueText(C[k]))}</span>`;
+    return `<span class="v" data-status="${C[k].status}" data-source="${esc(C[k].source)}">${esc(valueText(C[k]))}</span>`;
   });
 }
 export function nuc(A, Z, sym) {

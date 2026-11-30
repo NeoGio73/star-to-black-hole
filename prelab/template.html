@@ -134,6 +134,8 @@
   .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 8px; padding: 16px 18px; background: var(--paper-2); border: 1px solid var(--rule); }
   .next p { margin: 0; }
   [hidden] { display: none !important; }
+  .rv-mark { color: #8a5a00; margin-right: 2px; }
+  .rv { padding: 0 5px; border-left: 3px solid #8a5a00; background: #f3e6c8; font: 12.5px var(--mono); color: #4a3300; }
 
   @media (max-width: 940px) { .page { margin: 0; } }
   @media (max-width: 640px) {
@@ -235,6 +237,15 @@
     $('mode-note').textContent = 'Showing the sections for ' + DATA.modes[mode].label + ' (' + DATA.modes[mode].for + ').';
     each(document.querySelectorAll('.go'), function (a) { a.href = '../?mode=' + mode; });
     each(document.querySelectorAll('.modelink'), function (a) { if (a.getAttribute('data-mode') === mode) a.setAttribute('aria-current', 'page'); });
+  }
+  // review marks: ?review=1 flags every value still marked to-verify or draft and shows its source
+  if (params.get('review') === '1') {
+    each(document.querySelectorAll('.v[data-status]'), function (v) {
+      var st = v.getAttribute('data-status');
+      if (st !== 'to-verify' && st !== 'draft') return;
+      v.insertAdjacentHTML('afterbegin', '<span class="rv-mark" aria-hidden="true">⚑</span>');
+      v.insertAdjacentHTML('afterend', ' <span class="rv">' + esc(st) + ': ' + esc(v.getAttribute('data-source')) + '</span>');
+    });
   }
   var n = 0;
   each(document.querySelectorAll('main section[data-modes]'), function (s) { if (!s.hidden) s.querySelector('.num').textContent = ++n; });

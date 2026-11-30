@@ -55,7 +55,7 @@ const SKY_FRAG = `
       n = mix(n, fbm(d * 14.0), 0.4);
     #endif
     float dust = smoothstep(0.42, 0.6, fbm(d * 7.0 + 11.0)) * exp(-b * b * 60.0);
-    vec3 col = uGain * vec3(0.016, 0.014, 0.02) * band * (0.4 + 1.2 * n) * (1.0 - 0.8 * dust) + vec3(0.0006, 0.0008, 0.0016);
+    vec3 col = uGain * vec3(0.009, 0.008, 0.012) * band * (0.4 + 1.2 * n) * (1.0 - 0.8 * dust) + vec3(0.0006, 0.0008, 0.0016);
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
   }`;
@@ -402,7 +402,7 @@ export function createScene(renderer) {
 
     if (stars) stars.material.uniforms.uScale.value = renderer.getPixelRatio();
     // the sky is a little brighter around the black hole, so its silhouette shows
-    skyMat.uniforms.uGain.value += ((state.bh ? 2.6 : 1) - skyMat.uniforms.uGain.value) * Math.min(1, dt * 2);
+    skyMat.uniforms.uGain.value += ((state.bh ? 4.0 : 1) - skyMat.uniforms.uGain.value) * Math.min(1, dt * 2);
   }
 
   /** Pixels per scene unit at the distance of the origin, in CSS pixels. */
