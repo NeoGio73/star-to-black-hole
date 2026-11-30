@@ -28,7 +28,7 @@ export function elementSets(run, b) {
   return { made, released, fuel: new Set([run.star.stages[0].fuel]) };
 }
 
-export function createPanel({ mode, onGoto, onChange }) {
+export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }) {
   const panelEl = document.querySelector('.panel');
   const TABS = ['star', 'eq', 'table'].concat(mode === 'genchem' ? ['energy', 'light'] : []);
   for (const t of ['energy', 'light']) { const b = $('tab-' + t); if (b) b.hidden = !TABS.includes(t); }
@@ -76,13 +76,28 @@ export function createPanel({ mode, onGoto, onChange }) {
     card.dataset.key = item.key;
     const { where, title } = itemTitle(item);
     card.innerHTML = `<div class="card-where muted small">${esc(where)}</div><h3 class="card-label">${esc(title)}</h3>`;
-    const changed = () => { refreshList(); if (onChange) onChange(item, st); };
+    // once the run has reached its end, an answered item leads on to the next open one, or back to the summary
+    const actions = document.createElement('div'); actions.className = 'after-actions';
+    const refreshActions = () => {
+      actions.replaceChildren();
+      if (!item.needs || !st.done || !reachedEnd() || item.beat === run.beats[run.beats.length - 1]) return;
+      const open = allItems().filter((it) => it.needs && it !== item && !(run.state.get(it.key) || {}).done);
+      const target = open[0] || run.beats[run.beats.length - 1].items[0];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn small-btn';
+      b.textContent = open.length ? `Next open item (${open.length} left): ${itemTitle(target).where}: ${itemTitle(target).title}` : 'All done: back to the summary';
+      b.addEventListener('click', () => { if (onGoto) onGoto(target); });
+      actions.appendChild(b);
+    };
+    const changed = () => { refreshList(); refreshActions(); if (onChange) onChange(item, st); };
     let body;
     if (item.kind === 'reaction') body = reactionBody(item, mode, st, changed);
     else if (item.kind === 'card') body = cardBody(item, st, changed);
     else if (item.kind === 'halflife') body = halflifeBody(item, st, changed);
     else body = originBody(item, st, changed);
     card.appendChild(body);
+    card.appendChild(actions);
+    refreshActions();
     itemHost.replaceChildren(card);
     refreshList();
   }

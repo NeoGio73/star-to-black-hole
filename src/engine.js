@@ -16,6 +16,8 @@ export const TIERS = {
     rays: true,                       // soft corona streaks
     lens: { res: 1.0, taps: 4 },      // light bending: render-target resolution and samples per pixel
     stars: 7000,                      // points in the star field
+    bloom: { strength: 0.42, radius: 0.32, threshold: 0.9, res: 1.0 },   // soft light around bright things (null: none)
+    cells: true,                      // convection cells on the star's surface
   },
   medium: {
     label: 'Medium',
@@ -28,6 +30,8 @@ export const TIERS = {
     rays: false,
     lens: { res: 0.75, taps: 1 },
     stars: 4000,
+    bloom: { strength: 0.35, radius: 0.3, threshold: 0.92, res: 0.5 },
+    cells: false,
   },
   low: {
     label: 'Low',
@@ -40,6 +44,8 @@ export const TIERS = {
     rays: false,
     lens: { res: 0.5, taps: 1 },
     stars: 1600,
+    bloom: null,
+    cells: false,
   },
 };
 export const ORDER = ['low', 'medium', 'high'];

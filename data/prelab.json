@@ -282,7 +282,7 @@
       "reading": [
         "A star of up to about {low_high_mass_boundary} ends quietly. When its fuel runs out, its outer layers drift away into space as a glowing shell, and its hot core is left behind as a white dwarf, about the size of Earth.",
         "A heavier star ends with an explosion. Its core collapses and the star blows apart as a supernova. The collapsed core is left behind as a neutron star or, if it is heavy enough, a black hole.",
-        "A black hole is a region whose gravity is so strong that light cannot leave it. Its size is set by its mass: the radius of its edge, the horizon, is about {horizon_radius_per_solar_mass}."
+        "A black hole is a region whose gravity is so strong that light cannot leave it. For a black hole that does not spin, its size is set by its mass: the radius of its edge, the horizon, is about {horizon_radius_per_solar_mass}."
       ],
       "diagram": {
         "id": "remnants",

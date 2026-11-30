@@ -1,0 +1,69 @@
+# Runs on every push to main and every pull request: the data check, the build (the committed app.js,
+# prelab/index.html and print.html must match what the source builds), and the browser tests.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the science data and the rules of the build
+        run: python3 tools/check.py
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: The committed built files match the source
+        run: |
+          if ! git diff --quiet -- app.js prelab/index.html print.html; then
+            echo "::error::app.js, prelab/index.html or print.html is out of date. Run npm run build and commit the result."
+            git diff --stat -- app.js prelab/index.html print.html
+            exit 1
+          fi
+
+  browser-tests:
+    needs: data-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Playwright is a test tool only, so it is not in package.json; this is the version the tests were written with
+      - run: npm install --no-save playwright@1.63.0 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium
+      - name: Serve the site
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8123/ > /dev/null && break; sleep 1; done
+      - name: Completion code matches certCode()
+        run: node test/code.mjs
+      - name: Pre-lab in each mode, desktop and phone, without JavaScript
+        run: node test/prelab.mjs /tmp/prelab
+      - name: Graphics tiers and reduced motion
+        run: node test/tiers.mjs
+      - name: No WebGL
+        run: node test/nowebgl.mjs
+      - name: Accessibility audit (axe-core, WCAG 2.2 A and AA)
+        run: node test/a11y.mjs
+      - name: Pause off, switching stars, resizing, sound, review marks
+        run: node test/paths.mjs
+      - name: Every star in every mode, by keyboard only
+        run: node test/keyboard.mjs
+      - name: Wrong answers never trap the student
+        run: node test/keyboard.mjs nuclear m15 --wrong
