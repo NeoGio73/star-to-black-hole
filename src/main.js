@@ -291,10 +291,12 @@ for (const b of document.querySelectorAll('#star-pick button')) {
 
 // sound: off until turned on
 const btnSound = $('btn-sound');
+let soundNoteUntil = 0;
 function syncSound() { btnSound.setAttribute('aria-pressed', String(prefs.sound)); btnSound.querySelector('span').textContent = prefs.sound ? 'Sound on' : 'Sound off'; }
 btnSound.addEventListener('click', async () => {
   prefs.sound = !prefs.sound; savePrefs(); syncSound();
-  if (prefs.sound) await sound.enable(); sound.on = prefs.sound;
+  if (prefs.sound) { await sound.enable(); soundNoteUntil = performance.now() + 7000; }
+  sound.on = prefs.sound;
 });
 sound.on = false;
 syncSound();
@@ -422,6 +424,7 @@ function overlays(o, w, h) {
   }
   if (o.notToScale) bs.push(`<span class="badge">${esc(T.view.not_to_scale)}</span>`);
   if (o.illustration) bs.push(`<span class="badge">${esc(T.view.illustration)}</span>`);
+  if (performance.now() < soundNoteUntil) bs.push(`<span class="badge">${esc(T.view.sound_note)}</span>`);
   const bh = bs.join('');
   if (badges._html !== bh) { badges._html = bh; badges.innerHTML = bh; }
 
@@ -545,7 +548,7 @@ function tick(now) {
     const d = descText(o);
     if (d !== lastDesc) { lastDesc = d; descEl.textContent = d; descVis.textContent = d; }
     if (!director.playing && btnPlay.getAttribute('aria-label') === 'Pause') sync();
-    sound.update(director.current.kind, director.p, director.playing);
+    sound.update(director.current.kind, director.p, director.playing, director.current.kind === 'stage' ? director.current.stage.id : null);
     if (genchem) genchem.update(director);
   } else {
     const d = `${T.view.start} Scale bar: ${lastScaleLabel}.`;

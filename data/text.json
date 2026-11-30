@@ -334,7 +334,8 @@
     "layer_core": "{fuel} fusing in the core",
     "layer_shell": "{fuel} shell",
     "layer_iron": "Iron-group core: no fuel left",
-    "shell_label": "Glowing shell"
+    "shell_label": "Glowing shell",
+    "sound_note": "Sound is added for effect: space carries no sound."
   },
   "colors": {
     "_note": "Words for the star's color by surface temperature, used in the text description of the view. Lower bound of each band in kelvin.",

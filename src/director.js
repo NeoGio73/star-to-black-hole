@@ -183,7 +183,7 @@ export class Director {
     const lastS = run.lastStage;
     const o = {
       kmPerUnit: b.K, starVisible: true, starRadius: 0, temp: 5772, rgb: null, bright: 1, cut: this.cutaway ? 1 : 0, layers: [],
-      glow: 1, nebula: 0, nebulaAlpha: 0, sn: 0, snAlpha: 0, remnant: null, remnantRadius: 0, remnantAlpha: 0,
+      glow: 1, nebula: 0, nebulaAlpha: 0, sn: 0, snAlpha: 0, remnant: null, remnantRadius: 0, remnantAlpha: 0, remnantPoint: false,
       earth: false, earthRadius: C.earth_radius.value, earthOffset: 0, bh: false, bhRadius: 0,
       flash: 0, zoom: null, notToScale: false, illustration: false, earthLabel: false, view: b.kind, layerLabels: true,
     };
@@ -213,7 +213,7 @@ export class Director {
       if (p > 0.8) { o.starVisible = false; o.remnant = 'wd'; o.remnantRadius = o.starRadius; o.remnantAlpha = 1; }
     } else if (b.kind === 'whitedwarf') {
       o.starVisible = false; o.cut = 0;
-      o.remnant = 'wd'; o.remnantRadius = C.white_dwarf_radius.value; o.remnantAlpha = 1;
+      o.remnant = 'wd'; o.remnantRadius = C.white_dwarf_radius.value; o.remnantAlpha = 1; o.remnantPoint = p < 0.3;
       o.nebula = 1.65 * (lastS.radiusKm / o.kmPerUnit); o.nebulaAlpha = 0.65 * (1 - smooth(seg(p, 0, 0.25)));
       const e = smooth(seg(p, 0.3, 0.5));
       o.earth = e > 0.01; o.earthOffset = C.white_dwarf_radius.value * 2.6; o.earthLabel = e > 0.5;
@@ -239,7 +239,7 @@ export class Director {
       // the explosion's shell fades as the view zooms in on the remnant
       o.sn = 1.65 * (lastS.radiusKm / o.kmPerUnit);
       o.snAlpha = 0.3 * (1 - smooth(seg(p, 0, 0.12)));
-      if (b.kind === 'neutronstar') { o.remnant = 'ns'; o.remnantRadius = C.neutron_star_radius.value; o.remnantAlpha = smooth(seg(p, 0.15, 0.35)); }
+      if (b.kind === 'neutronstar') { o.remnant = 'ns'; o.remnantRadius = C.neutron_star_radius.value; o.remnantAlpha = smooth(seg(p, 0.15, 0.35)); o.remnantPoint = p < 0.3; }
       else { o.bh = p > 0.2; o.bhRadius = horizonKm(run.star); o.illustration = true; }
     } else {
       // beyond iron and the summary keep the view of the remnant

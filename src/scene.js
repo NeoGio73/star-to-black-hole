@@ -185,10 +185,33 @@ function makeShell(n, kind) {
   return p;
 }
 
+// a glowing shell seen edge-on is brightest at its rim: the look of a planetary nebula or a supernova remnant
+const GLOWSHELL_VERT = `
+  uniform float uStretch; varying vec3 vObj; varying vec3 vN; varying vec3 vW;
+  void main(){ vec3 p = position * vec3(1.0, uStretch, 1.0); vObj = position; vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz;
+    vN = normalize(mat3(modelMatrix) * (normal * vec3(1.0, 1.0 / uStretch, 1.0))); gl_Position = projectionMatrix * viewMatrix * w; }`;
+const GLOWSHELL_FRAG = `
+  uniform vec3 uIn; uniform vec3 uOut; uniform float uAlpha; uniform float uTime; uniform float uSeed;
+  varying vec3 vObj; varying vec3 vN; varying vec3 vW;
+  ${NOISE3}
+  void main(){
+    vec3 V = normalize(cameraPosition - vW);
+    float mu = abs(dot(normalize(vN), V));
+    float rim = pow(1.0 - mu, 1.6);
+    float n = fbm(vObj * 3.2 + uSeed + vec3(0.0, uTime * 0.02, 0.0));
+    float fil = smoothstep(0.35, 0.75, n);
+    float a = (0.1 + rim * 1.25) * (0.35 + 0.9 * fil) * uAlpha;
+    vec3 col = mix(uIn, uOut, smoothstep(0.15, 0.8, rim));
+    gl_FragColor = vec4(col * a, a);
+  }`;
+
 const REMNANT_FRAG = `
-  uniform vec3 uColor; uniform float uBright; varying vec3 vN; varying vec3 vW;
+  uniform vec3 uColor; uniform float uBright; uniform float uTime; varying vec3 vN; varying vec3 vW; varying vec3 vObj;
+  ${NOISE3}
   void main(){ vec3 V = normalize(cameraPosition - vW); float mu = max(dot(normalize(vN), V), 0.0);
-    gl_FragColor = vec4(uColor * (0.55 + 0.45 * mu) * uBright, 1.0);
+    float n = fbm(vObj * 6.0 + vec3(uTime * 0.05, 0.0, 0.0));
+    vec3 c = uColor * (0.5 + 0.5 * pow(mu, 0.5)) * (0.85 + 0.3 * n) * uBright;
+    gl_FragColor = vec4(c, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
@@ -199,7 +222,7 @@ const EARTH_FRAG = `
     gl_FragColor = vec4(c, 1.0);
     #include <colorspace_fragment>
   }`;
-const SIMPLE_VERT = 'varying vec3 vN; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }';
+const SIMPLE_VERT = 'varying vec3 vN; varying vec3 vW; varying vec3 vObj; void main(){ vObj = normalize(position); vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }';
 
 // ---- light bending: the rendered frame is resampled around the black hole ----
 const LENS_FRAG = `
@@ -276,12 +299,26 @@ export function createScene(renderer) {
     return mesh;
   });
 
-  // ending shells
+  // ending shells: a glowing shell mesh, and particles for texture
   let nebula = null, snShell = null;
+  const glowShell = (inC, outC, stretch, seed) => {
+    const m = new THREE.ShaderMaterial({
+      uniforms: { uIn: { value: new THREE.Color(...inC) }, uOut: { value: new THREE.Color(...outC) }, uAlpha: { value: 0 }, uTime: { value: 0 }, uSeed: { value: seed }, uStretch: { value: stretch } },
+      vertexShader: GLOWSHELL_VERT, fragmentShader: GLOWSHELL_FRAG, defines: { OCTAVES: 3 },
+      blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), m);
+    mesh.visible = false; mesh.renderOrder = 3;
+    scene.add(mesh);
+    return mesh;
+  };
+  const nebulaGlow = glowShell([0.2, 0.75, 0.7], [0.95, 0.25, 0.3], 1.3, 3.0);
+  const snGlow = glowShell([1.0, 0.85, 0.55], [1.0, 0.35, 0.12], 1.0, 11.0);
 
   // remnants
-  const remnantUniforms = { uColor: { value: new THREE.Color(0.85, 0.9, 1.0) }, uBright: { value: 2.2 } };
-  const remnant = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ uniforms: remnantUniforms, vertexShader: SIMPLE_VERT, fragmentShader: REMNANT_FRAG }));
+  const remnantUniforms = { uColor: { value: new THREE.Color(0.85, 0.9, 1.0) }, uBright: { value: 2.2 }, uTime: { value: 0 } };
+  const remnantMat = new THREE.ShaderMaterial({ uniforms: remnantUniforms, vertexShader: SIMPLE_VERT, fragmentShader: REMNANT_FRAG, defines: { OCTAVES: 2 } });
+  const remnant = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), remnantMat);
   remnant.visible = false; scene.add(remnant);
   const remnantGlow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     uniforms: { uColor: { value: new THREE.Color(0.7, 0.8, 1.0) }, uStrength: { value: 0.8 }, uFall: { value: 4.5 }, uTime: { value: 0 }, uRays: { value: 0 } },
@@ -324,6 +361,7 @@ export function createScene(renderer) {
     starMat.needsUpdate = true;
     for (const s of [nebula, snShell]) if (s) { scene.remove(s); s.geometry.dispose(); s.material.dispose(); }
     nebula = makeShell(T.particles, 'nebula'); scene.add(nebula);
+    for (const g of [nebulaGlow, snGlow, remnant]) { g.material.defines = { OCTAVES: Math.max(1, Math.min(4, T.surface - 1)) }; g.material.needsUpdate = true; }
     snShell = makeShell(T.particles, 'sn'); scene.add(snShell);
     if (lensRT) { lensRT.dispose(); lensRT = null; }
   }
@@ -371,10 +409,16 @@ export function createScene(renderer) {
 
     // shells (sizes in scene units; point size from the viewport height)
     const pxScale = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    for (const [g, t, a] of [[nebulaGlow, state.nebula, state.nebulaAlpha], [snGlow, state.sn, state.snAlpha]]) {
+      g.visible = a > 0.005;
+      g.scale.setScalar(Math.max(t, 1e-4) * 0.97);
+      g.material.uniforms.uAlpha.value = a * (g === nebulaGlow ? 0.95 : 0.7);
+      g.material.uniforms.uTime.value = time;
+    }
     for (const [shell, t, a] of [[nebula, state.nebula, state.nebulaAlpha], [snShell, state.sn, state.snAlpha]]) {
       shell.visible = a > 0.005;
       shell.material.uniforms.uRadius.value = t;
-      shell.material.uniforms.uAlpha.value = a;
+      shell.material.uniforms.uAlpha.value = a * (shell === nebula ? 0.45 : 0.8);
       shell.material.uniforms.uPx.value = pxScale;
     }
 
@@ -382,13 +426,17 @@ export function createScene(renderer) {
     const rr = state.remnantRadius / K;
     remnant.visible = !!state.remnant && state.remnantAlpha > 0.01;
     remnant.scale.setScalar(Math.max(rr, 1e-5));
-    remnantUniforms.uBright.value = 2.4 * state.remnantAlpha;
-    if (state.remnant === 'ns') remnantUniforms.uColor.value.setRGB(0.7, 0.82, 1.0);
-    else remnantUniforms.uColor.value.setRGB(0.92, 0.95, 1.0);
-    remnantGlow.visible = remnant.visible;
+    remnantUniforms.uBright.value = (state.remnant === 'ns' ? 1.5 : 1.35) * state.remnantAlpha;
+    if (state.remnant === 'ns') remnantUniforms.uColor.value.setRGB(0.5, 0.66, 1.0);
+    else remnantUniforms.uColor.value.setRGB(0.88, 0.93, 1.0);
+    remnantUniforms.uTime.value = time;
+    // while the view zooms in, the remnant is a point of light at least a few pixels across
+    const minPx = 7 / (renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.length()));
+    const pointLike = !!state.remnant && state.remnantPoint;
+    remnantGlow.visible = remnant.visible || pointLike;
     if (remnantGlow.visible) {
-      bill(remnantGlow, rr * 4.0);
-      remnantGlow.material.uniforms.uStrength.value = 0.7 * state.remnantAlpha;
+      bill(remnantGlow, Math.max(rr * 4.0, minPx * renderer.getPixelRatio() * 6));
+      remnantGlow.material.uniforms.uStrength.value = 0.8 * Math.max(state.remnantAlpha, pointLike ? 1 : 0);
     }
     earth.visible = state.earth; earthRing.visible = state.earth;
     if (state.earth) {
