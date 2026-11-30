@@ -237,12 +237,13 @@ export class Director {
       const s = seg(p, 0.0, 1);
       o.sn = (0.9 + 0.75 * Math.pow(s, 0.6)) * (lastS.radiusKm / o.kmPerUnit);
       o.snAlpha = smooth(seg(p, 0.0, 0.05)) * (1 - 0.7 * smooth(seg(p, 0.4, 1)));
+      o.snHeat = 1 - smooth(seg(p, 0.05, 0.85));
       o.glow = 0; o.illustration = true;
     } else if (b.kind === 'neutronstar' || b.kind === 'blackhole') {
       o.starVisible = false; o.cut = 0; o.glow = 0;
       // the explosion's shell fades as the view zooms in on the remnant
       o.sn = 1.65 * (lastS.radiusKm / o.kmPerUnit);
-      o.snAlpha = 0.3 * (1 - smooth(seg(p, 0, 0.12)));
+      o.snAlpha = 0.3 * (1 - smooth(seg(p, 0, 0.12))); o.snHeat = 0;
       if (b.kind === 'neutronstar') { o.remnant = 'ns'; o.remnantRadius = C.neutron_star_radius.value; o.remnantAlpha = smooth(seg(p, 0.15, 0.35)); o.remnantPoint = p < 0.3; }
       else { o.bh = p > 0.2; o.bhRadius = horizonKm(run.star); o.illustration = true; }
     } else {
@@ -254,6 +255,9 @@ export class Director {
       else { o.bh = true; o.bhRadius = horizonKm(run.star); o.illustration = true; }
     }
     o.rgb = starRGB(o.temp);
+    // convection cells across the surface: a few huge ones on a supergiant, many small ones on a star like the Sun
+    const rSun = Math.max(1, (o.starRadius || C.solar_radius.value) / C.solar_radius.value);
+    o.cellScale = 22 - 18 * Math.min(1, Math.log10(rSun) / 3);
     // the bare core left by the nebula is drawn white-hot (a display colour, not a temperature)
     if (o.whiten) o.rgb = o.rgb.map((c, i) => lerp(c, REMNANT_WHITE[i], o.whiten));
     this.out = o;

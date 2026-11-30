@@ -67,6 +67,7 @@ function applySize() {
   const T0 = TIERS[tierKey];
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, T0.maxDpr) * renderScale);
   renderer.setSize(w, h, false);
+  view.resize(w, h, renderer.getPixelRatio());
   camera.aspect = w / h;
   camera.fov = Math.max(40, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(26)) / camera.aspect)));
   camera.updateProjectionMatrix();
