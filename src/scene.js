@@ -58,11 +58,16 @@ const SKY_FRAG = `
     vec3 d = normalize(vDir);
     float b = dot(d, uBand);
     float band = exp(-b * b * 9.0);
-    float n = fbm(d * 4.0 + 3.1);
-    #if OCTAVES > 2
-      n = mix(n, fbm(d * 14.0), 0.4);
+    #ifdef SKY_PLAIN
+      // Low: a smooth band, no noise, so the sky costs almost nothing
+      float n = 0.5, dust = 0.0;
+    #else
+      float n = fbm(d * 4.0 + 3.1);
+      #if OCTAVES > 2
+        n = mix(n, fbm(d * 14.0), 0.4);
+      #endif
+      float dust = smoothstep(0.42, 0.6, fbm(d * 7.0 + 11.0)) * exp(-b * b * 60.0);
     #endif
-    float dust = smoothstep(0.42, 0.6, fbm(d * 7.0 + 11.0)) * exp(-b * b * 60.0);
     vec3 col = uGain * vec3(0.009, 0.008, 0.012) * band * (0.4 + 1.2 * n) * (1.0 - 0.8 * dust) + vec3(0.0006, 0.0008, 0.0016);
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
@@ -241,8 +246,12 @@ const GLOWSHELL_FRAG = `
     float rim = pow(1.0 - mu, 1.6);
     float n = fbm(vObj * 3.2 + uSeed + vec3(0.0, uTime * 0.02, 0.0));
     // ridged noise: thin bright filaments
-    float ridge = 1.0 - abs(2.0 * fbm(vObj * 8.0 + uSeed * 1.7) - 1.0);
-    float fil = mix(smoothstep(0.35, 0.75, n), pow(ridge, 4.0), 0.3);
+    #ifdef NO_RIDGE
+      float fil = smoothstep(0.35, 0.75, n);
+    #else
+      float ridge = 1.0 - abs(2.0 * fbm(vObj * 8.0 + uSeed * 1.7) - 1.0);
+      float fil = mix(smoothstep(0.35, 0.75, n), pow(ridge, 4.0), 0.3);
+    #endif
     // a planetary nebula's brighter waist: a ring around its equator
     float ring = uRing * exp(-pow(vObj.y / 0.22, 2.0)) * 0.9;
     float a = (0.08 + rim * 1.2 + ring) * (0.3 + 0.95 * fil) * uAlpha;
@@ -446,14 +455,15 @@ export function createScene(renderer) {
     T = tier;
     if (stars) { scene.remove(stars); stars.geometry.dispose(); stars.material.dispose(); }
     stars = makeStars(T.stars); scene.add(stars);
-    skyMat.defines = { OCTAVES: Math.min(4, T.surface) }; skyMat.needsUpdate = true;
+    skyMat.defines = { OCTAVES: Math.min(4, T.surface) }; if (T.surface <= 1) skyMat.defines.SKY_PLAIN = 1; skyMat.needsUpdate = true;
+    capMat.defines = { OCTAVES: T.surface <= 1 ? 1 : 2 }; capMat.needsUpdate = true;
     starMat.defines = { OCTAVES: T.surface };
     if (T.spots) starMat.defines.SPOTS = 1;
     if (T.cells) starMat.defines.CELLS = 1;
     starMat.needsUpdate = true;
     for (const s of [nebula, snShell]) if (s) { scene.remove(s); s.geometry.dispose(); s.material.dispose(); }
     nebula = makeShell(T.particles, 'nebula'); scene.add(nebula);
-    for (const g of [nebulaGlow, snGlow, remnant]) { g.material.defines = { OCTAVES: Math.max(2, Math.min(4, T.surface - 1)) }; g.material.needsUpdate = true; }
+    for (const g of [nebulaGlow, snGlow, remnant]) { g.material.defines = { OCTAVES: Math.max(2, Math.min(4, T.surface - 1)) }; if (T.surface <= 1) g.material.defines.NO_RIDGE = 1; g.material.needsUpdate = true; }
     snShell = makeShell(T.particles, 'sn'); scene.add(snShell);
     if (lensRT) { lensRT.dispose(); lensRT = null; }
     buildComposer();
