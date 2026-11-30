@@ -123,6 +123,16 @@ const state = (page) => page.evaluate(() => { const d = window.__sim.director, r
   await ctx.close();
 }
 
+// 5a. the timeline flags durations still to be checked: the 5 solar mass star has two
+{
+  const { ctx, page } = await open('nuclear', 'm5', '&review=1');
+  await page.click('.mode-btn[data-mode="nuclear"]');
+  await page.waitForTimeout(300);
+  const flags = await page.$$eval('#timeline .d', (x) => x.filter((e) => e.textContent.includes('⚑')).length);
+  check(flags === 2, `review marks: the 5 solar mass star's two unchecked durations are flagged on the timeline (${flags})`);
+  await ctx.close();
+}
+
 // 5. review marks in every mode, the timeline, the view controls and keyboard shortcuts
 for (const mode of ['elements', 'nuclear', 'genchem']) {
   const { ctx, page } = await open(mode, 'm15', '&review=1');
@@ -130,7 +140,9 @@ for (const mode of ['elements', 'nuclear', 'genchem']) {
   await page.waitForTimeout(300);
   const marks = await page.$$eval('.rv-mark, .rv', (x) => x.length);
   const tlFlags = await page.$$eval('#timeline .d', (x) => x.filter((e) => e.textContent.includes('⚑')).length);
-  check(marks > 0 && tlFlags > 0, `review marks in ${mode}: ${marks} marks in the panel, ${tlFlags} on the timeline`);
+  // the timeline flags exactly the stages whose duration is still to be checked (none, once all are sourced)
+  const tlWant = await page.evaluate(() => window.__sim.run.beats.filter((b) => b.kind === 'stage' && ['to-verify', 'draft'].includes(b.stage.duration.status)).length);
+  check(marks > 0 && tlFlags === tlWant, `review marks in ${mode}: ${marks} marks in the panel, ${tlFlags} of ${tlWant} flagged durations on the timeline`);
   // timeline: jump to the supernova, back to helium
   await page.click('#timeline .tl-seg:nth-child(2)');
   await page.waitForTimeout(150);

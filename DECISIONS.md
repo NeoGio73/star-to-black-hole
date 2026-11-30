@@ -42,7 +42,9 @@ Your answer:
 - **B. Make it a neutron star**, and add a heavier star for the black hole (for example 40 solar masses). That needs that star's stages and values from the reviewer.
 - **C. Keep the black hole but change the starting mass** to one where the outcome is less model-dependent.
 
-**My recommendation:** A for now, with the reviewer's remnant mass, so all three endings stay in the tool. Record the model dependence in the About box, which already says it.
+**What the source check found (30 November):** OpenStax Astronomy 2e, the free textbook many introductory courses use, says in Table 23.1 that stars of 10 to 40 solar masses end in a supernova that leaves a **neutron star**, and only stars above 40 solar masses leave a black hole. A student who reads that table will see the tool disagree with it.
+
+**My recommendation, changed:** C, with a starting mass above 40 solar masses for the black-hole star, so the tool agrees with the textbook and keeps all three endings. That star needs its stage values; I can look for a source with them, or the reviewer can supply them. Until then, keep the 25 solar mass star as it is (`draft`), and the About box keeps saying the outcome depends on the model.
 
 Your answer:
 
@@ -79,7 +81,7 @@ Your answer:
 ## 5. Four simplifications in the text
 
 These are listed in `REVIEW.md` section 6. They are fine for introductory chemistry, but you or the reviewer may want them changed:
-1. **The supernova "rebound".** The caption gives the textbook core-bounce picture. Neutrino heating is the modern view.
+1. **The supernova "rebound".** The caption gives the textbook core-bounce picture. Neutrino heating is the modern view. Woosley and Janka (2005), the source now cited for the 15 solar mass star, say so directly: once it was thought the bounce itself was the origin of the explosion, but "Now it is known that this does not occur"; the shock stalls. OpenStax (section 23.3) still describes the rebound.
 2. **The 1 solar mass star** "never gets hot enough to burn carbon". True, but the late helium-shell burning is not shown.
 3. **The pressure card** uses the ideal gas law; late cores and white dwarfs are degenerate (the Pauli card covers the white dwarf).
 4. **The iron-group limit** is qualitative in every mode, with the energy chart in General Chemistry I.
@@ -125,6 +127,7 @@ Your answer:
 - **Minutes per star.** `minutes_per_star: 15` is my estimate for the pre-lab's "Before you start". Change after you have timed a run.
 - **The "not registered" warning.** It uses your game's sentence without its "Graybox build:" prefix. Keep or reword.
 - **The pause switch** ("Pause at each equation") is in the top bar, which appears once a run starts. Should the start screen have it too, for running on a projector?
-- **Radii and surface temperatures.** I added these for every stage (`to-verify`) so the star's size and color can change. They are the least certain values in the data; the reviewer should look at them first (`print.html` section 1).
+- **Radii and surface temperatures.** I added these for every stage so the star's size and color can change. The source check confirmed the 1 solar mass star's and the 15 solar mass star's red-supergiant values; the rest are still `to-verify`, with notes giving the nearest source found (`REVIEW.md`, sections 1 and 1a).
+- **Hydrogen's molar mass.** The data uses 1.00794 g/mol (inside the official CIAAW interval, and the value the check script uses); current textbooks and periodic tables print 1.008. Switch to 1.008 so the Energy tab matches what students see? Nothing shown at three or four significant figures changes.
 
 Your answers:

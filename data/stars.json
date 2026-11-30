@@ -2,7 +2,8 @@
   "_about": {
     "what": "The stars of the tool. Every duration and temperature carries its own source and status. The first build had three stars (1, 15 and 25 solar masses); the 5 solar mass star was added later and is optional: the completion code does not need it.",
     "added": "radius and surface_temperature of each stage were added during the first build (status to-verify); see REVIEW.md.",
-    "optional": "A star with \"optional\": true can be run like any other but is not needed for the completion code. Remove the flag to make it required."
+    "optional": "A star with \"optional\": true can be run like any other but is not needed for the completion code. Remove the flag to make it required.",
+    "checked": "Source check of 2026-11-30: a value marked sourced or calculated was checked against the source named in its own source field; a value still marked to-verify carries a note where a search found something but not enough. REVIEW.md, section 1, lists them."
   },
   "stars": [
     {
@@ -27,26 +28,26 @@
           "core_temperature": {
             "value": 15000000.0,
             "unit": "K",
-            "source": "textbook figure for a star like the Sun, unchecked",
-            "status": "to-verify"
+            "source": "NASA, Sun facts (science.nasa.gov/sun/facts): the core is about 15 million degrees Celsius; OpenStax Astronomy 2e, Table 22.2: core temperature 15,000,000 K; checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 10000000000.0,
             "unit": "years",
-            "source": "textbook figure for a star like the Sun, unchecked",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1: a star of 1 solar mass remains on the main sequence for roughly 10 billion years; NASA, Sun facts: formed 4.6 billion years ago, a little less than halfway through its life; checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
             "value": 1.0,
             "unit": "solar radii",
-            "source": "IAU 2015 nominal solar values (Resolution B3): 1 solar radius, effective temperature 5772 K",
-            "status": "to-verify"
+            "source": "IAU 2015 Resolution B3, nominal solar values (Mamajek et al., arXiv:1510.07674): radius 6.957 × 10^8 m, effective temperature 5772 K; checked 2026-11-30",
+            "status": "sourced"
           },
           "surface_temperature": {
             "value": 5772.0,
             "unit": "K",
-            "source": "IAU 2015 nominal solar values (Resolution B3): 1 solar radius, effective temperature 5772 K",
-            "status": "to-verify"
+            "source": "IAU 2015 Resolution B3, nominal solar values (Mamajek et al., arXiv:1510.07674): radius 6.957 × 10^8 m, effective temperature 5772 K; checked 2026-11-30",
+            "status": "sourced"
           }
         },
         {
@@ -65,27 +66,27 @@
           "core_temperature": {
             "value": 100000000.0,
             "unit": "K",
-            "source": "textbook figure for a star like the Sun, unchecked",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.4: helium fusion begins once the core reaches a temperature of 100 million K; checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 100000000.0,
             "unit": "years",
-            "source": "textbook figure for a star like the Sun, unchecked",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.4, Table 22.4 (The Evolution of a Star with the Sun's Mass): helium fusion lasts 100 million years, surface temperature 4800 K, diameter 10 times the Sun's; checked 2026-11-30",
+            "status": "sourced"
           },
           "note": "The star never gets hot enough to burn carbon.",
           "radius": {
             "value": 10.0,
             "unit": "solar radii",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.4, Table 22.4 (The Evolution of a Star with the Sun's Mass): helium fusion lasts 100 million years, surface temperature 4800 K, diameter 10 times the Sun's; checked 2026-11-30",
+            "status": "sourced"
           },
           "surface_temperature": {
-            "value": 4700.0,
+            "value": 4800.0,
             "unit": "K",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.4, Table 22.4 (The Evolution of a Star with the Sun's Mass): helium fusion lasts 100 million years, surface temperature 4800 K, diameter 10 times the Sun's; checked 2026-11-30. The earlier figure was 4700 K.",
+            "status": "sourced"
           }
         }
       ],
@@ -96,7 +97,8 @@
           "value": 0.6,
           "unit": "solar masses",
           "source": "typical textbook figure, unchecked",
-          "status": "to-verify"
+          "status": "to-verify",
+          "note": "Checked 2026-11-30: no source giving 0.6 solar masses was found among the sources consulted."
         },
         "status": "sourced",
         "source": "NASA, The Lives, Times, and Deaths of Stars (stars of 8 solar masses or less leave a white dwarf)"
@@ -129,25 +131,29 @@
             "value": 27000000.0,
             "unit": "K",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           },
           "duration": {
             "value": 100000000.0,
             "unit": "years",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           },
           "radius": {
             "value": 3.0,
             "unit": "solar radii",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           },
           "surface_temperature": {
             "value": 16000.0,
             "unit": "K",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           }
         },
         {
@@ -167,26 +173,30 @@
             "value": 130000000.0,
             "unit": "K",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           },
           "duration": {
             "value": 20000000.0,
             "unit": "years",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           },
           "note": "Like the Sun, this star never gets hot enough to burn carbon.",
           "radius": {
             "value": 40.0,
             "unit": "solar radii",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           },
           "surface_temperature": {
             "value": 5000.0,
             "unit": "K",
             "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: no source giving this value for a star of about 5 solar masses was found among the sources consulted (NIST, IAU, NASA, OpenStax Astronomy 2e, Woosley and Janka 2005, Weaver and Woosley 1978). OpenStax Table 22.1 brackets it: 10 million years on the main sequence for 16 solar masses, 500 million for 3.3."
           }
         }
       ],
@@ -197,13 +207,15 @@
           "value": 0.9,
           "unit": "solar masses",
           "source": "typical value for the white dwarf left by a star of about 5 solar masses, as remembered during the build; no reference checked yet",
-          "status": "to-verify"
+          "status": "to-verify",
+          "note": "Checked 2026-11-30: no source found yet for the white dwarf mass left by a star of 5 solar masses."
         },
         "remnant_radius": {
           "value": 6000.0,
           "unit": "km",
           "source": "estimated during the build from the Nauenberg (1972) approximation to the white dwarf mass-radius relation, as remembered; to be checked against a table of white dwarf radii",
-          "status": "to-verify"
+          "status": "to-verify",
+          "note": "Checked 2026-11-30: OpenStax Astronomy 2e (section 23.1) confirms that a heavier white dwarf is smaller, but gives radii only in a graph."
         },
         "status": "sourced",
         "source": "NASA, The Lives, Times, and Deaths of Stars (stars of 8 solar masses or less leave a white dwarf)"
@@ -234,26 +246,28 @@
           "core_temperature": {
             "value": 35000000.0,
             "unit": "K",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 11000000.0,
             "unit": "years",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
             "value": 6.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 4.6 solar radii and a surface temperature of 32,600 K for this stage."
           },
           "surface_temperature": {
             "value": 30000.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: OpenStax Astronomy 2e, Table 22.1 gives 29,200 K for a B0 main-sequence star of 16 solar masses. Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 4.6 solar radii and a surface temperature of 32,600 K for this stage."
           }
         },
         {
@@ -272,26 +286,28 @@
           "core_temperature": {
             "value": 180000000.0,
             "unit": "K",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 2000000.0,
             "unit": "years",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
             "value": 500.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 32 solar radii and a surface temperature of 15,900 K for this stage."
           },
           "surface_temperature": {
             "value": 4000.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 32 solar radii and a surface temperature of 15,900 K for this stage."
           }
         },
         {
@@ -308,28 +324,28 @@
             "c3"
           ],
           "core_temperature": {
-            "value": 830000000.0,
+            "value": 810000000.0,
             "unit": "K",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30. The earlier figure was 830 million K.",
+            "status": "sourced"
           },
           "duration": {
             "value": 2000.0,
             "unit": "years",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
-            "value": 800.0,
+            "value": 720.0,
             "unit": "solar radii",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30. The earlier figure was 800 solar radii.",
+            "status": "sourced"
           },
           "surface_temperature": {
             "value": 3600.0,
             "unit": "K",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30",
+            "status": "sourced"
           }
         },
         {
@@ -346,26 +362,26 @@
           "core_temperature": {
             "value": 1600000000.0,
             "unit": "K",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 0.7,
             "unit": "years",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
-            "value": 800.0,
+            "value": 720.0,
             "unit": "solar radii",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30. The earlier figure was 800 solar radii.",
+            "status": "sourced"
           },
           "surface_temperature": {
             "value": 3600.0,
             "unit": "K",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30",
+            "status": "sourced"
           }
         },
         {
@@ -384,26 +400,26 @@
           "core_temperature": {
             "value": 1900000000.0,
             "unit": "K",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 2.6,
             "unit": "years",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
-            "value": 800.0,
+            "value": 720.0,
             "unit": "solar radii",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30. The earlier figure was 800 solar radii.",
+            "status": "sourced"
           },
           "surface_temperature": {
             "value": 3600.0,
             "unit": "K",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30",
+            "status": "sourced"
           }
         },
         {
@@ -430,26 +446,26 @@
           "core_temperature": {
             "value": 3300000000.0,
             "unit": "K",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "duration": {
             "value": 18.0,
             "unit": "days",
-            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
-            "status": "to-verify"
+            "source": "Woosley and Janka 2005, The Physics of Core-Collapse Supernovae, Nature Physics 1, 147 (arXiv:astro-ph/0601261), Table 1, Evolution of a 15-solar-mass star, checked 2026-11-30",
+            "status": "sourced"
           },
           "radius": {
-            "value": 800.0,
+            "value": 720.0,
             "unit": "solar radii",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30. The earlier figure was 800 solar radii.",
+            "status": "sourced"
           },
           "surface_temperature": {
             "value": 3600.0,
             "unit": "K",
-            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "source": "OpenStax Astronomy 2e, section 22.1, Table 22.2: Betelgeuse, a red supergiant of 16 solar masses: surface temperature 3,600 K, radius 500,000,000 km (720 solar radii); checked 2026-11-30",
+            "status": "sourced"
           }
         }
       ],
@@ -459,11 +475,11 @@
         "remnant_mass": {
           "value": 1.4,
           "unit": "solar masses",
-          "source": "typical textbook figure, unchecked",
-          "status": "to-verify"
+          "source": "Woosley and Janka 2005 (Nature Physics 1, 147; arXiv:astro-ph/0601261): acceptable remnant neutron-star masses are about 1.4 solar masses; NICER measured 1.34 and 1.44 solar masses for PSR J0030+0451 (arXiv:1912.05702, 1912.05705); checked 2026-11-30",
+          "status": "sourced"
         },
-        "status": "to-verify",
-        "source": "Standard textbook outcome for this mass; reviewer to confirm"
+        "status": "sourced",
+        "source": "OpenStax Astronomy 2e, section 23.2, Table 23.1: stars of 10 to 40 solar masses end in a supernova explosion that leaves a neutron star; checked 2026-11-30"
       }
     },
     {
@@ -492,25 +508,29 @@
             "value": 58000000.0,
             "unit": "K",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (5 keV)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "duration": {
             "value": 7000000.0,
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "radius": {
             "value": 8.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 6 solar radii and a surface temperature of 39,800 K for this stage."
           },
           "surface_temperature": {
             "value": 37000.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 6 solar radii and a surface temperature of 39,800 K for this stage."
           }
         },
         {
@@ -530,25 +550,29 @@
             "value": 230000000.0,
             "unit": "K",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (20 keV)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "duration": {
             "value": 500000.0,
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "radius": {
             "value": 800.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 68 solar radii and a surface temperature of 15,800 K for this stage."
           },
           "surface_temperature": {
             "value": 3800.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 68 solar radii and a surface temperature of 15,800 K for this stage."
           }
         },
         {
@@ -568,25 +592,29 @@
             "value": 930000000.0,
             "unit": "K",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (80 keV)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "duration": {
             "value": 600.0,
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "radius": {
             "value": 1100.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           },
           "surface_temperature": {
             "value": 3500.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           }
         },
         {
@@ -604,25 +632,29 @@
             "value": 1700000000.0,
             "unit": "K",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (150 keV)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "duration": {
             "value": 1.0,
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "radius": {
             "value": 1100.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           },
           "surface_temperature": {
             "value": 3500.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           }
         },
         {
@@ -642,25 +674,29 @@
             "value": 2300000000.0,
             "unit": "K",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (200 keV)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "duration": {
             "value": 6.0,
             "unit": "months",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "radius": {
             "value": 1100.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           },
           "surface_temperature": {
             "value": 3500.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           }
         },
         {
@@ -688,25 +724,29 @@
             "value": 4100000000.0,
             "unit": "K",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (350 keV)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "duration": {
             "value": 1.0,
             "unit": "days",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
-            "status": "sourced"
+            "status": "sourced",
+            "note": "Checked 2026-11-30: the same values appear in the primary paper, Weaver and Woosley 1978, Evolution and Explosion of Massive Stars, UCRL-82057 (OSTI 6060451), Table I, Nuclear burning stages, 25 solar mass star (temperatures in keV there)."
           },
           "radius": {
             "value": 1100.0,
             "unit": "solar radii",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           },
           "surface_temperature": {
             "value": 3500.0,
             "unit": "K",
             "source": "typical value added during the build from general textbook ranges; no reference checked yet",
-            "status": "to-verify"
+            "status": "to-verify",
+            "note": "Checked 2026-11-30: the 1978 models of Weaver, Zimmerman and Woosley (Presupernova Evolution of Massive Stars, Lawrence Livermore Laboratory preprint UCRL-80460, OSTI 5261383, Table I, conditions just after each fuel ignites) give a radius of 960 solar radii and a surface temperature of 4,360 K for this stage."
           }
         }
       ],
@@ -720,7 +760,8 @@
           "status": "draft"
         },
         "status": "draft",
-        "source": "Whether a star of 25 solar masses leaves a black hole depends on the model. Reviewer to rule, or to pick a different starting mass for the black hole case."
+        "source": "Whether a star of 25 solar masses leaves a black hole depends on the model. Reviewer to rule, or to pick a different starting mass for the black hole case.",
+        "note": "Checked 2026-11-30: OpenStax Astronomy 2e, Table 23.1 gives a neutron star for stars of 10 to 40 solar masses and a black hole above 40. See DECISIONS.md, item 2."
       }
     }
   ]

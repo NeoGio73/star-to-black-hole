@@ -9,32 +9,32 @@
     "gravitational_constant": {
       "value": 6.6743e-11,
       "unit": "m^3 kg^-1 s^-2",
-      "source": "CODATA 2018",
-      "status": "to-verify"
+      "source": "CODATA 2022 recommended value, NIST (physics.nist.gov/cuu/Constants), checked 2026-11-30 (unchanged from CODATA 2018)",
+      "status": "sourced"
     },
     "solar_mass": {
-      "value": 1.98847e+30,
+      "value": 1.98841e+30,
       "unit": "kg",
-      "source": "IAU nominal value GM_sun divided by CODATA 2018 G",
-      "status": "to-verify"
+      "source": "IAU 2015 Resolution B3 nominal (GM)_sun = 1.3271244 × 10^20 m^3 s^-2 (arXiv:1510.07674) divided by CODATA 2022 G = 6.67430 × 10^-11 m^3 kg^-1 s^-2, checked 2026-11-30. The earlier value, 1.98847 × 10^30 kg, used the older CODATA 2014 G.",
+      "status": "calculated"
     },
     "solar_radius": {
       "value": 695700.0,
       "unit": "km",
-      "source": "IAU 2015 nominal solar radius",
-      "status": "to-verify"
+      "source": "IAU 2015 Resolution B3, nominal solar values (Mamajek et al., arXiv:1510.07674), checked 2026-11-30: 6.957 × 10^8 m",
+      "status": "sourced"
     },
     "sun_surface_temperature": {
       "value": 5772.0,
       "unit": "K",
-      "source": "IAU 2015 nominal solar values (Resolution B3): effective temperature 5772 K; added during the build for the Sun drawn beside each star",
-      "status": "to-verify"
+      "source": "IAU 2015 Resolution B3, nominal solar values (Mamajek et al., arXiv:1510.07674), checked 2026-11-30: effective temperature 5772 K; added during the build",
+      "status": "sourced"
     },
     "earth_radius": {
       "value": 6371.0,
       "unit": "km",
-      "source": "mean Earth radius, textbook value",
-      "status": "to-verify"
+      "source": "NASA Earth Fact Sheet, volumetric mean radius 6371.000 km (nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), checked 2026-11-30",
+      "status": "sourced"
     },
     "avogadro": {
       "value": 6.02214076e+23,
@@ -49,10 +49,10 @@
       "status": "sourced"
     },
     "u_to_MeV": {
-      "value": 931.49410242,
+      "value": 931.49410372,
       "unit": "MeV/u",
-      "source": "CODATA 2018",
-      "status": "to-verify"
+      "source": "CODATA 2022 recommended value, NIST (physics.nist.gov/cuu/Constants), checked 2026-11-30 (atomic mass constant energy equivalent in MeV; CODATA 2018 gave 931.49410242)",
+      "status": "sourced"
     },
     "keV_to_K": {
       "value": 11600000.0,
@@ -63,8 +63,8 @@
     "wien_constant": {
       "value": 0.002897771955,
       "unit": "m K",
-      "source": "CODATA 2018 (exact from SI constants)",
-      "status": "to-verify"
+      "source": "CODATA 2022 recommended value, NIST (physics.nist.gov/cuu/Constants), checked 2026-11-30 (exact)",
+      "status": "sourced"
     },
     "hydrogen_fusion_energy": {
       "value": 26.73,
@@ -87,8 +87,8 @@
     "h2_combustion_molar": {
       "value": 285.8,
       "unit": "kJ/mol of H2 burned to liquid water",
-      "source": "textbook value, not re-sourced",
-      "status": "to-verify"
+      "source": "NIST Chemistry WebBook, water: standard enthalpy of formation of the liquid, -285.830 ± 0.040 kJ/mol (CODATA review, Cox, Wagman et al. 1984), checked 2026-11-30",
+      "status": "sourced"
     },
     "h2_combustion_per_g": {
       "value": 141.8,
@@ -146,13 +146,14 @@
       "value": 7000.0,
       "unit": "km",
       "source": "about Earth-size (NASA describes it as roughly Earth-sized); the number itself is unchecked",
-      "status": "to-verify"
+      "status": "to-verify",
+      "note": "Checked 2026-11-30: OpenStax Astronomy 2e (section 23.1) confirms that a heavier white dwarf is smaller, but gives the radius only in a graph. No numeric source found yet for a white dwarf of 0.6 solar masses."
     },
     "neutron_star_radius": {
-      "value": 12.0,
+      "value": 13.0,
       "unit": "km",
-      "source": "typical textbook figure, unchecked",
-      "status": "to-verify"
+      "source": "NICER radii of PSR J0030+0451, a neutron star of about 1.4 solar masses: 12.71 km (Riley et al. 2019, ApJL 887, L21; arXiv:1912.05702) and 13.02 km (Miller et al. 2019, ApJL 887, L24; arXiv:1912.05705), each about ±1.2 km; rounded to 13 km, checked 2026-11-30. The earlier figure was 12 km.",
+      "status": "sourced"
     },
     "tidal_example": {
       "value": [
@@ -166,38 +167,40 @@
     "planck_constant": {
       "value": 6.62607015e-34,
       "unit": "J s",
-      "source": "SI definition (exact); added during the build",
-      "status": "to-verify"
+      "source": "CODATA 2022 recommended value, NIST (physics.nist.gov/cuu/Constants), checked 2026-11-30 (exact by the SI definition); added during the build",
+      "status": "sourced"
     },
     "boltzmann_constant": {
       "value": 1.380649e-23,
       "unit": "J/K",
-      "source": "SI definition (exact); added during the build",
-      "status": "to-verify"
+      "source": "CODATA 2022 recommended value, NIST (physics.nist.gov/cuu/Constants), checked 2026-11-30 (exact by the SI definition); added during the build",
+      "status": "sourced"
     },
     "hydrogen_molar_mass": {
       "value": 1.00794,
       "unit": "g/mol",
       "source": "standard atomic weight of hydrogen as printed in general chemistry textbooks (the value tools/check.py uses); added during the build",
-      "status": "to-verify"
+      "status": "to-verify",
+      "note": "Checked 2026-11-30: 1.00794 lies inside the CIAAW standard atomic weight interval for hydrogen, [1.00784, 1.00811], in force since 2009 (ciaaw.org/hydrogen.htm). Most current textbooks print the conventional value 1.008; the owner may prefer it (DECISIONS.md)."
     },
     "h2_molar_mass": {
       "value": 2.01588,
       "unit": "g/mol",
-      "source": "calculated as 2 x hydrogen_molar_mass; added during the build",
-      "status": "to-verify"
+      "source": "calculated as 2 × hydrogen_molar_mass; added during the build",
+      "status": "calculated"
     },
     "days_per_year": {
       "value": 365.25,
       "unit": "days per year",
       "source": "Julian year (IAU definition); added during the build",
-      "status": "to-verify"
+      "status": "to-verify",
+      "note": "The Julian year is defined as 365.25 days. The IAU page on units could not be fetched on 2026-11-30 (404), so the definition is not yet cited from a page."
     },
     "days_per_month": {
       "value": 30.4375,
       "unit": "days per month",
-      "source": "one twelfth of a Julian year; added during the build",
-      "status": "to-verify"
+      "source": "calculated as days_per_year / 12; added during the build",
+      "status": "calculated"
     },
     "visible_range": {
       "value": [
@@ -206,7 +209,8 @@
       ],
       "unit": "nm (range)",
       "source": "range of visible light as printed in general chemistry textbooks; added during the build",
-      "status": "to-verify"
+      "status": "to-verify",
+      "note": "Checked 2026-11-30: OpenStax Chemistry 2e (section 6.1) shows the visible range only in a figure, not in the text. Still to be checked."
     },
     "display_rgb_wavelengths": {
       "value": [
@@ -223,8 +227,8 @@
     "_about": {
       "value": null,
       "unit": "nm",
-      "source": "Air wavelengths as printed in general chemistry textbooks; unchecked against NIST. One field per line, so vacuum values can be swapped in.",
-      "status": "to-verify"
+      "source": "NIST Atomic Spectra Database, observed air wavelengths, checked 2026-11-30: H I 656.279, 486.135, 434.047 and 410.173 nm; Na I 588.995 and 589.592 nm; Ca II 393.366 and 396.847 nm; Mg I 518.360 nm (b1). Each value here rounds to these at 0.1 nm.",
+      "status": "sourced"
     },
     "lines": [
       {
