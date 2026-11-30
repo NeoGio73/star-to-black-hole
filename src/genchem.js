@@ -1,12 +1,11 @@
 // The General Chemistry I tabs. Energy: hydrogen fusion per mole and per gram against burning hydrogen,
 // every step of the arithmetic shown. Light: the star's colour from its surface temperature with Wien's
 // law, and an absorption spectrum with a "which element made this line?" matching task.
-import katex from 'katex';
 import { C, T, REACTIONS, SPECTRAL, BY_SYMBOL, fill, esc, valueHTML, plain, sciHTML, planck, starRGB, review } from './data.js';
 import { equationHTML } from './equations.js';
 import { MAX_TRIES } from './equations.js';
+import { formula } from './formulas.js';
 
-const tex = (s) => katex.renderToString(s, { throwOnError: false, displayMode: true });
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const svgEl = (name, attrs = {}, parent) => { const e = document.createElementNS(SVG_NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const text = (parent, x, y, s, attrs = {}) => { const t = svgEl('text', { x, y, ...attrs }, parent); t.textContent = s; return t; };
@@ -32,7 +31,7 @@ export function createGenchem({ host, light }) {
         <p class="small muted">${esc(E.equation_line)}:</p>${equationHTML(net, null)}
         <p>${fill(E.fusion_step1, {}, { html: true })}</p>
         <p>${esc(E.fusion_step2)}</p>
-        <div class="formula">${tex(T.formulas.molar)}</div>
+        <div class="formula">${formula('molar')}</div>
         <p class="live">${plain(Q, 4)} MeV × ${sciHTML(C.MeV_to_J.value, 10)} J/MeV × ${sciHTML(C.avogadro.value, 9)} /mol ÷ 1000 J/kJ<br>= ${sciHTML(perMol, 4)} kJ per mole of helium-4</p>
         <p class="small">${esc(E.data_says)} ${valueHTML(C.hydrogen_fusion_per_mol_he)}.</p>
         <p>${fill(E.fusion_step3, { n: nH })}</p>
@@ -73,7 +72,7 @@ export function createGenchem({ host, light }) {
       <div class="swatch-row"><span class="swatch" style="background:${toHex(rgb)}" aria-hidden="true"></span>
       <p>Surface temperature: ${valueHTML(Ts)}</p></div>
       <p>${esc(T.light.wien)}</p>
-      <div class="formula">${tex(T.formulas.wien)}</div>
+      <div class="formula">${formula('wien')}</div>
       <p class="live">λ<sub>max</sub> = ${sciHTML(b, 10)} m K ÷ ${plain(temp, 5)} K = ${sciHTML(lam, 3)} m = ${plain(nm, 3)} nm</p>
       ${nm < v0 || nm > v1 ? `<p class="note">${fill(T.light.outside_visible, {}, { html: true })}</p>` : ''}
       <div class="chart" id="lt-planck"></div>`;

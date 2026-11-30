@@ -47,7 +47,7 @@ Below 900 px wide the panel moves under the 3D view and the page scrolls, so the
 
 ### What students need
 
-A phone, tablet, Chromebook or computer with a current browser. The first load is about 1.1 MB. The start screen measures the device and picks a graphics setting (High, Medium or Low); students can change it. Progress (which stars are finished in each mode) and settings stay in the browser. Nothing about the student is recorded or sent.
+A phone, tablet, Chromebook or computer with a current browser. The first load is about 1 MB (about 370 kB as the server sends it, compressed). The start screen measures the device and picks a graphics setting (High, Medium or Low); students can change it. Progress (which stars are finished in each mode) and settings stay in the browser. Nothing about the student is recorded or sent.
 
 ### Extra credit
 
@@ -84,7 +84,9 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `src/panel.js`, `src/equations.js` | The panel, the equation cards, feedback and worked answers |
 | `src/periodic.js`, `src/timeline.js`, `src/plots.js` | Periodic table, timeline, light curve and other plots |
 | `src/genchem.js`, `src/codescreen.js`, `src/code.js` | Energy and Light tabs, the completion code |
+| `src/perf.js` | The device check (`?perf=1`) |
 | `src/audio.js` | Sound, made in the browser with the Web Audio API |
+| `tools/build-app.mjs`, `src/formulas.js` | Builds `app.js`; turns the formulas into HTML with KaTeX at build time |
 | `tools/build-prelab.mjs`, `prelab/template.html` | The pre-lab page |
 | `tools/build-print.mjs` | The print page |
 | `tools/check.py` | Checks the science data and the rules of the build (Python standard library only) |

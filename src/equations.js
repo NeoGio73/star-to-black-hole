@@ -1,11 +1,11 @@
 // Nuclear equations as accessible HTML: mass number as a superscript and atomic number as a subscript to
 // the left of the symbol, the blank as a real labeled input, the two sums underneath, and three tries
 // before the worked answer is shown. Elements mode gets a counting card instead.
-import katex from 'katex';
 import {
   REACTIONS, MASSES, C, T, BY_SYMBOL, BY_Z, fill, cap, esc, termName, termA, termZ, isNuclide, sideWords, sums, termMass,
   elementName, plain, sciHTML, valueHTML, minus,
 } from './data.js';
+import { formula } from './formulas.js';
 
 export const MAX_TRIES = 3;
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -78,14 +78,13 @@ export function energyHTML(r) {
   const kj = (q * C.MeV_to_J.value * C.avogadro.value) / 1000;
   const qObj = { value: r.q_MeV, unit: 'MeV', source: r.q_note, status: r.q_status };
   const kObj = { value: r.q_kJ_per_mol, unit: 'kJ/mol', source: r.q_note, status: r.q_status };
-  const tex = (s) => katex.renderToString(s, { throwOnError: false, displayMode: false });
   const mT = (terms) => terms.filter((t) => !('p' in t)).map((t) => `${t.n > 1 ? t.n + ' × ' : ''}${massOf(t)} u`).join(' + ');
   return `<div class="energy">
     <div class="card-label">${T.equation_energy.title}: ${valueHTML(qObj, { sig: 4 })} = ${valueHTML(kObj, { sig: 4 })}</div>
-    <div class="formula">${tex(T.formulas.q)}</div>
+    <div class="formula">${formula('q', false)}</div>
     <p class="live">${T.equation_energy.mass_line}: (${mT(r.lhs)}) − (${mT(r.rhs)}) = ${plain(dm, 6)} u<br>
     Q = ${plain(dm, 6)} u × ${plain(C.u_to_MeV.value, 9)} MeV/u = ${plain(q, 4)} MeV</p>
-    <div class="formula">${tex(T.formulas.molar)}</div>
+    <div class="formula">${formula('molar', false)}</div>
     <p class="live">${plain(q, 4)} MeV × ${sciHTML(C.MeV_to_J.value, 4)} J/MeV × ${sciHTML(C.avogadro.value, 4)} /mol ÷ 1000 J/kJ = ${sciHTML(kj, 4)} kJ/mol</p>
     <p class="note">${q < 0 ? T.equation_energy.absorb + ' ' + T.cards.endothermic : T.equation_energy.release} ${esc(r.q_note)}</p>
   </div>`;

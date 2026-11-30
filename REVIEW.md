@@ -154,7 +154,7 @@ Left for the owner or the reviewer, because they are simplifications rather than
 - The code is also offered on the start screen once all three stars in a mode are finished.
 - Switching stars in the top bar asks first if answered work on an unfinished star would be lost.
 - Below 560 px the periodic table scrolls sideways instead of shrinking its cells below reading size.
-- KaTeX stays, for the formula cards (as in the earlier lab).
+- KaTeX stays, for the formula cards (as in the earlier lab), but it runs when `app.js` is built (`tools/build-app.mjs`): the page loads KaTeX's style sheet and fonts and none of its code, which makes the first load about a quarter smaller. A formula KaTeX cannot read stops the build.
 - The test scripts in `test/` need Playwright and a static server; they are not part of `npm run build`.
 - Sound is added for effect (space carries no sound), and the tool says so when sound is turned on. It is off by default.
 - With `prefers-reduced-motion`, the zooms between scales and the star's change of size happen at once instead of sweeping; the supernova gets a dim fade instead of a flash.

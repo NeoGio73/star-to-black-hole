@@ -1,6 +1,5 @@
 // The panel beside the 3D view: tabs, the card marked "Now", the live lines that work a formula out with
 // the current values, the list of this run's items, and the summary at the end.
-import katex from 'katex';
 import {
   C, T, REACTIONS, ORIGIN, ORIGIN_BY_Z, ELEMENTS, BY_SYMBOL, CONFIG, fill, cap, esc, valueHTML, valueText, plain, sciHTML,
   elementName, UNVERIFIED, review,
@@ -9,9 +8,9 @@ import { reactionBody, choiceBody } from './equations.js';
 import { createPeriodic, ORIGIN_STYLE } from './periodic.js';
 import { lightCurve, clockPlot, energyChart } from './plots.js';
 import { horizonKm } from './director.js';
+import { formula } from './formulas.js';
 
 const $ = (id) => document.getElementById(id);
-const tex = (s, display = true) => katex.renderToString(s, { throwOnError: false, displayMode: display });
 const names = (syms) => syms.map((s) => elementName(s));
 const listWords = (arr) => (arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`);
 
@@ -144,7 +143,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     if (item.id === 'summary') { wrap.innerHTML = summaryHTML(); bindSummary(wrap); }
     else {
       wrap.innerHTML = `<p>${fill(c.text, {}, { html: true })}</p>`;
-      if (item.id === 'pressure') wrap.insertAdjacentHTML('beforeend', `<div class="formula">${tex(T.formulas.ideal_gas)}</div><p class="note">${fill(c.after, {}, { html: true })}</p>`);
+      if (item.id === 'pressure') wrap.insertAdjacentHTML('beforeend', `<div class="formula">${formula('ideal_gas')}</div><p class="note">${fill(c.after, {}, { html: true })}</p>`);
       if (item.id === 'pauli') wrap.insertAdjacentHTML('beforeend', `<p class="note">${fill(c.after, {}, { html: true })}</p><p class="live">Limit: ${valueHTML(C.chandrasekhar_limit)}. This white dwarf: ${valueHTML(star.ending.remnant_mass)}.</p>`);
       if (item.id === 'iron_limit' && mode === 'genchem') {
         const h = document.createElement('div'); h.className = 'chart';
@@ -154,7 +153,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
       if (item.id === 'lightcurve') { const h = document.createElement('div'); h.className = 'chart'; lightCurve(h); wrap.appendChild(h); }
       if (item.id === 'horizon') wrap.insertAdjacentHTML('beforeend', horizonHTML());
       if (item.id === 'neutronstar') wrap.insertAdjacentHTML('beforeend', `<p class="live">Mass: ${valueHTML(star.ending.remnant_mass)}. Radius: about ${valueHTML(C.neutron_star_radius)}.</p>`);
-      if (item.id === 'clock') { wrap.insertAdjacentHTML('beforeend', `<div class="formula">${tex(T.formulas.clock)}</div>`); const h = document.createElement('div'); h.className = 'chart plot'; clockPlot(h); wrap.appendChild(h); }
+      if (item.id === 'clock') { wrap.insertAdjacentHTML('beforeend', `<div class="formula">${formula('clock')}</div>`); const h = document.createElement('div'); h.className = 'chart plot'; clockPlot(h); wrap.appendChild(h); }
     }
     if (!st.done || item.id === 'summary') { st.done = true; setTimeout(changed, 0); }
     return wrap;
@@ -163,7 +162,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     const star = run.star, M = star.ending.remnant_mass;
     const r = horizonKm(star);
     const G = C.gravitational_constant, c = C.speed_of_light, Ms = C.solar_mass;
-    return `<div class="formula">${tex(T.formulas.horizon)}</div>
+    return `<div class="formula">${formula('horizon')}</div>
       <p class="live">M = ${valueHTML(M)} × ${sciHTML(Ms.value, 6)} kg = ${sciHTML(M.value * Ms.value, 4)} kg<br>
       r<sub>s</sub> = 2 × ${sciHTML(G.value, 5)} m<sup>3</sup> kg<sup>−1</sup> s<sup>−2</sup> × ${sciHTML(M.value * Ms.value, 4)} kg ÷ (${plain(c.value, 9)} m/s)<sup>2</sup> = ${plain(r * 1000, 4)} m = ${plain(r, 3)} km</p>
       <p class="note">Check: ${valueHTML(C.horizon_radius_per_solar_mass)} × ${plain(M.value)} = ${plain(C.horizon_radius_per_solar_mass.value * M.value, 3)} km.</p>`;
@@ -185,7 +184,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     }
     const why = fill(q.why, { ...ctx, answer });
     const body = choiceBody({ prompt: fill(q.text, ctx), options, why, wrong: 'Not quite.' }, st, changed);
-    body.insertAdjacentHTML('afterbegin', `<div class="formula">${tex(T.formulas.halflife)}</div>`);
+    body.insertAdjacentHTML('afterbegin', `<div class="formula">${formula('halflife')}</div>`);
     return body;
   }
   function originBody(item, st, changed) {
@@ -280,7 +279,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
       }
       if (mode === 'genchem' && e.remnant === 'black hole' && ['blackhole', 'beyond', 'summary'].includes(beat.kind)) {
         const h = document.createElement('div'); h.className = 'card';
-        h.innerHTML = `<h3 class="card-label">${esc(T.cards.clock.title)}</h3><p class="note">${esc(T.cards.clock.text)}</p><div class="formula">${tex(T.formulas.clock)}</div>`;
+        h.innerHTML = `<h3 class="card-label">${esc(T.cards.clock.title)}</h3><p class="note">${esc(T.cards.clock.text)}</p><div class="formula">${formula('clock')}</div>`;
         const c = document.createElement('div'); c.className = 'chart plot'; clockPlot(c); h.appendChild(c);
         host.appendChild(h);
       }
