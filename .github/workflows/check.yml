@@ -63,6 +63,8 @@ jobs:
         run: node test/perf.mjs
       - name: Without a connection
         run: node test/offline.mjs
+      - name: What a screen reader hears
+        run: node test/screenreader.mjs
       - name: Accessibility audit (axe-core, WCAG 2.2 A and AA)
         run: node test/a11y.mjs
       - name: Pause off, switching stars, resizing, sound, review marks

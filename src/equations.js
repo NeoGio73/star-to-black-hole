@@ -20,9 +20,9 @@ function symbolOf(t) {
 function termHTML(t, side, hide, inputId) {
   const A = termA(t), Z = termZ(t), sym = symbolOf(t);
   const coef = t.n > 1 ? `<span class="coef">${t.n}</span>` : '';
-  const a = hide === 'A' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Mass number of the missing nucleus">` : `<span>${A}</span>`;
-  const z = hide === 'Z' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Atomic number of the missing nucleus">` : `<span>${zText(t, Z)}</span>`;
-  const s = hide === 'symbol' ? `<input class="blank sym" id="${inputId}" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Symbol of the missing nucleus">` : `<span class="s">${sym}</span>`;
+  const a = hide === 'A' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Mass number of the missing nucleus">` : `<span aria-hidden="true">${A}</span>`;
+  const z = hide === 'Z' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Atomic number of the missing nucleus">` : `<span aria-hidden="true">${zText(t, Z)}</span>`;
+  const s = hide === 'symbol' ? `<input class="blank sym" id="${inputId}" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Symbol of the missing nucleus">` : `<span class="s" aria-hidden="true">${sym}</span>`;
   // what a screen reader hears: the name, unless the blank would give it away
   let label;
   if (hide) {
@@ -64,8 +64,8 @@ function checkHTML(r, blank, guess) {
     };
     const l = side('lhs'), rr = side('rhs');
     const ready = l.total !== null && rr.total !== null;
-    const state = !ready ? '' : l.total === rr.total ? `<span class="ok">${T.nuclear.balanced}</span>` : `<span class="no">${T.nuclear.not_balanced}</span>`;
-    return `<div class="sumrow"><span class="lbl">${name}</span><span class="vs">left</span><span class="side">${l.text} = ${l.total === null ? '?' : minus(l.total)}</span><span class="vs">right</span><span class="side">${rr.text} = ${rr.total === null ? '?' : minus(rr.total)}</span>${state}</div>`;
+    const state = !ready ? '' : l.total === rr.total ? `<span class="ok"><span class="sr-only">;</span> ${T.nuclear.balanced}</span>` : `<span class="no"><span class="sr-only">;</span> ${T.nuclear.not_balanced}</span>`;
+    return `<div class="sumrow"><span class="lbl">${name}<span class="sr-only">:</span></span> <span class="vs">left</span> <span class="side">${l.text} = ${l.total === null ? '?' : minus(l.total)}<span class="sr-only">;</span></span> <span class="vs">right</span> <span class="side">${rr.text} = ${rr.total === null ? '?' : minus(rr.total)}</span>${state}<span class="sr-only">.</span></div>`;
   };
   return row('A', T.nuclear.check_A) + row('Z', T.nuclear.check_Z);
 }

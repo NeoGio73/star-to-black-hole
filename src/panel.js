@@ -120,9 +120,9 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
       const items = b.items.map((it) => {
         const st = run.state.get(it.key);
         const done = st && st.done;
-        const mark = it.needs ? (done ? (st.revealed ? 'shown' : 'done') : 'open') : (done ? 'read' : 'not yet');
+        const mark = it.needs ? (done ? (st.revealed ? 'shown' : 'done') : 'to do') : (done ? 'read' : 'not yet');
         const { title } = itemTitle(it);
-        return `<li><button type="button" class="itembtn${it === shownItem ? ' current' : ''}" data-key="${it.key}"><span class="st st-${mark.replace(' ', '')}">${mark}</span>${esc(title)}</button></li>`;
+        return `<li><button type="button" class="itembtn${it === shownItem ? ' current' : ''}" data-key="${it.key}"><span class="st st-${mark.replace(' ', '')}">${mark}<span class="sr-only">:</span></span>${esc(title)}</button></li>`;
       }).join('');
       rows.push(`<li class="grp"><span class="grp-name">${esc(b.name)}</span><ul>${items}</ul></li>`);
     }

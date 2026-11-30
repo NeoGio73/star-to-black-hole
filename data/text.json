@@ -315,7 +315,7 @@
     "fuel_note": "This star starts with it as fuel."
   },
   "view": {
-    "star": "{like}, {stage}. The star appears {color} and its radius is about {radius}.",
+    "star": "{stage}: the star of {mass} appears {color} and its radius is about {radius}.",
     "cutaway": "The cutaway shows the layers inside, from the outside in: {layers}. The thickness of the layers is not to scale.",
     "nebula": "The outer layers drift away from the star as a glowing shell. The shell is an illustration, not to scale. In the middle is the star's small, hot core.",
     "whitedwarf": "A small white dwarf, about {white_dwarf_radius} in radius, beside an outline of Earth for size.",

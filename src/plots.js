@@ -59,7 +59,8 @@ export function clockPlot(host) {
   const px = (x) => P.l + (Math.log10(Math.max(1, Math.min(P.xMax, x))) / LOG) * (P.w - P.l - P.r);
   const py = (r) => P.t + (1 - r) * (P.h - P.t - P.b);
   const xFromPx = (sx) => Math.pow(10, Math.min(1, Math.max(0, (sx - P.l) / (P.w - P.l - P.r))) * LOG);
-  const svg = svgEl('svg', { viewBox: `0 0 ${P.w} ${P.h}`, role: 'img', tabindex: '0', 'aria-label': `${T.clockplot.description} Use the left and right arrow keys to read values.` }, host);
+  // a slider for assistive technology: the arrow keys move the reading point and its value is read out
+  const svg = svgEl('svg', { viewBox: `0 0 ${P.w} ${P.h}`, role: 'slider', tabindex: '0', 'aria-label': `${T.clockplot.description} Use the left and right arrow keys to read values.`, 'aria-valuemin': 1, 'aria-valuemax': P.xMax, 'aria-orientation': 'horizontal' }, host);
   for (const r of [0, 0.5, 1]) {
     svgEl('line', { x1: P.l, x2: P.w - P.r, y1: py(r), y2: py(r), stroke: COL.grid }, svg);
     text(svg, P.l - 8, py(r) + 4, r === 0.5 ? '0.5' : String(r), { 'text-anchor': 'end', 'font-size': 12, fill: COL.axis });
@@ -75,7 +76,7 @@ export function clockPlot(host) {
   const probe = svgEl('g', { visibility: 'hidden' }, svg);
   const line = svgEl('line', { y1: P.t, y2: py(0), stroke: '#5B6672' }, probe);
   const dot = svgEl('circle', { r: 4, fill: COL.ink, stroke: COL.surface, 'stroke-width': 2 }, probe);
-  const out = document.createElement('p'); out.className = 'live'; out.setAttribute('aria-live', 'polite');
+  const out = document.createElement('p'); out.className = 'live';    // shown; the slider's own value is what is read out
   out.textContent = `${T.clockplot.y}: move over the plot, or focus it and use the arrow keys.`;
   host.appendChild(out);
   let probeX = 10;
@@ -85,6 +86,7 @@ export function clockPlot(host) {
     probe.setAttribute('visibility', 'visible');
     line.setAttribute('x1', sx); line.setAttribute('x2', sx); dot.setAttribute('cx', sx); dot.setAttribute('cy', py(r));
     out.textContent = `At ${plain(probeX, 3)} horizon radii: a clock runs at ${r.toFixed(3)} seconds per second of a distant clock (√(1 − 1/${plain(probeX, 3)}) = ${r.toFixed(3)}).`;
+    svg.setAttribute('aria-valuenow', plain(probeX, 3)); svg.setAttribute('aria-valuetext', `${plain(probeX, 3)} horizon radii: a clock runs at ${r.toFixed(3)} seconds per second of a distant clock`);
   }
   const fromEvent = (e) => { const b = svg.getBoundingClientRect(); return xFromPx(((e.clientX - b.left) / b.width) * P.w); };
   svg.addEventListener('pointermove', (e) => show(fromEvent(e)));

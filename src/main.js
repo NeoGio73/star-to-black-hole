@@ -205,7 +205,7 @@ function startRun(m, sId) {
   $('mode-label').textContent = CONFIG.modes[mode].label;
   $('prelab-link').href = `prelab/?mode=${mode}`;
   document.querySelectorAll('#star-pick button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.star === starId)));
-  maxBeat = 0; lastDesc = ''; lastCaption = '';
+  maxBeat = 0; lastDesc = ''; lastCaption = ''; saidKey = '';
   director.playing = true;
   sync();
   applySize();
@@ -547,7 +547,7 @@ function overlays(o, w, h) {
 }
 
 // ---- captions and the description of the view ----
-let lastCaption = '', lastDesc = '';
+let lastCaption = '', lastDesc = '', saidKey = '', descSince = 0;
 const capEl = $('caption'), descEl = $('view-desc'), descVis = $('view-desc-visible');
 function endCtx() {
   const s = run.star;
@@ -564,11 +564,11 @@ function captionText() {
 }
 function descText(o) {
   const b = director.current, s = run.star;
-  const zoom = o.zoom ? ' ' + fill(o.zoom.factor > 1 ? T.view.zoom_in : T.view.zoom_out, { factor: '×' + plain(Number((o.zoom.factor > 1 ? o.zoom.factor : 1 / o.zoom.factor).toPrecision(2))) }) : '';
+  const zoom = o.zoom ? ' ' + fill(o.zoom.factor > 1 ? T.view.zoom_in : T.view.zoom_out, { factor: '×' + plain(Number((o.zoom.factor > 1 ? o.zoom.factor : 1 / o.zoom.factor).toPrecision(2))) }) + '.' : '';
   let d;
   if (b.kind === 'stage' || b.kind === 'collapse') {
     const st = b.kind === 'stage' ? b.stage : run.lastStage.stage;
-    d = fill(T.view.star, { like: cap(s.like), stage: (b.kind === 'stage' ? b.name : T.endings.collapse.name).toLowerCase(), color: colorWord(st.surface_temperature.value), radius: st.radius });
+    d = fill(T.view.star, { mass: s.label, stage: b.kind === 'stage' ? b.name : T.endings.collapse.name, color: colorWord(st.surface_temperature.value), radius: st.radius });
     if (o.cut > 0.5) d += ' ' + fill(T.view.cutaway, { layers: o.layers.map((l) => (l.role === 'envelope' ? T.view.layer_envelope : l.role === 'iron' ? T.view.layer_iron : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: elementName(l.fuel) }))).join('; ') });
     if (b.kind === 'collapse') d += ' ' + T.view.collapse;
   } else d = fill(T.view[o.view] || T.view.summary, { ...endCtx(), remnant: s.ending.remnant });
@@ -618,7 +618,11 @@ function tick(now) {
     const cap0 = held ? (heldNudge && !panel.currentDone() ? HELD_OPEN : HELD) : captionText();
     if (cap0 !== lastCaption) { lastCaption = cap0; capEl.innerHTML = held ? cap0 : esc(cap0); }
     const d = poseOverride ? lastDesc : descText(o);
-    if (d !== lastDesc) { lastDesc = d; descEl.textContent = d; descVis.textContent = d; }
+    if (d !== lastDesc) { lastDesc = d; descVis.textContent = d; descSince = now; }
+    // the hidden copy is read out: once per beat (and when the cutaway is turned on or off), after the view
+    // has settled, not at every step of a zoom
+    const key = `${director.beat}|${director.cutaway}|${o.view || ''}`;
+    if (key !== saidKey && !o.zoom && !poseOverride && now - descSince > 700) { saidKey = key; if (descEl.textContent !== d) descEl.textContent = d; }
     if (!director.playing && btnPlay.getAttribute('aria-label') === 'Pause') sync();
     sound.update(director.current.kind, director.p, director.playing, director.current.kind === 'stage' ? director.current.stage.id : null);
     if (genchem) genchem.update(director);

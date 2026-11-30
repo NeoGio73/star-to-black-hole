@@ -104,6 +104,7 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 130 views; it needs `npm install --no-save axe-core`.
 - `node test/perf.mjs` checks the device check (`?perf=1`).
 - `node test/offline.mjs` opens the tool, the pre-lab and the print page with the network off after one visit online.
+- `node test/screenreader.mjs` checks what a screen reader hears: how often the live regions speak, card titles, the blank, the balance sums and the clock plot.
 - `node test/tiercost.mjs` times the same views in each graphics tier, to compare their cost.
 
 GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html`, `print.html` or `sw.js` is out of date, so always commit the result of `npm run build`.

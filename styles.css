@@ -145,7 +145,7 @@ body.starting .topbar, body.starting .panel, body.starting .transport, body.star
 .card + .card { margin-top: 2px; }
 .card.focus { background: var(--raised2); box-shadow: inset 3px 0 0 var(--amber); }
 .card .card-label { font-size: 17px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
-.card.focus .card-label::after { content: "Now"; margin-left: 8px; padding: 1px 6px; border-radius: 3px; background: var(--amber); color: var(--ground); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; }
+.card.focus .card-label::after { content: "Now"; content: "Now" / ", now"; margin-left: 8px; padding: 1px 6px; border-radius: 3px; background: var(--amber); color: var(--ground); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; }
 .card-where { font-size: 13px; }
 .live { font-family: var(--mono); font-size: 13px; line-height: 1.55; color: var(--ink); background: rgba(0, 0, 0, 0.24); border-radius: 3px; padding: 6px 9px; overflow-wrap: anywhere; }
 .card.focus .live { background: rgba(227, 165, 53, 0.1); }
@@ -215,7 +215,7 @@ input.blank[readonly] { border-color: var(--good); color: var(--good); }
 .itembtn:hover { background: var(--raised); }
 .itembtn.current { border-color: var(--line); background: var(--raised); }
 .itembtn .st { flex: none; min-width: 4.6em; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.st-open, .st-notyet { color: var(--ink2); }
+.st-todo, .st-notyet { color: var(--ink2); }
 .st-done, .st-read { color: var(--good); }
 .st-shown { color: #F2CE86; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }

@@ -36,7 +36,7 @@ export function createPeriodic(host, { onSelect } = {}) {
     </div>
     <div class="pt-legend" id="pt-legend" hidden></div>
     <div class="pt-scroll"><div class="pt-grid" id="pt-grid" role="group" aria-label="Periodic table. Use the arrow keys to move between elements."></div></div>
-    <div class="pt-card" id="pt-card" aria-live="polite"></div>`;
+    <div class="pt-card" id="pt-card"></div>`;
   const grid = host.querySelector('#pt-grid'), card = host.querySelector('#pt-card'), legend = host.querySelector('#pt-legend');
   const btnOrigin = host.querySelector('#pt-origin');
   const cells = new Map();

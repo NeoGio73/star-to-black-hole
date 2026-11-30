@@ -1,7 +1,7 @@
 // Lets the tool, its pre-lab and the print page open without a connection, once they have been opened
-// online in this browser. It keeps only this site's own files (15 files, 1208 kB); nothing about the
+// online in this browser. It keeps only this site's own files (15 files, 1209 kB); nothing about the
 // student is stored or sent. Written by tools/build-sw.mjs: do not edit by hand.
-const VERSION = '47c87c12c031';
+const VERSION = '56811da7cc56';
 const FILES = [
   "index.html",
   "katex/katex.min.css",
