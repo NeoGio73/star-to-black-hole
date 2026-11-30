@@ -188,7 +188,9 @@ export class Director {
       flash: 0, zoom: null, notToScale: false, illustration: false, earthLabel: false, view: b.kind, layerLabels: true,
     };
     // the zoom between beats: drawn over the first part of the beat, in log space
-    const zoomT = smooth(seg(p, 0.06, 0.32));
+    // with reduced motion the zooms and size changes happen at once instead of sweeping
+    const rm = this.reduceMotion;
+    const zoomT = rm ? (p >= 0.06 ? 1 : 0) : smooth(seg(p, 0.06, 0.32));
     if (b.K0 !== b.K) {
       o.kmPerUnit = lerpLog(b.K0, b.K, zoomT);
       if (p < 0.5) o.zoom = { factor: b.K0 / b.K };
@@ -196,10 +198,10 @@ export class Director {
 
     if (b.kind === 'stage') {
       const prev = b.stageIndex > 0 ? stages[b.stageIndex - 1] : b;
-      const t = smooth(seg(p, 0.02, 0.26));
+      const t = rm ? (p >= 0.06 ? 1 : 0) : smooth(seg(p, 0.02, 0.26));
       o.starRadius = lerpLog(prev.radiusKm, b.radiusKm, t);
       o.temp = lerpLog(prev.temp, b.temp, t);
-      const grow = b.stageIndex === 0 ? 1 : smooth(seg(p, 0.08, 0.3));
+      const grow = b.stageIndex === 0 || (rm && p >= 0.06) ? 1 : rm ? 0 : smooth(seg(p, 0.08, 0.3));
       o.layers = stageLayers(run, b.stageIndex, grow);
       o.notToScale = o.cut > 0;
     } else if (b.kind === 'nebula') {

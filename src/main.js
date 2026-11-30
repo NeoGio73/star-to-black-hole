@@ -21,6 +21,7 @@ let mode = MODES.includes(params.get('mode')) ? params.get('mode') : null;
 let starId = STARS.some((s) => s.id === params.get('star')) ? params.get('star') : STARS[0].id;
 setReview(params.get('review') === '1');
 const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { if (director) director.reduceMotion = reduceMotion.matches; });
 const listWords = (arr) => (arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`);
 
 // ---- storage: interface preferences and which stars are finished, nothing else ----
