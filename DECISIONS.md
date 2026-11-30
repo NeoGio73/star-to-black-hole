@@ -33,18 +33,17 @@ Your answer:
 
 ---
 
-## 2. Does the 25-solar-mass star leave a black hole?
+## 2. Which star leaves the black hole? (done on 30 November; confirm)
 
-**Now.** It does, with a remnant of 5 solar masses that the data marks as a placeholder (`stars.json`, the 25 solar mass star's `ending`, status `draft`). The horizon radius on screen, 14.8 km, follows from that mass.
+**Done, at your request.** OpenStax Astronomy 2e, Table 23.1 gives a neutron star for stars of 10 to 40 solar masses and a black hole above 40. So:
+- **A new star of 60 solar masses** now takes the black-hole ending. Its stage durations come from Limongi and Chieffi 2018 (ApJS 237, 13; arXiv:1805.09640, Table 5), and its size and surface temperature are calculated from the same table. Its core temperatures are still `to-verify`: no source found gives them for 60 solar masses, so it uses the 25 solar mass values, with a note saying so.
+- **The model shows a real change of picture.** At the Sun's metallicity the star loses all its hydrogen to winds during helium burning. It becomes a Wolf-Rayet star: smaller than the Sun, about 200,000 K, and about 700,000 times as bright. The tool shows this: helium outer layers in the cutaway, its own caption, and the Sun drawn beside it, larger than the star.
+- **The 25 solar mass star** now ends as a neutron star (about 1.4 solar masses, `to-verify`). Your LBNL stage values are unchanged.
+- **The completion code** needs the 1, 15 and 60 solar mass stars. The 5 and 25 are extras, so students still finish three stars.
 
-**Options**
-- **A. Keep the black hole**, and give the remnant mass (the horizon radius follows).
-- **B. Make it a neutron star**, and add a heavier star for the black hole (for example 40 solar masses). That needs that star's stages and values from the reviewer.
-- **C. Keep the black hole but change the starting mass** to one where the outcome is less model-dependent.
-
-**What the source check found (30 November):** OpenStax Astronomy 2e, the free textbook many introductory courses use, says in Table 23.1 that stars of 10 to 40 solar masses end in a supernova that leaves a **neutron star**, and only stars above 40 solar masses leave a black hole. A student who reads that table will see the tool disagree with it.
-
-**My recommendation, changed:** C, with a starting mass above 40 solar masses for the black-hole star, so the tool agrees with the textbook and keeps all three endings. That star needs its stage values; I can look for a source with them, or the reviewer can supply them. Until then, keep the 25 solar mass star as it is (`draft`), and the About box keeps saying the outcome depends on the model.
+**Still open**
+- **The black hole's mass.** 17 solar masses (`to-verify`) is the star's whole final mass in the model. Limongi and Chieffi assume such stars collapse whole without exploding; the tool, following OpenStax, shows a supernova first, which would leave a lighter black hole. The horizon radius on screen (50 km) follows from the mass. Keep 17, or give the reviewer's figure.
+- **Required stars.** Keep the code on 1, 15 and 60? Or make it all five, or 1, 15, 25 and 60? Each star's `optional` flag in `data/stars.json` is the switch.
 
 Your answer:
 
@@ -92,15 +91,15 @@ Your answer:
 
 ---
 
-## 6. The new star
+## 6. The extra stars (5 and 25 solar masses)
 
-**Now.** A star of **5 solar masses** is in the tool: a blue-white star that burns hydrogen by the CNO cycle, then helium, and ends as a white dwarf of about 0.9 solar masses, smaller than the Sun's (about 6,000 km against 7,000 km): a heavier white dwarf is smaller. It shows that the white-dwarf path covers more than Sun-like stars, and how much faster a heavier star lives (100 million years on hydrogen against 10 billion). Every value is `to-verify`, with a source that says no reference was checked (`REVIEW.md` section 1 lists them).
-
-It is marked `optional` in `data/stars.json`: students can run it, the start screen calls it an extra, and the completion code still needs only the 1, 15 and 25 solar mass stars.
+**Now.** Two stars are marked `optional`: students can run them, and the start screen calls them extras, but the completion code does not need them.
+- **5 solar masses:** a blue-white star that ends as a white dwarf of about 0.9 solar masses, smaller than the Sun's. Its values are all `to-verify`: no source consulted covers that mass.
+- **25 solar masses:** your original third star. It now ends as a neutron star (item 2).
 
 **Choices**
-- **Mass.** Keep 5 solar masses, or another (for example 3, or one just under the white-dwarf boundary of about 8).
-- **Completion code.** Keep it optional, or make it required (remove `"optional": true`; the code then needs all four, and the pre-lab and code screen say so by themselves).
+- **The 5 solar mass star:** keep it, change its mass, or remove it.
+- **Required or optional:** as in item 2.
 
 Your answer:
 

@@ -69,9 +69,9 @@ const tags = await page.evaluate(() => [...document.querySelectorAll('#labels .t
 ok(tags.some((t) => /The Sun/.test(t)), `the Sun is labeled in the view (${tags.join(' | ')})`);
 
 // the clock plot in General Chemistry I
-await page.goto(`${BASE}?tier=low&mode=genchem&star=m25`);
+await page.goto(`${BASE}?tier=low&mode=genchem&star=m60`);
 await page.waitForFunction(() => { const b = document.querySelector('.mode-btn'); return b && !b.disabled; });
-await page.evaluate(() => { window.__sim.startRun('genchem', 'm25'); const d = window.__sim.director; const b = d.beats.findIndex((x) => x.kind === 'blackhole'); const it = d.beats[b].items.find((i) => i.id === 'clock'); d.gotoItem(it); window.__sim.panel.showItem(it); });
+await page.evaluate(() => { window.__sim.startRun('genchem', 'm60'); const d = window.__sim.director; const b = d.beats.findIndex((x) => x.kind === 'blackhole'); const it = d.beats[b].items.find((i) => i.id === 'clock'); d.gotoItem(it); window.__sim.panel.showItem(it); });
 await page.waitForTimeout(500);
 const slider = page.locator('#eq-now svg[role=slider]');
 ok(await slider.count() === 1, 'the clock plot is a slider');

@@ -306,7 +306,8 @@ btnHolds.addEventListener('click', () => {
 syncHolds();
 
 // star picker in the top bar: starts a new run for that star in the same mode
-$('star-pick').innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="false" title="${esc(cap(s.like))}">${esc(s.label)}</button>`).join('');
+// compact: the numbers after one label, so five stars fit one row; each button's name is the full label
+$('star-pick').innerHTML = `<span class="star-pick-lbl" aria-hidden="true">Solar masses</span>` + STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="false" aria-label="${esc(s.label)}" title="${esc(cap(s.label))}: ${esc(s.like)}">${plain(s.mass_solar)}</button>`).join('');
 for (const b of document.querySelectorAll('#star-pick button')) {
   b.addEventListener('click', () => {
     if (!mode || (run && b.dataset.star === starId)) return;
@@ -485,7 +486,7 @@ function overlays(o, w, h) {
     const list = [];
     o.layers.forEach((l, i) => {
       if (l.outer < 0.02) return;
-      const name = l.role === 'envelope' ? T.view.layer_envelope : l.role === 'iron' ? T.view.layer_iron
+      const name = l.role === 'envelope' ? (l.fuel === 'He' ? T.view.layer_envelope_he : T.view.layer_envelope) : l.role === 'iron' ? T.view.layer_iron
         : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: cap(elementName(l.fuel)) });
       const anchor = view.project(view.layerAnchor(i, l.inner, l.outer, v3), w, h);
       if (anchor) list.push({ key: 'layer' + i, name, anchor, order: l.role === 'iron' ? 1e3 : i });
@@ -588,7 +589,7 @@ function captionText() {
   if (b.kind === 'stage') {
     const s = b.stage;
     if (director.captionPhase === 0) return fill(T.stage_caption, { stage: b.name, core_temperature: s.core_temperature, fuel: elementName(s.fuel), products: listWords(s.products.map(elementName)) });
-    return `${fill(T.stage_duration, { duration: s.duration })} ${T.stages[s.id].remark}${s.note ? ' ' + s.note : ''}`;
+    return `${fill(T.stage_duration, { duration: s.duration })} ${s.remark || T.stages[s.id].remark}${s.note ? ' ' + s.note : ''}`;
   }
   return fill(director.caption, endCtx());
 }
@@ -599,11 +600,11 @@ function descText(o) {
   if (b.kind === 'stage' || b.kind === 'collapse') {
     const st = b.kind === 'stage' ? b.stage : run.lastStage.stage;
     d = fill(T.view.star, { mass: s.label, stage: b.kind === 'stage' ? b.name : T.endings.collapse.name, color: colorWord(st.surface_temperature.value), radius: st.radius });
-    if (o.cut > 0.5) d += ' ' + fill(T.view.cutaway, { layers: o.layers.map((l) => (l.role === 'envelope' ? T.view.layer_envelope : l.role === 'iron' ? T.view.layer_iron : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: elementName(l.fuel) }))).join('; ') });
+    if (o.cut > 0.5) d += ' ' + fill(T.view.cutaway, { layers: o.layers.map((l) => (l.role === 'envelope' ? (l.fuel === 'He' ? T.view.layer_envelope_he : T.view.layer_envelope) : l.role === 'iron' ? T.view.layer_iron : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: elementName(l.fuel) }))).join('; ') });
     if (b.kind === 'collapse') d += ' ' + T.view.collapse;
     if (o.layout && b.kind === 'stage') {
       if (o.layout.pairOn) d += ' ' + T.view.pair;
-      if (o.layout.sunOn) d += ' ' + fill(o.layout.sunDraw ? T.view.sun : T.view.sun_tiny, { ratio: plain(st.radius.value) });
+      if (o.layout.sunOn) d += ' ' + (st.radius.value < 1 ? T.view.sun_bigger : fill(o.layout.sunDraw ? T.view.sun : T.view.sun_tiny, { ratio: plain(st.radius.value) }));
     }
   } else d = fill(T.view[o.view] || T.view.summary, { ...endCtx(), remnant: s.ending.remnant });
   return `${d}${zoom} Scale bar: ${lastScaleLabel}.`;
@@ -627,7 +628,7 @@ function layout(o, dt) {
   const ppu = view.pixelsPerUnit(h);
   const Rpx = (o.starRadius / o.kmPerUnit) * ppu;       // the star's radius on screen, as the director frames it
   const ratio = o.starRadius / C.solar_radius.value;    // the star's radius in solar radii
-  const sunOn = ratio >= 2;
+  const sunOn = ratio >= 2 || ratio < 0.9;          // not when the star is about the Sun's own size
   const gap = 18, MARK = 14;
   // one star, centred: smaller only if the Sun would not fit to its left
   const f1 = sunOn ? Math.min(1, (w / 2 - 10 - gap) / (Rpx * (1 + 2 / ratio))) : 1;

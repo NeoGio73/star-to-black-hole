@@ -9,7 +9,8 @@ const D = await loadData();
 const { prelab, config, C, ELEMENTS, REACTIONS, SPECTRAL, ORIGIN, T, valueText, plain, esc, sciText, REQUIRED, STARS } = D;
 // how many stars the completion code needs, in words (a star marked optional in the data is an extra)
 const NEEDED = ['no', 'one', 'two', 'three', 'four', 'five', 'six'][REQUIRED.length] || String(REQUIRED.length);
-const EXTRA = STARS.filter((s) => s.optional).map((s) => s.label);
+const EXTRA = STARS.filter((s) => s.optional).map((s) => plain(s.mass_solar));
+const andList = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const template = readFileSync(`${ROOT}/prelab/template.html`, 'utf8');
 const MODES = Object.keys(config.modes);
 const used = new Set();                 // constants whose values the page shows (for the sources)
@@ -148,7 +149,7 @@ for (const k of Object.keys(data.particles)) data.particles[k][0] = T.particles[
 const pts = (m) => `${config.modes[m].extra_credit_points} ${config.modes[m].extra_credit_points === 1 ? 'point' : 'points'}`;
 const credit = config.features.completion_code ? `<h3>Credit</h3><ul class="plain">
   ${MODES.map((m) => `<li data-modes="${m}">${esc(config.modes[m].label)} mode: finishing all ${NEEDED} stars${EXTRA.length ? ` (${REQUIRED.map((s) => s.label).join(', ')})` : ''} is worth <b>${pts(m)}</b> of extra credit.</li>`).join('')}
-  <li>A star is finished when you reach its summary with every equation and question done. When all ${NEEDED} are finished in a mode, the tool gives you a <b>completion code</b>: type your course username, then enter the username and the code in the course assignment.${EXTRA.length ? ` The ${EXTRA.join(' and ')} star is an extra: run it if you like; the code does not need it.` : ''}</li>
+  <li>A star is finished when you reach its summary with every equation and question done. When all ${NEEDED} are finished in a mode, the tool gives you a <b>completion code</b>: type your course username, then enter the username and the code in the course assignment.${EXTRA.length ? ` The ${andList(EXTRA)} solar mass ${EXTRA.length > 1 ? 'stars are extras: run them if you like; the code does not need them' : 'star is an extra: run it if you like; the code does not need it'}.` : ''}</li>
   <li>A wrong answer costs nothing. After three tries the tool shows the worked answer and you go on.</li></ul>` : `<h3>Wrong answers</h3><ul class="plain"><li>A wrong answer costs nothing. After three tries the tool shows the worked answer and you go on.</li></ul>`;
 const before = `${credit}
   <h3>Controls</h3>

@@ -239,7 +239,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
         </div>
         <p class="live">Radius: ${plain(s.radius.value)} × ${valueHTML(C.solar_radius)} = ${plain(R, 4)} km</p>
         ${mode === 'genchem' ? `<p class="live">Core temperature as an energy: ${plain(s.core_temperature.value, 3)} K ÷ ${valueHTML(C.keV_to_K)} = ${plain(kev, 3)} keV</p>` : ''}
-        <p class="note">${esc(T.stages[s.id].remark)}${s.note ? ' ' + esc(s.note) : ''}</p>
+        <p class="note">${esc(s.remark || T.stages[s.id].remark)}${s.note ? ' ' + esc(s.note) : ''}</p>
       </div>`;
     } else {
       const e = star.ending;

@@ -10,7 +10,7 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const WRONG = process.argv.includes('--wrong');
 const BASE = process.env.BASE || 'http://127.0.0.1:8123/';
 const modes = args[0] ? [args[0]] : ['elements', 'nuclear', 'genchem'];
-const stars = args[1] ? [args[1]] : ['m1', 'm5', 'm15', 'm25'];
+const stars = args[1] ? [args[1]] : ['m1', 'm5', 'm15', 'm25', 'm60'];
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let failures = 0;

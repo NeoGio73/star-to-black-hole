@@ -7,7 +7,7 @@ const VIEWS = [
   ['m25', 5, 0.6],
   ['m15', 'supernova', 0.3],
   ['m1', 'nebula', 0.5],
-  ['m25', 'blackhole', 0.6],
+  ['m60', 'blackhole', 0.6],
 ];
 const TEST_TIERS = ['low', 'medium', 'high'];
 

@@ -1,6 +1,6 @@
 # Star to Black Hole (working title)
 
-A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15 or 25 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
+A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 5, 15, 25 or 60 solar masses) and runs its life in stages. On a wide screen each stage shows the whole star beside the same star cut open, with the Sun drawn at the same scale for size. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
 
 The title is set in `data/config.json` and nowhere else.
 
@@ -12,7 +12,7 @@ The title is set in `data/config.json` and nowhere else.
 | `?mode=nuclear` | Introductory chemistry, nuclear chemistry chapter | Completes each nuclear equation (one blank each); two half-life questions at the supernova |
 | `?mode=genchem` | General Chemistry I | Everything in Nuclear equations, plus the energy of every step in MeV and kJ/mol, the Energy tab (fusion against burning), the Light tab (Wien's law and a spectrum to match), and cards on gas pressure and the Pauli exclusion principle |
 
-Other parameters: `?star=m1|m5|m15|m25` picks a star, `?tier=high|medium|low` picks a graphics setting and skips the check, `?review=1` turns on review marks.
+Other parameters: `?star=m1|m5|m15|m25|m60` picks a star, `?tier=high|medium|low` picks a graphics setting and skips the check, `?review=1` turns on review marks.
 
 ### Checking a real device
 
@@ -57,7 +57,7 @@ A phone, tablet, Chromebook or computer with a current browser. The first load i
 
 ### Extra credit
 
-Finishing the 1, 15 and 25 solar mass stars in a mode gives a completion code (the 5 solar mass star is an extra, marked `optional` in `data/stars.json`; remove the flag to make it count), made with the owner's existing scheme (`src/code.js`, copied unchanged). Points, prefixes and secrets are in `data/config.json`. While `features.code_registered` is `false` the code screen says the code is not registered in the instructor's checker yet. Setting `features.completion_code` to `false` removes the code screen and every mention of points and codes, in the tool and in the pre-lab.
+Finishing the 1, 15 and 60 solar mass stars in a mode gives a completion code (the 5 and 25 solar mass stars are extras, marked `optional` in `data/stars.json`; remove the flag to make one count), made with the owner's existing scheme (`src/code.js`, copied unchanged). Points, prefixes and secrets are in `data/config.json`. While `features.code_registered` is `false` the code screen says the code is not registered in the instructor's checker yet. Setting `features.completion_code` to `false` removes the code screen and every mention of points and codes, in the tool and in the pre-lab.
 
 ## For the reviewer
 
