@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}: pre-lab</title>
+<meta name="description" content="The pre-lab for the star tool: short readings, small explorers and an ungraded self-check.">
+<link rel="icon" href="data:,">
+<!-- Built by tools/build-prelab.mjs from prelab/template.html and data/*.json. Edit those, not prelab/index.html. -->
+<style>
+  :root {
+    --paper: #f6f3ec; --paper-2: #fffdf8; --ink: #1d1f1c; --ink-2: #4a4d46; --rule: #cfc7b4;
+    --accent: #8a5a00; --blue: #1f4f9a; --green: #2b6a38; --red: #9b2a1c; --box: #ebe6da;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --serif: Georgia, "Times New Roman", serif;
+    --text: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  }
+  * { box-sizing: border-box; font-variant-numeric: lining-nums; }
+  html { background: #2a2c2b; }
+  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--text); }
+  .page { max-width: 900px; margin: 28px auto 48px; background: var(--paper); box-shadow: 0 16px 50px rgba(0,0,0,.45); }
+  .masthead { padding: 30px 40px 24px; border-bottom: 2px solid var(--ink); }
+  .eyebrow { margin: 0; font: 600 12px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  h1 { margin: 4px 0 8px; font: 600 38px/1.1 var(--serif); }
+  .dek { margin: 0; color: var(--ink-2); max-width: 42em; }
+  .mast-actions { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .mast-note { font: 13.5px var(--mono); color: var(--ink-2); }
+  .go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font: 600 15px var(--mono); color: #fff; background: var(--blue); border: 2px solid #12305e; text-decoration: none; }
+  .go:hover { background: #2a62b8; }
+  a { color: var(--blue); }
+  :focus-visible { outline: 3px solid #d08a00; outline-offset: 2px; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; }
+  .modelink { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); text-decoration: none; line-height: 1.35; }
+  .modelink:hover { border-color: var(--ink); }
+  .modelink b { font-size: 16.5px; }
+  .modelink span { font: 12.5px var(--mono); color: var(--ink-2); }
+  .modelink[aria-current="page"] { border: 2px solid var(--blue); }
+  .oos { margin: 14px 0; padding: 4px 14px; border-left: 4px solid var(--blue); color: var(--ink-2); font-size: 16px; }
+  main { padding: 6px 40px 36px; }
+  section { padding: 28px 0 10px; border-top: 1px solid var(--rule); }
+  section.first { border-top: 0; }
+  h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; font: 600 26px/1.25 var(--serif); }
+  h2 .num { align-self: center; min-width: 30px; padding: 4px 7px; border: 2px solid var(--ink); font: 700 14px/1 var(--mono); text-align: center; }
+  h3 { margin: 22px 0 8px; font: 700 13.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  p { margin: 10px 0; }
+  ul.plain { margin: 8px 0; padding-left: 22px; }
+  ul.plain li { margin: 5px 0; }
+  .v { white-space: nowrap; }
+  .nuc { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--text); vertical-align: -0.28em; }
+  .nuc .az { display: inline-flex; flex-direction: column; align-items: flex-end; margin-right: 1px; font: .62em/1.04 "Times New Roman", Times, serif; }
+  figure.diagram { margin: 16px 0; padding: 10px 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+  figure.diagram svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+  svg .lab { font: 14px var(--text); fill: var(--ink); }
+  svg .lab.sm { font-size: 12.5px; }
+  svg .lab.b { font-weight: 700; }
+  svg .mid { text-anchor: middle; }
+  svg .end { text-anchor: end; }
+  svg .note { font: italic 12.5px var(--text); fill: var(--ink-2); }
+  svg .op { font: 34px var(--text); fill: var(--ink-2); }
+  svg .star { fill: #f7d98a; stroke: #9a6b12; stroke-width: 2; }
+  svg .core { fill: #f29b2c; stroke: #9a4b05; }
+  svg .ar { stroke: var(--ink); stroke-width: 2.2; }
+  svg .ar.in { stroke: var(--blue); marker-end: url(#ah); }
+  svg .ar.out { stroke: var(--red); marker-end: url(#ah); }
+  svg .ah { fill: var(--ink); }
+  svg .lead { stroke: var(--ink-2); stroke-width: 1; }
+  svg .p { fill: #d9534f; stroke: #6b1a17; }
+  svg .n { fill: #e8e3d6; stroke: #555; }
+  svg .bar { fill: #7a9cc6; stroke: #1f4f9a; }
+  svg .axis { stroke: var(--ink); stroke-width: 1.5; }
+  svg .iron { fill: #d9d4c7; stroke: var(--ink); }
+  svg .wd { fill: #f3f6ff; stroke: #1f4f9a; stroke-width: 2; }
+  svg .ns { fill: #9ec0ff; stroke: #1f4f9a; stroke-width: 2; }
+  svg .bh { fill: #000; stroke: #666; stroke-width: 2; stroke-dasharray: 3 3; }
+  svg .ball { stroke: #555; }
+  .diag-notation { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .diag-notation .big { font-size: 64px; line-height: 1; }
+  .diag-notation ul { margin: 0; padding-left: 18px; }
+  .diag-notation b { display: inline-block; min-width: 1.8em; font-family: var(--mono); }
+
+  /* explorers */
+  .explorer { margin: 20px 0 10px; background: var(--box); border: 1px solid #b8b09b; font: 15px/1.55 var(--text); }
+  .explorer > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 8px 14px; border-bottom: 1px solid #b8b09b; font-family: var(--mono); font-size: 13.5px; }
+  .explorer > header b { letter-spacing: .03em; }
+  .explorer > header span { color: var(--ink-2); }
+  .explorer .body { padding: 10px 14px 14px; }
+  .explorer .help { margin: 0 0 8px; color: var(--ink-2); font-size: 14.5px; }
+  .needjs { font-style: italic; color: var(--ink-2); }
+  .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+  .ctrl .lbl { min-width: 8em; font-weight: 700; }
+  .explorer button, .explorer select, .explorer input { font: inherit; color: var(--ink); background: #fff; border: 1px solid #8f8873; padding: 6px 11px; min-height: 44px; border-radius: 3px; }
+  .explorer button { cursor: pointer; }
+  .explorer button:hover { border-color: var(--ink); }
+  .explorer input[type="range"] { flex: 1 1 220px; padding: 0; accent-color: var(--blue); background: none; border: 0; }
+  .explorer input.num { width: 5em; text-align: center; font-family: var(--mono); }
+  .explorer input.sym { width: 3.4em; text-align: center; }
+  .readout { margin-top: 10px; padding: 8px 12px; background: var(--paper-2); border-left: 4px solid var(--blue); }
+  .readout .big { font-size: 34px; line-height: 1.2; }
+  .ok { color: var(--green); font-weight: 700; }
+  .no { color: var(--red); font-weight: 700; }
+  .eq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 6px; font: 28px var(--text); }
+  .eq .op { color: var(--ink-2); }
+  .eq .slot { display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border: 1px dashed #6b6f66; }
+  .eq .slot .az { display: inline-flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .eq .slot input { min-height: 34px; padding: 2px 4px; }
+  .sums { margin: 4px 0; font: 14px/1.6 var(--mono); color: var(--ink-2); }
+  .bar-track { height: 18px; background: #fff; border: 1px solid #8f8873; }
+  .bar-fill { height: 100%; background: #7a9cc6; }
+  .spec svg { display: block; width: 100%; max-width: 560px; height: auto; }
+  .linelist { margin: 8px 0; padding: 0; list-style: none; }
+  .linelist li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
+  table { border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 5px 10px 5px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  th { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .tablewrap { overflow-x: auto; }
+  kbd { padding: 1px 6px; font: 600 13px var(--mono); background: #fff; border: 1px solid #8f8873; border-bottom-width: 2px; border-radius: 3px; white-space: nowrap; }
+
+  /* self-check */
+  .quiz { margin: 10px 0; padding-left: 1.7em; list-style: decimal; }
+  .quiz > li::marker { font-weight: 700; }
+  .quiz > li { margin: 0 0 14px; padding: 14px 16px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .q-text { margin: 0 0 10px; font-weight: 700; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .options button { min-height: 44px; padding: 8px 12px; text-align: left; font: 15.5px/1.4 var(--text); color: var(--ink); background: #fff; border: 1px solid #a9a28c; border-radius: 3px; cursor: pointer; }
+  .options button:hover { border-color: var(--ink); }
+  .options button[data-state="right"] { background: #e2eee0; border: 2px solid var(--green); }
+  .options button[data-state="wrong"] { background: #f4e1db; border: 2px solid var(--red); }
+  .options-static { margin: 0; padding-left: 20px; }
+  .feedback { min-height: 1.3em; margin: 8px 0 0; font-size: 15.5px; }
+  .sources { font-size: 14.5px; color: var(--ink-2); }
+  .sources ol { padding-left: 24px; }
+  .sources li { margin: 4px 0; overflow-wrap: anywhere; }
+  .sources .for { font-size: 13px; }
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 8px; padding: 16px 18px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .next p { margin: 0; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 940px) { .page { margin: 0; } }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .masthead { padding: 22px 16px 18px; }
+    h1 { font-size: 30px; }
+    main { padding: 0 16px 28px; }
+    h2 { font-size: 23px; }
+    .modes { grid-template-columns: 1fr; }
+    .eq { font-size: 23px; }
+    .ctrl .lbl { flex-basis: 100%; }
+    .diag-notation .big { font-size: 48px; }
+  }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; max-width: none; }
+    .explorer, .go, .next, .modes, .noprint { display: none !important; }
+    section { break-inside: avoid-page; }
+    a { color: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <p class="eyebrow">Pre-lab · <span id="mode-name">all modes</span></p>
+    <h1>{{TITLE}}</h1>
+    <p class="dek">The reading to do before you run a star in the tool. Each section is short and most have a small explorer to try. Check yourself at the end.</p>
+    <p class="mast-actions"><a class="go" href="../">Start the tool <span aria-hidden="true">→</span></a><span class="mast-note">Not graded · about {{MINUTES}} minutes</span></p>
+    <nav class="modes noprint" aria-label="Mode">{{MODES}}</nav>
+  </header>
+
+  <main>
+    <noscript><p class="oos">The explorers and the self-check need JavaScript. The readings and diagrams work without it.</p></noscript>
+    <p class="oos noprint" id="mode-note">Showing every section. Pick your mode above to see only the sections for it.</p>
+
+{{SECTIONS}}
+
+    <section id="before" aria-labelledby="before-title">
+      <h2 id="before-title">Before you start</h2>
+      {{BEFORE}}
+    </section>
+
+    <section id="check" aria-labelledby="check-title">
+      <h2 id="check-title">Check yourself</h2>
+      <p>Not graded, and nothing is saved. Pick an answer to see whether it is right and why. You can change your answer as often as you like.</p>
+      <ol class="quiz" id="quiz">
+{{QUIZ}}
+      </ol>
+    </section>
+
+    <div class="next">
+      <p><b>Ready?</b> Pick a star and start.</p>
+      <a class="go" href="../">Start the tool <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <p>The sources named in the data files for every value this page uses. Values still marked “to verify” or “draft” are waiting for a check; the print page lists them.</p>
+      <ol>
+{{SOURCES}}
+      </ol>
+      <p>The diagrams and explorers were drawn for this page and are not to scale.</p>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var MINUS = '−';
+  var minus = function (n) { return String(n).replace('-', MINUS); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var BYZ = {}, BYS = {};
+  DATA.elements.forEach(function (e) { BYZ[e[0]] = e; BYS[e[1]] = e; });
+  var maxZ = DATA.elements.length;
+
+  // ---- numbers ----
+  function sci(v, sig) {
+    if (v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
+    var s = m.toFixed(sig - 1).replace(/\.?0+$/, '');
+    if (Math.abs(e) < 4) return sep(Number(v.toPrecision(sig)));
+    return minus(s) + ' × 10<sup>' + minus(e) + '</sup>';
+  }
+  function sep(v) { var p = String(v).split('.'); return minus(p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + (p[1] ? '.' + p[1] : ''); }
+
+  // ---- mode ----
+  var params = new URLSearchParams(location.search);
+  var mode = DATA.modes[params.get('mode')] ? params.get('mode') : null;
+  if (mode) {
+    each(document.querySelectorAll('[data-modes]'), function (el) { if (el.getAttribute('data-modes').split(' ').indexOf(mode) < 0) el.hidden = true; });
+    $('mode-name').textContent = DATA.modes[mode].label;
+    $('mode-note').textContent = 'Showing the sections for ' + DATA.modes[mode].label + ' (' + DATA.modes[mode].for + ').';
+    each(document.querySelectorAll('.go'), function (a) { a.href = '../?mode=' + mode; });
+    each(document.querySelectorAll('.modelink'), function (a) { if (a.getAttribute('data-mode') === mode) a.setAttribute('aria-current', 'page'); });
+  }
+  var n = 0;
+  each(document.querySelectorAll('main section[data-modes]'), function (s) { if (!s.hidden) s.querySelector('.num').textContent = ++n; });
+
+  // ---- nuclear notation ----
+  function nuc(A, Z, sym, label) {
+    var z = Z > 0 && (sym === 'e') ? '+' + Z : minus(Z);
+    return '<span class="nuc" role="img" aria-label="' + esc(label || (sym + ' with mass number ' + A + ' and atomic number ' + z)) + '"><span class="az" aria-hidden="true"><span>' + A + '</span><span>' + z + '</span></span><span class="s" aria-hidden="true">' + sym + '</span></span>';
+  }
+  function termA(t) { return t.p ? DATA.particles[t.p][1] : t.A; }
+  function termZ(t) { return t.p ? DATA.particles[t.p][2] : t.Z; }
+  function termSym(t) { return t.p ? DATA.particles[t.p][0] : t.s; }
+  function termHTML(t) { return (t.n > 1 ? t.n + ' ' : '') + nuc(termA(t), termZ(t), termSym(t)); }
+  function nameOf(Z, A) { var e = BYZ[Z]; return e ? e[2].toLowerCase() + '-' + A : 'no element'; }
+  function ui(id) { var host = document.querySelector('#ex-' + id + ' .ex-ui'); return host; }
+
+  // ---- explorer: build a nucleus ----
+  (function () {
+    var host = ui('build'); if (!host) return;
+    var start = DATA.fuse.nuclides.filter(function (x) { return x.s === 'C'; })[0] || DATA.fuse.nuclides[0];
+    var p = start.Z, nn = start.A - start.Z;
+    host.innerHTML = '<div class="ctrl" role="group" aria-label="Protons"><span class="lbl">Protons</span><button type="button" data-d="p-">Remove a proton</button><output id="b-p"></output><button type="button" data-d="p+">Add a proton</button></div>' +
+      '<div class="ctrl" role="group" aria-label="Neutrons"><span class="lbl">Neutrons</span><button type="button" data-d="n-">Remove a neutron</button><output id="b-n"></output><button type="button" data-d="n+">Add a neutron</button></div>' +
+      '<div class="readout" aria-live="polite" id="b-out"></div>';
+    function draw() {
+      $('b-p').textContent = p + (p === 1 ? ' proton' : ' protons');
+      $('b-n').textContent = nn + (nn === 1 ? ' neutron' : ' neutrons');
+      var A = p + nn, e = BYZ[p];
+      $('b-out').innerHTML = p === 0
+        ? '<p>With no protons there is no element. Add a proton.</p>'
+        : '<div class="big">' + nuc(A, p, e[1]) + '</div><p>' + esc(e[2]) + '-' + A + ': atomic number ' + p + ' (the protons), mass number ' + p + ' + ' + nn + ' = ' + A + ' (protons plus neutrons).</p>';
+    }
+    host.addEventListener('click', function (ev) {
+      var d = ev.target.getAttribute && ev.target.getAttribute('data-d'); if (!d) return;
+      if (d === 'p+' && p < maxZ) p++; if (d === 'p-' && p > 0) p--;
+      if (d === 'n+') nn++; if (d === 'n-' && nn > 0) nn--;
+      draw();
+    });
+    draw();
+  })();
+
+  // ---- explorer: fuse two nuclei ----
+  (function () {
+    var host = ui('fuse'); if (!host) return;
+    var L = DATA.fuse.nuclides;
+    var opts = L.map(function (x, i) { return '<option value="' + i + '">' + esc(nameOf(x.Z, x.A)) + '</option>'; }).join('');
+    host.innerHTML = '<div class="ctrl"><label class="lbl" for="f-a">First nucleus</label><select id="f-a">' + opts + '</select></div>' +
+      '<div class="ctrl"><label class="lbl" for="f-b">Second nucleus</label><select id="f-b">' + opts + '</select></div>' +
+      '<div class="readout" aria-live="polite" id="f-out"></div>';
+    var he = L.findIndex(function (x) { return x.s === 'He'; });
+    $('f-a').value = String(he < 0 ? 0 : he); $('f-b').value = String(he < 0 ? 0 : he);
+    function draw() {
+      var a = L[+$('f-a').value], b = L[+$('f-b').value];
+      var Z = a.Z + b.Z, A = a.A + b.A, e = BYZ[Z];
+      var real = DATA.fuse.reactions.filter(function (r) {
+        var ks = []; r.lhs.forEach(function (t) { for (var i = 0; i < t.n; i++) ks.push(t.s + t.A); });
+        var want = [a.s + a.A, b.s + b.A];
+        return ks.length === 2 && ks.slice().sort().join() === want.slice().sort().join();
+      });
+      var html = '<div class="eq">' + nuc(a.A, a.Z, a.s) + '<span class="op">+</span>' + nuc(b.A, b.Z, b.s) + '<span class="op">→</span>' + (e ? nuc(A, Z, e[1]) : '?') + '</div>' +
+        '<p class="sums">Protons: ' + a.Z + ' + ' + b.Z + ' = ' + Z + ' before, ' + Z + ' after. Neutrons: ' + (a.A - a.Z) + ' + ' + (b.A - b.Z) + ' = ' + (A - Z) + ' before, ' + (A - Z) + ' after.</p>' +
+        '<p>Joined together they make ' + esc(nameOf(Z, A)) + ': ' + Z + ' protons make it ' + (e ? esc(e[2].toLowerCase()) : 'no element') + '.</p>';
+      if (real.length) html += '<p><b>In the star:</b> this pair is in the tool’s equations.</p>' + real.map(function (r) { return '<div class="eq">' + r.lhs.map(termHTML).join('<span class="op">+</span>') + '<span class="op">→</span>' + r.rhs.map(termHTML).join('<span class="op">+</span>') + '</div>'; }).join('');
+      $('f-out').innerHTML = html;
+    }
+    $('f-a').addEventListener('change', draw); $('f-b').addEventListener('change', draw);
+    draw();
+  })();
+
+  // ---- explorer: find the missing nucleus ----
+  (function () {
+    var host = ui('balance'); if (!host) return;
+    var k = 0, tries = 0;
+    host.innerHTML = '<p id="bl-label"></p><div class="eq" id="bl-eq"></div><p class="sums" id="bl-sums" aria-live="polite"></p>' +
+      '<div class="ctrl"><button type="button" id="bl-check">Check</button><button type="button" id="bl-next">Another equation</button></div><div class="readout" id="bl-out" aria-live="polite"></div>';
+    function cur() { return DATA.balance[k]; }
+    function draw() {
+      var r = cur(), b = r.blank; tries = 0;
+      $('bl-label').textContent = r.label + '. Fill in the ' + (b.hide === 'A' ? 'mass number' : b.hide === 'Z' ? 'atomic number' : 'symbol') + ' of the missing nucleus.';
+      var side = function (name) {
+        return r[name].map(function (t, i) {
+          if (b.side === name && b.index === i) {
+            var A = b.hide === 'A' ? '<input class="num" id="bl-in" inputmode="numeric" aria-label="Mass number of the missing nucleus">' : '<span>' + t.A + '</span>';
+            var Z = b.hide === 'Z' ? '<input class="num" id="bl-in" inputmode="numeric" aria-label="Atomic number of the missing nucleus">' : '<span>' + t.Z + '</span>';
+            var S = b.hide === 'symbol' ? '<input class="sym" id="bl-in" maxlength="3" aria-label="Symbol of the missing nucleus">' : '<span>' + t.s + '</span>';
+            return '<span class="slot"><span class="az">' + A + Z + '</span>' + S + '</span>';
+          }
+          return termHTML(t);
+        }).join('<span class="op">+</span>');
+      };
+      $('bl-eq').innerHTML = side('lhs') + '<span class="op">→</span>' + side('rhs');
+      $('bl-out').textContent = '';
+      $('bl-in').addEventListener('input', sumsDraw);
+      $('bl-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+      sumsDraw();
+    }
+    function guess() { var v = $('bl-in').value.trim().replace(MINUS, '-'); return /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : null; }
+    function total(terms, name, key, g) {
+      var r = cur(), b = r.blank, s = 0, known = true;
+      terms.forEach(function (t, i) {
+        var v = key === 'A' ? termA(t) : termZ(t);
+        if (b.side === name && b.index === i && b.hide === key) { if (g === null) known = false; else v = g; }
+        s += v * t.n;
+      });
+      return known ? s : null;
+    }
+    function sumsDraw() {
+      var r = cur(), g = r.blank.hide === 'symbol' ? null : guess();
+      var line = function (key, name) {
+        var l = total(r.lhs, 'lhs', key, g), rr = total(r.rhs, 'rhs', key, g);
+        return name + ': left ' + (l === null ? '?' : minus(l)) + ', right ' + (rr === null ? '?' : minus(rr)) + (l !== null && rr !== null ? (l === rr ? ' (balanced)' : ' (not balanced)') : '');
+      };
+      $('bl-sums').innerHTML = line('A', 'Mass numbers') + '<br>' + line('Z', 'Atomic numbers');
+    }
+    function check() {
+      var r = cur(), b = r.blank, t = r[b.side][b.index], input = $('bl-in');
+      var ans = b.hide === 'A' ? t.A : b.hide === 'Z' ? t.Z : t.s;
+      var raw = input.value.trim(), ok;
+      if (!raw) { $('bl-out').textContent = 'Type an answer first.'; return; }
+      if (b.hide === 'symbol') ok = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() === ans; else ok = guess() === ans;
+      if (ok) { $('bl-out').innerHTML = '<span class="ok">Right.</span>'; return; }
+      tries++;
+      if (tries >= 3) {
+        input.value = ans; sumsDraw();
+        $('bl-out').innerHTML = '<span class="no">Here is the answer:</span> ' + (b.hide === 'symbol' ? 'atomic number ' + t.Z + ' is ' + esc(BYZ[t.Z][2].toLowerCase()) + ', ' + t.s + '.' : 'the sums on both sides must be equal, so the missing number is ' + ans + '.');
+        return;
+      }
+      $('bl-out').innerHTML = '<span class="no">Not yet.</span> ' + (b.hide === 'symbol' ? (BYS[raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase()] ? 'That element has atomic number ' + BYS[raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase()][0] + '; the missing nucleus has atomic number ' + t.Z + '.' : 'That is not an element symbol.') : 'Compare the two sums underneath: they must be equal.') + ' Try again (' + tries + ' of 3 tries).';
+    }
+    $('bl-check').addEventListener('click', check);
+    $('bl-next').addEventListener('click', function () { k = (k + 1) % DATA.balance.length; draw(); $('bl-in').focus(); });
+    draw();
+  })();
+
+  // ---- explorer: decay clock ----
+  (function () {
+    var host = ui('clock'); if (!host) return;
+    var T = DATA.clock.half, steps = 80;
+    host.innerHTML = '<div class="ctrl"><label class="lbl" for="c-t">Time since the explosion</label><input type="range" id="c-t" min="0" max="' + steps + '" step="1" value="0"><output id="c-tv"></output></div>' +
+      '<div class="bar-track" aria-hidden="true"><div class="bar-fill" id="c-bar"></div></div><div class="readout" aria-live="polite" id="c-out"></div>';
+    function draw() {
+      var t = (+$('c-t').value / steps) * 8 * T, h = t / T, f = Math.pow(0.5, h);
+      var tt = sep(Number(t.toFixed(1))) + ' ' + DATA.clock.unit;
+      $('c-tv').textContent = tt;
+      $('c-t').setAttribute('aria-valuetext', tt);
+      $('c-bar').style.width = (100 * f).toFixed(1) + '%';
+      $('c-out').innerHTML = 'After ' + tt + ', which is ' + h.toFixed(2) + ' half-lives of ' + esc(DATA.clock.text) + ': (1/2)<sup>' + h.toFixed(2) + '</sup> = ' + f.toFixed(3) + ' of the nickel-56 is left, ' + (100 * f).toFixed(1) + '% of the sample.';
+    }
+    $('c-t').addEventListener('input', draw);
+    draw();
+  })();
+
+  // ---- explorer: fusion against burning ----
+  (function () {
+    var host = ui('compare'); if (!host) return;
+    var D = DATA.compare;
+    host.innerHTML = '<div class="ctrl"><label class="lbl" for="cp-g">Mass of hydrogen</label><input class="num" id="cp-g" inputmode="decimal" value="1"><span>g</span></div><div class="readout" aria-live="polite" id="cp-out"></div>';
+    function draw() {
+      var g = parseFloat($('cp-g').value.replace(',', '.'));
+      if (!(g > 0)) { $('cp-out').textContent = 'Type a mass in grams, larger than zero.'; return; }
+      var ef = g * D.fusion, eb = g * D.burn;
+      $('cp-out').innerHTML = '<p>Fusion: ' + sep(g) + ' g × ' + sci(D.fusion, 4) + ' ' + esc(D.fusionUnit) + ' = ' + sci(ef, 4) + ' kJ</p>' +
+        '<p>Burning: ' + sep(g) + ' g × ' + sci(D.burn, 4) + ' ' + esc(D.burnUnit) + ' = ' + sci(eb, 4) + ' kJ</p>' +
+        '<p>Fusion releases ' + sci(ef, 4) + ' kJ ÷ ' + sci(eb, 4) + ' kJ = ' + sci(ef / eb, 3) + ' times as much energy.</p>';
+    }
+    $('cp-g').addEventListener('input', draw);
+    draw();
+  })();
+
+  // ---- explorer: whose line is it? ----
+  (function () {
+    var host = ui('lines'); if (!host) return;
+    var lines = DATA.lines.slice().sort(function (a, b) { return a.nm - b.nm; });
+    var els = []; lines.forEach(function (l) { if (els.indexOf(l.element) < 0) els.push(l.element); });
+    var v0 = DATA.visible[0], v1 = DATA.visible[1], W = 380, H = 92, L = 10, R = 10;
+    var xs = function (nm) { return L + ((nm - v0) / (v1 - v0)) * (W - L - R); };
+    var stops = DATA.colors.map(function (c) { return '<stop offset="' + ((c[0] - v0) / (v1 - v0)) + '" stop-color="' + c[1] + '"/>'; }).join('');
+    var marks = lines.map(function (l, i) { var x = xs(l.nm); return '<line x1="' + x + '" x2="' + x + '" y1="20" y2="58" stroke="#000" stroke-width="1.6"/><text x="' + x + '" y="' + (i % 2 ? 8 : 17) + '" text-anchor="middle" font-size="10.5">' + (i + 1) + '</text>'; }).join('');
+    var ticks = [400, 500, 600, 700].map(function (nm) { return '<text x="' + xs(nm) + '" y="74" text-anchor="middle" font-size="11">' + nm + '</text>'; }).join('');
+    var desc = 'An absorption spectrum from ' + v0 + ' nm to ' + v1 + ' nm with ' + lines.length + ' dark lines, numbered from short to long wavelength.';
+    var table = '<table><thead><tr><th>Element</th><th>Laboratory wavelengths</th></tr></thead><tbody>' + els.slice().sort().map(function (e) { return '<tr><td>' + esc(BYS[e][2]) + '</td><td>' + DATA.lines.filter(function (l) { return l.element === e; }).map(function (l) { return l.nm.toFixed(1) + ' nm'; }).join(', ') + '</td></tr>'; }).join('') + '</tbody></table>';
+    host.innerHTML = '<div class="spec"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + desc + '"><defs><linearGradient id="pl-g">' + stops + '</linearGradient></defs><rect x="' + L + '" y="20" width="' + (W - L - R) + '" height="38" fill="url(#pl-g)"/>' + marks + ticks + '<text x="' + W / 2 + '" y="89" text-anchor="middle" font-size="11.5">Wavelength (nm)</text></svg></div>' +
+      '<ol class="linelist">' + lines.map(function (l, i) { return '<li><label for="pl-' + i + '">Line ' + (i + 1) + ' at ' + l.nm.toFixed(1) + ' nm</label><select id="pl-' + i + '" data-i="' + i + '"><option value="">Choose</option>' + els.map(function (e) { return '<option value="' + e + '">' + esc(BYS[e][2]) + '</option>'; }).join('') + '</select><span aria-live="polite" id="pl-f' + i + '"></span></li>'; }).join('') + '</ol>' + table;
+    each(host.querySelectorAll('select'), function (sel) {
+      sel.addEventListener('change', function () {
+        var l = lines[+sel.getAttribute('data-i')], out = $('pl-f' + sel.getAttribute('data-i'));
+        if (!sel.value) { out.textContent = ''; return; }
+        out.innerHTML = sel.value === l.element ? '<span class="ok">Right: ' + esc(BYS[l.element][2]) + '.</span>' : '<span class="no">Not ' + esc(BYS[sel.value][2]) + '.</span> Compare with the table.';
+      });
+    });
+  })();
+
+  // ---- self-check: options shuffled on every load; nothing is scored or saved ----
+  (function () {
+    var quiz = $('quiz');
+    each(quiz.querySelectorAll('li[data-q]'), function (li) {
+      var q = DATA.questions.filter(function (x) { return x.id === li.getAttribute('data-q'); })[0];
+      var opts = q.options.map(function (o, i) { return { o: o, r: Math.random() }; }).sort(function (a, b) { return a.r - b.r; }).map(function (x) { return x.o; });
+      var group = document.createElement('div');
+      group.className = 'options'; group.setAttribute('role', 'group'); group.setAttribute('aria-labelledby', 'q-' + q.id);
+      var fb = document.createElement('p'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+      opts.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.innerHTML = o.html; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          each(group.children, function (x) { x.removeAttribute('data-state'); x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true'); b.setAttribute('data-state', o.right ? 'right' : 'wrong');
+          fb.innerHTML = (o.right ? '<span class="ok">Right.</span> ' : '<span class="no">Not quite.</span> ') + q.why;
+        });
+        group.appendChild(b);
+      });
+      var stat = li.querySelector('.options-static');
+      li.replaceChild(group, stat);
+      li.appendChild(fb);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

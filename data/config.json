@@ -30,5 +30,7 @@
     "code_registered": false,
     "code_note": "Same scheme as the owner's other games. The three prefixes and secrets are new and are not yet in the instructor's private checker; set code_registered to true once they are."
   },
-  "prelab_minutes": 15
+  "prelab_minutes": 15,
+  "minutes_per_star": 15,
+  "minutes_note": "minutes_per_star is an estimate written during the build for the pre-lab's 'Before you start' (about 30 equations and questions per massive star). The owner adjusts it."
 }

@@ -2,7 +2,8 @@
   "_about": {
     "status": "draft",
     "source": "Written for the first build. The owner reviews the chemistry; the physics reviewer sees it on the print page.",
-    "what": "Sections and self-check questions of the pre-lab page. 'points' are the ideas each section must teach; the builder writes the prose from them at the reading level of an introductory chemistry textbook. Tokens in braces are filled from constants.json at build time, value and unit together."
+    "what": "Sections and self-check questions of the pre-lab page. 'points' are the ideas each section must teach; the builder writes the prose from them at the reading level of an introductory chemistry textbook. Tokens in braces are filled from constants.json at build time, value and unit together.",
+    "reading_note": "The readings, diagram labels and explorer help were written during the first build from the points of each section. Not yet read by the owner. [[A,Z,Symbol]] is nuclear notation; words in braces are filled from constants.json."
   },
   "sections": [
     {
@@ -18,7 +19,21 @@
         "Gravity pulls inward; the pressure of the hot gas pushes outward. While the two balance, the star is stable.",
         "The heat comes from fusion in the core. When a fuel runs out, the core shrinks and heats until the next fuel can fuse.",
         "A star's starting mass decides how hot its core gets, how fast it burns, and how it ends."
-      ]
+      ],
+      "reading": [
+        "A star is a huge ball of hot gas, mostly hydrogen, held together by its own gravity. Gravity pulls every part of the star toward its center. The hot gas pushes back: the hotter a gas is, the harder it presses outward. While the outward push of the gas balances the inward pull of gravity, the star keeps the same size and is stable.",
+        "The heat comes from fusion in the core, the hot, dense center of the star. When the core runs out of one fuel, fusion there slows, and gravity squeezes the core smaller. The squeezing heats it until it is hot enough for the next fuel to fuse.",
+        "The mass a star starts with decides almost everything else: how hot its core gets, how fast it uses up its fuel, and how it ends."
+      ],
+      "diagram": {
+        "id": "balance",
+        "labels": {
+          "gravity": "gravity pulls in",
+          "pressure": "hot gas pushes out",
+          "core": "core: fusion",
+          "note": "not to scale"
+        }
+      }
     },
     {
       "id": "nuclide",
@@ -37,7 +52,21 @@
       "explorer": {
         "id": "build",
         "title": "Build a nucleus",
-        "what": "Add or remove protons and neutrons; the page names the nucleus and writes its symbol."
+        "what": "Add or remove protons and neutrons; the page names the nucleus and writes its symbol.",
+        "help": "Add or remove protons and neutrons with the buttons. The page names the nucleus and writes it in nuclear notation. It does not say whether that nucleus is stable."
+      },
+      "reading": [
+        "Every atom has a tiny nucleus made of protons and neutrons. The number of protons is the atomic number, and it names the element: every atom with 6 protons is carbon, and every atom with 8 protons is oxygen. The mass number is the total number of protons and neutrons.",
+        "Atoms of the same element can have different numbers of neutrons. These are isotopes: they have the same atomic number and different mass numbers. Carbon-12 has 6 neutrons and carbon-13 has 7.",
+        "In nuclear notation the mass number is written at the top left of the symbol and the atomic number at the bottom left. Carbon-12 is [[12,6,C]] and carbon-13 is [[13,6,C]]. To find the number of neutrons, subtract the atomic number from the mass number: for carbon-13, 13 \u2212 6 = 7."
+      ],
+      "diagram": {
+        "id": "notation",
+        "labels": {
+          "mass": "mass number: protons + neutrons",
+          "atomic": "atomic number: protons",
+          "symbol": "symbol: names the element"
+        }
       }
     },
     {
@@ -57,7 +86,23 @@
       "explorer": {
         "id": "fuse",
         "title": "Fuse it",
-        "what": "Pick two nuclei from a short list; the page shows the product and the count of protons and neutrons on each side."
+        "what": "Pick two nuclei from a short list; the page shows the product and the count of protons and neutrons on each side.",
+        "help": "Pick two nuclei. The page joins them into one nucleus and counts the protons and neutrons on each side. If a star's equations in the tool use this pair, the page shows what the star really makes from it."
+      },
+      "reading": [
+        "In fusion, small nuclei join to make a larger nucleus. In the core of a star like the Sun, hydrogen nuclei, which are single protons, fuse step by step into helium-4.",
+        "Nothing appears from nowhere and nothing vanishes. Count the protons and neutrons before and after, and the totals match. Three helium-4 nuclei have 3 \u00d7 2 = 6 protons and 3 \u00d7 2 = 6 neutrons, and they fuse into one carbon-12 nucleus with 6 protons and 6 neutrons. In a few steps a proton turns into a neutron, and a particle carries off the difference; the next section shows how to keep track of that.",
+        "Hydrogen fuses to helium, and helium fuses to carbon and oxygen. Heavier stars go further. Each new fuel needs a hotter core than the one before, and it lasts a shorter time."
+      ],
+      "diagram": {
+        "id": "triple",
+        "labels": {
+          "proton": "proton",
+          "neutron": "neutron",
+          "before": "three helium-4 nuclei",
+          "after": "one carbon-12 nucleus",
+          "note": "drawn for counting, not to scale"
+        }
       }
     },
     {
@@ -76,8 +121,15 @@
       "explorer": {
         "id": "balance",
         "title": "Find the missing nucleus",
-        "what": "An equation with one blank; the page shows the two sums as the student fills it in."
-      }
+        "what": "An equation with one blank; the page shows the two sums as the student fills it in.",
+        "help": "Type the missing number or symbol. The sums underneath update as you type. Use \u201cAnother equation\u201d for a new one."
+      },
+      "reading": [
+        "A nuclear equation shows nuclei changing into other nuclei. It is balanced when the mass numbers add up to the same total on both sides of the arrow, and the atomic numbers do too.",
+        "A few particles appear in a star's equations. A proton is [[1,1,H]] and a neutron is [[1,0,n]]. A positron, [[0,+1,e]], has the mass of an electron and a charge of 1+. A beta particle, [[0,-1,e]], is an electron given off by a nucleus. A gamma ray, [[0,0,\u03b3]], is energy, with no mass and no charge.",
+        "In positron emission a proton becomes a neutron. The atomic number drops by one and the mass number stays the same: [[13,7,N]] \u2192 [[13,6,C]] + [[0,+1,e]].",
+        "To find a missing term, subtract to get its mass number, then subtract again to get its atomic number, then look up the element with that atomic number in the periodic table."
+      ]
     },
     {
       "id": "halflife",
@@ -94,7 +146,20 @@
       "explorer": {
         "id": "clock",
         "title": "Decay clock",
-        "what": "A sample of nickel-56 decays as a slider moves through time; the fraction left is shown as a number and a bar."
+        "what": "A sample of nickel-56 decays as a slider moves through time; the fraction left is shown as a number and a bar.",
+        "help": "Move the slider through time. The page shows how much of a sample of nickel-56 is left."
+      },
+      "reading": [
+        "A radioactive nucleus decays on its own, and no one can say when any single nucleus will. A large sample, though, decays at a steady pace. The half-life is the time it takes for half of the nuclei in a sample to decay.",
+        "After one half-life, half of the sample is left. After two half-lives, half of that half is left: one quarter. After three, one eighth. Each half-life cuts what is left in half again.",
+        "A supernova runs on this clock. The explosion makes nickel-56, which decays with a half-life of {ni56_half_life} to cobalt-56. Cobalt-56 decays in turn, with a half-life of {co56_half_life}, to stable iron-56. The energy of these decays keeps the cloud from the explosion glowing for months, fading as first the nickel and then the cobalt run out."
+      ],
+      "diagram": {
+        "id": "halves",
+        "labels": {
+          "x": "half-lives passed",
+          "y": "fraction of the sample left"
+        }
       }
     },
     {
@@ -108,7 +173,23 @@
         "Light nuclei release energy when they fuse. Very heavy nuclei release energy when they split.",
         "The iron group sits in between: fusing those nuclei absorbs energy instead of releasing it.",
         "When a massive star's core has turned to iron-group nuclei it has no fuel left, and it collapses."
-      ]
+      ],
+      "reading": [
+        "Light nuclei, such as hydrogen and helium, release energy when they fuse into larger ones. Very heavy nuclei, such as uranium, release energy when they split into smaller ones: that is fission.",
+        "The nuclei of the iron group, around iron and nickel in the periodic table, sit between the two. They are the most tightly bound nuclei there are. Fusing them into anything heavier takes in energy instead of giving it out.",
+        "That makes the iron group the end of the line for fusion. When a massive star's core has turned into iron-group nuclei, it has no fuel left that releases energy. Nothing holds the core up against gravity any more, and it collapses."
+      ],
+      "diagram": {
+        "id": "ironline",
+        "labels": {
+          "light": "light nuclei",
+          "iron": "iron group",
+          "heavy": "very heavy nuclei",
+          "fuse": "fusing releases energy",
+          "split": "splitting releases energy",
+          "note": "a sketch, no scale"
+        }
+      }
     },
     {
       "id": "energy",
@@ -125,8 +206,14 @@
       "explorer": {
         "id": "compare",
         "title": "Fusion against burning",
-        "what": "Enter a mass of hydrogen in grams; the page works out the energy from fusion and from combustion, every step shown with units."
-      }
+        "what": "Enter a mass of hydrogen in grams; the page works out the energy from fusion and from combustion, every step shown with units.",
+        "help": "Type a mass of hydrogen in grams. The page works out the energy from fusing it and from burning it."
+      },
+      "reading": [
+        "The products of fusion have slightly less mass than the nuclei that went in. The missing mass is not lost: it leaves as energy, by Einstein's E = mc\u00b2. Because c\u00b2, the speed of light squared, is so large, a tiny loss of mass releases a great deal of energy.",
+        "Making helium from hydrogen releases {hydrogen_fusion_per_mol_he}. Per gram of hydrogen, fusion releases {hydrogen_fusion_per_g_h}, while burning hydrogen in oxygen, a chemical reaction, releases {h2_combustion_per_g}. Gram for gram, fusion gives millions of times more energy than burning.",
+        "Not every step in a star releases energy. A few steps take energy in: their products have more mass than the nuclei that went in. They happen because the core is so hot that its particles carry the energy those steps need."
+      ]
     },
     {
       "id": "light",
@@ -142,7 +229,20 @@
       "explorer": {
         "id": "lines",
         "title": "Whose line is it?",
-        "what": "A spectrum with dark lines; the student matches each line to an element using the wavelengths in the data."
+        "what": "A spectrum with dark lines; the student matches each line to an element using the wavelengths in the data.",
+        "help": "Each dark line is numbered. Pick the element that absorbs at that wavelength, using the laboratory wavelengths in the table."
+      },
+      "reading": [
+        "Anything hot glows, and the color of the glow depends on the temperature. A cooler surface glows red or orange; a hotter one glows white, and a hotter one still glows blue. The color of a star tells its surface temperature.",
+        "Light from a star's surface passes through its outer layers on the way out. The atoms there absorb light, but only at certain wavelengths, which are different for each element. Those wavelengths are missing from the starlight, and they show up as dark lines in its spectrum.",
+        "Each element has its own pattern of lines, measured in the laboratory. Matching the dark lines in a star's spectrum to these patterns is how we know what stars are made of, though no one has ever been to one."
+      ],
+      "diagram": {
+        "id": "colors",
+        "labels": {
+          "cool": "cooler surface: redder",
+          "hot": "hotter surface: bluer"
+        }
       }
     },
     {
@@ -158,6 +258,12 @@
         "Stars make the elements up to the iron group by fusion and release them when they die.",
         "Elements heavier than the iron group are built by neutron capture, in dying stars and in collisions of neutron stars.",
         "The periodic table in the tool is colored by these sources. That coloring is draft data in this build."
+      ],
+      "reading": [
+        "Hydrogen and most of the helium in the universe were made in its first few minutes, in the Big Bang. Almost everything heavier was made later, by stars.",
+        "Stars build the elements up to the iron group by fusion in their cores. When the stars die, they release those elements into space, where they become part of new stars and planets, and of us.",
+        "Elements heavier than the iron group are not made by fusion. They are built by neutron capture: a nucleus captures neutrons, and some of the neutrons then turn into protons by beta decay. This happens in dying stars and when neutron stars collide.",
+        "The tool colors the periodic table by these sources. In this build that coloring is draft data that has not yet been checked."
       ]
     },
     {
@@ -172,7 +278,23 @@
         "A star of up to about {low_high_mass_boundary} sheds its outer layers and leaves a white dwarf, about the size of Earth.",
         "A heavier star's core collapses and the star explodes as a supernova, leaving a neutron star or a black hole.",
         "A black hole is a region whose gravity is so strong that light cannot leave it. Its size is set by its mass: about {horizon_radius_per_solar_mass}."
-      ]
+      ],
+      "reading": [
+        "A star of up to about {low_high_mass_boundary} ends quietly. When its fuel runs out, its outer layers drift away into space as a glowing shell, and its hot core is left behind as a white dwarf, about the size of Earth.",
+        "A heavier star ends with an explosion. Its core collapses and the star blows apart as a supernova. The collapsed core is left behind as a neutron star or, if it is heavy enough, a black hole.",
+        "A black hole is a region whose gravity is so strong that light cannot leave it. Its size is set by its mass: the radius of its edge, the horizon, is about {horizon_radius_per_solar_mass}."
+      ],
+      "diagram": {
+        "id": "remnants",
+        "labels": {
+          "wd": "white dwarf",
+          "ns": "neutron star",
+          "bh": "black hole",
+          "light": "up to about {low_high_mass_boundary}",
+          "heavy": "heavier stars",
+          "note": "not to scale"
+        }
+      }
     }
   ],
   "questions": [
@@ -191,7 +313,7 @@
         "12 protons and 6 neutrons"
       ],
       "correct": 0,
-      "why": "Carbon's atomic number is 6, so it has 6 protons. The mass number 12 is protons plus neutrons, so 12 − 6 = 6 neutrons."
+      "why": "Carbon's atomic number is 6, so it has 6 protons. The mass number 12 is protons plus neutrons, so 12 \u2212 6 = 6 neutrons."
     },
     {
       "id": "q2",
