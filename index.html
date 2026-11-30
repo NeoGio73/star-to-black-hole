@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star tool</title>
+<meta name="description" content="A teaching tool for chemistry: run a star's life in stages, work the nuclear equations that power it and watch the periodic table fill in.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+<!-- every font the page can use is fetched up front, so nothing is requested after load -->
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="katex/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="katex/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="katex/fonts/KaTeX_Size1-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="katex/fonts/KaTeX_Size2-Regular.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="eyebrow accent" id="mode-label">Choose a mode</div>
+      <h1 data-title></h1>
+    </div>
+    <div class="top-actions">
+      <div class="star-pick" id="star-pick" role="group" aria-label="Star (starting mass)"></div>
+      <button type="button" class="btn toggle" id="btn-holds" aria-pressed="true" title="Stop the animation each time a new equation is highlighted in the panel">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" id="ico-hold-on"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2" fill="currentColor"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" fill="none" stroke="#0B0E11" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" id="ico-hold-off" hidden><rect x="2.25" y="2.25" width="11.5" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Pause at each equation</span>
+      </button>
+      <button type="button" class="btn" id="btn-sound" aria-pressed="false" title="Sound effects, off until you turn them on">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Sound off</span>
+      </button>
+      <button type="button" class="btn" id="btn-graphics">Graphics</button>
+      <a class="btn" id="prelab-link" href="prelab/" target="_blank" rel="noopener">Pre-lab</a>
+      <button type="button" class="btn" id="btn-about">About</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="scene" aria-label="3D view of the star">
+      <div class="viewport" id="viewport" aria-describedby="view-desc">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div id="flash" aria-hidden="true"></div>
+        <div id="labels" aria-hidden="true"></div>
+        <div class="hud beat-title" aria-hidden="true">
+          <div class="eyebrow accent" id="beat-count"></div>
+          <div class="beat-name" id="beat-name"></div>
+        </div>
+        <div class="hud badges" id="badges" aria-hidden="true"></div>
+        <div class="hud scalebar" id="scalebar" aria-hidden="true"><div class="bar"></div><span class="lbl"></span></div>
+        <div class="hud hud-controls" role="group" aria-label="View controls">
+          <button type="button" class="chip" id="btn-cut" aria-pressed="true">Cutaway</button>
+          <button type="button" class="chip" id="btn-prev-stage" aria-label="Previous stage">← Stage</button>
+          <button type="button" class="chip" id="btn-next-stage" aria-label="Next stage">Stage →</button>
+        </div>
+        <p class="sr-only" id="view-desc" aria-live="polite"></p>
+
+        <div id="start" class="startscreen">
+          <div class="start-card">
+            <p class="eyebrow accent">A star's life in stages</p>
+            <h1 class="start-title" data-title></h1>
+            <p class="start-dek">Pick a starting mass and a mode. Work the nuclear equations that power the star, watch the periodic table fill in, and see what the star leaves behind.</p>
+            <h2 class="start-h">Star</h2>
+            <div class="start-stars" id="start-stars" role="group" aria-label="Star (starting mass)"></div>
+            <h2 class="start-h">Mode</h2>
+            <div class="start-modes" id="start-modes"></div>
+            <div class="start-graphics">
+              <span class="start-h inline">Graphics</span>
+              <div class="tierbar" role="group" aria-label="Graphics"></div>
+              <p class="tier-status small" aria-live="polite"></p>
+            </div>
+            <p class="small start-links"><a id="start-prelab" href="prelab/">Read the pre-lab first</a> · <button type="button" class="linkbtn" id="start-about">About this tool</button></p>
+            <p class="sr-only" id="start-desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <div class="controls">
+          <button type="button" class="btn icon" id="btn-back" aria-label="Previous stage"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 3v10M13 3.5v9L5.5 8z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="round" id="btn-play" aria-label="Play">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" id="ico-play"><path d="M6 3.5v11l9-5.5z" fill="currentColor"/></svg>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" id="ico-pause" hidden><path d="M5.5 3.5v11M12.5 3.5v11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="label">Play</span>
+          </button>
+          <button type="button" class="btn icon" id="btn-fwd" aria-label="Next stage"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M12.5 3v10M3 3.5v9L10.5 8z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+          <p id="caption" aria-live="polite"></p>
+        </div>
+        <nav class="timeline" id="timeline" aria-label="Timeline of the star's life"></nav>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Panel">
+      <div class="tabs" role="tablist" aria-label="Panel tabs">
+        <button type="button" role="tab" id="tab-star" aria-controls="panel-star" aria-selected="true">Star</button>
+        <button type="button" role="tab" id="tab-eq" aria-controls="panel-eq" aria-selected="false">Equation</button>
+        <button type="button" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false">Periodic table</button>
+        <button type="button" role="tab" id="tab-energy" aria-controls="panel-energy" aria-selected="false" hidden>Energy</button>
+        <button type="button" role="tab" id="tab-light" aria-controls="panel-light" aria-selected="false" hidden>Light</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-star" aria-labelledby="tab-star">
+        <div id="star-info"></div>
+        <section class="viewdesc"><h3>What the view shows</h3><p class="small" id="view-desc-visible"></p></section>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-eq" aria-labelledby="tab-eq" hidden>
+        <div id="eq-now"></div>
+        <section><h3>Everything in this run</h3><div id="eq-list"></div></section>
+      </div>
+      <div class="tabpanel periodic" role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden></div>
+      <div class="tabpanel" role="tabpanel" id="panel-energy" aria-labelledby="tab-energy" hidden></div>
+      <div class="tabpanel" role="tabpanel" id="panel-light" aria-labelledby="tab-light" hidden></div>
+    </aside>
+  </main>
+</div>
+
+<div id="val-pop" class="val-pop" role="dialog" aria-label="About this value" hidden></div>
+
+<dialog id="graphics" aria-labelledby="graphics-title">
+  <form method="dialog">
+    <div class="eyebrow accent">Graphics</div>
+    <h2 id="graphics-title">How the 3D view is drawn</h2>
+    <p>Auto measures your device and picks a setting. Text, equations, the periodic table and every number are the same in all settings; only the look changes.</p>
+    <div class="tierbar" role="group" aria-label="Graphics"></div>
+    <p class="tier-status small" aria-live="polite"></p>
+    <button type="submit" class="btn primary">Close</button>
+  </form>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog">
+    <div class="eyebrow accent">About</div>
+    <h2 id="about-title">About this tool</h2>
+    <ul id="about-list"></ul>
+    <h3>Data sources</h3>
+    <ul class="sources" id="about-sources"></ul>
+    <h3>Your privacy</h3>
+    <p>This tool collects no data. Nothing you type or do is sent anywhere, and no names, IDs or scores are kept. Your browser remembers only your settings (pause, sound, graphics) and which stars you have finished in each mode.</p>
+    <h3>Credits</h3>
+    <p class="small">Code: MIT License. Text and data: CC BY 4.0, except the origin data (CC BY-SA 4.0), adapted from Jennifer Johnson's chart “Origin of the Elements in the Solar System”. Built with three.js and KaTeX (MIT licenses) and the Barlow Semi Condensed and IBM Plex Mono fonts (SIL Open Font License). The license texts are in the licenses folder.</p>
+    <p class="small"><a href="print.html">The printable page of every value, source and equation</a></p>
+    <button type="submit" class="btn primary">Close</button>
+  </form>
+</dialog>
+
+<dialog id="codedlg" aria-labelledby="code-title"></dialog>
+
+<div id="nowebgl" class="nowebgl" hidden>
+  <h1 data-title></h1>
+  <p>This browser could not start WebGL, which the 3D view needs. Try a current version of Chrome, Edge, Firefox or Safari, or turn on hardware acceleration in the browser's settings.</p>
+  <p><a href="prelab/">You can still read the pre-lab page.</a></p>
+</div>
+<noscript><p class="nowebgl">This tool needs JavaScript. <a href="prelab/">The pre-lab page</a> works without it.</p></noscript>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

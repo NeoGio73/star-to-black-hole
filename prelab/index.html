@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star to Black Hole: pre-lab</title>
+<meta name="description" content="The pre-lab for the star tool: short readings, small explorers and an ungraded self-check.">
+<link rel="icon" href="data:,">
+<!-- Built by tools/build-prelab.mjs from prelab/template.html and data/*.json. Edit those, not prelab/index.html. -->
+<style>
+  :root {
+    --paper: #f6f3ec; --paper-2: #fffdf8; --ink: #1d1f1c; --ink-2: #4a4d46; --rule: #cfc7b4;
+    --accent: #8a5a00; --blue: #1f4f9a; --green: #2b6a38; --red: #9b2a1c; --box: #ebe6da;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --serif: Georgia, "Times New Roman", serif;
+    --text: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  }
+  * { box-sizing: border-box; font-variant-numeric: lining-nums; }
+  html { background: #2a2c2b; }
+  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--text); }
+  .page { max-width: 900px; margin: 28px auto 48px; background: var(--paper); box-shadow: 0 16px 50px rgba(0,0,0,.45); }
+  .masthead { padding: 30px 40px 24px; border-bottom: 2px solid var(--ink); }
+  .eyebrow { margin: 0; font: 600 12px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  h1 { margin: 4px 0 8px; font: 600 38px/1.1 var(--serif); }
+  .dek { margin: 0; color: var(--ink-2); max-width: 42em; }
+  .mast-actions { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .mast-note { font: 13.5px var(--mono); color: var(--ink-2); }
+  .go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font: 600 15px var(--mono); color: #fff; background: var(--blue); border: 2px solid #12305e; text-decoration: none; }
+  .go:hover { background: #2a62b8; }
+  a { color: var(--blue); }
+  :focus-visible { outline: 3px solid #d08a00; outline-offset: 2px; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; }
+  .modelink { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); text-decoration: none; line-height: 1.35; }
+  .modelink:hover { border-color: var(--ink); }
+  .modelink b { font-size: 16.5px; }
+  .modelink span { font: 12.5px var(--mono); color: var(--ink-2); }
+  .modelink[aria-current="page"] { border: 2px solid var(--blue); }
+  .oos { margin: 14px 0; padding: 4px 14px; border-left: 4px solid var(--blue); color: var(--ink-2); font-size: 16px; }
+  main { padding: 6px 40px 36px; }
+  section { padding: 28px 0 10px; border-top: 1px solid var(--rule); }
+  section.first { border-top: 0; }
+  h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 12px; font: 600 26px/1.25 var(--serif); }
+  h2 .num { align-self: center; min-width: 30px; padding: 4px 7px; border: 2px solid var(--ink); font: 700 14px/1 var(--mono); text-align: center; }
+  h3 { margin: 22px 0 8px; font: 700 13.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  p { margin: 10px 0; }
+  ul.plain { margin: 8px 0; padding-left: 22px; }
+  ul.plain li { margin: 5px 0; }
+  .v { white-space: nowrap; }
+  .nuc { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--text); vertical-align: -0.28em; }
+  .nuc .az { display: inline-flex; flex-direction: column; align-items: flex-end; margin-right: 1px; font: .62em/1.04 "Times New Roman", Times, serif; }
+  figure.diagram { margin: 16px 0; padding: 10px 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+  figure.diagram svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+  svg .lab { font: 14px var(--text); fill: var(--ink); }
+  svg .lab.sm { font-size: 12.5px; }
+  svg .lab.b { font-weight: 700; }
+  svg .mid { text-anchor: middle; }
+  svg .end { text-anchor: end; }
+  svg .note { font: italic 12.5px var(--text); fill: var(--ink-2); }
+  svg .op { font: 34px var(--text); fill: var(--ink-2); }
+  svg .star { fill: #f7d98a; stroke: #9a6b12; stroke-width: 2; }
+  svg .core { fill: #f29b2c; stroke: #9a4b05; }
+  svg .ar { stroke: var(--ink); stroke-width: 2.2; }
+  svg .ar.in { stroke: var(--blue); marker-end: url(#ah); }
+  svg .ar.out { stroke: var(--red); marker-end: url(#ah); }
+  svg .ah { fill: var(--ink); }
+  svg .lead { stroke: var(--ink-2); stroke-width: 1; }
+  svg .p { fill: #d9534f; stroke: #6b1a17; }
+  svg .n { fill: #e8e3d6; stroke: #555; }
+  svg .bar { fill: #7a9cc6; stroke: #1f4f9a; }
+  svg .axis { stroke: var(--ink); stroke-width: 1.5; }
+  svg .iron { fill: #d9d4c7; stroke: var(--ink); }
+  svg .wd { fill: #f3f6ff; stroke: #1f4f9a; stroke-width: 2; }
+  svg .ns { fill: #9ec0ff; stroke: #1f4f9a; stroke-width: 2; }
+  svg .bh { fill: #000; stroke: #666; stroke-width: 2; stroke-dasharray: 3 3; }
+  svg .ball { stroke: #555; }
+  .diag-notation { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .diag-notation .big { font-size: 64px; line-height: 1; }
+  .diag-notation ul { margin: 0; padding-left: 18px; }
+  .diag-notation b { display: inline-block; min-width: 1.8em; font-family: var(--mono); }
+
+  /* explorers */
+  .explorer { margin: 20px 0 10px; background: var(--box); border: 1px solid #b8b09b; font: 15px/1.55 var(--text); }
+  .explorer > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 8px 14px; border-bottom: 1px solid #b8b09b; font-family: var(--mono); font-size: 13.5px; }
+  .explorer > header b { letter-spacing: .03em; }
+  .explorer > header span { color: var(--ink-2); }
+  .explorer .body { padding: 10px 14px 14px; }
+  .explorer .help { margin: 0 0 8px; color: var(--ink-2); font-size: 14.5px; }
+  .needjs { font-style: italic; color: var(--ink-2); }
+  .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+  .ctrl .lbl { min-width: 8em; font-weight: 700; }
+  .explorer button, .explorer select, .explorer input { font: inherit; color: var(--ink); background: #fff; border: 1px solid #8f8873; padding: 6px 11px; min-height: 44px; border-radius: 3px; }
+  .explorer button { cursor: pointer; }
+  .explorer button:hover { border-color: var(--ink); }
+  .explorer input[type="range"] { flex: 1 1 220px; padding: 0; accent-color: var(--blue); background: none; border: 0; }
+  .explorer input.num { width: 5em; text-align: center; font-family: var(--mono); }
+  .explorer input.sym { width: 3.4em; text-align: center; }
+  .readout { margin-top: 10px; padding: 8px 12px; background: var(--paper-2); border-left: 4px solid var(--blue); }
+  .readout .big { font-size: 34px; line-height: 1.2; }
+  .ok { color: var(--green); font-weight: 700; }
+  .no { color: var(--red); font-weight: 700; }
+  .eq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 6px; font: 28px var(--text); }
+  .eq .op { color: var(--ink-2); }
+  .eq .slot { display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border: 1px dashed #6b6f66; }
+  .eq .slot .az { display: inline-flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .eq .slot input { min-height: 34px; padding: 2px 4px; }
+  .sums { margin: 4px 0; font: 14px/1.6 var(--mono); color: var(--ink-2); }
+  .bar-track { height: 18px; background: #fff; border: 1px solid #8f8873; }
+  .bar-fill { height: 100%; background: #7a9cc6; }
+  .spec svg { display: block; width: 100%; max-width: 560px; height: auto; }
+  .linelist { margin: 8px 0; padding: 0; list-style: none; }
+  .linelist li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
+  table { border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 5px 10px 5px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  th { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .tablewrap { overflow-x: auto; }
+  kbd { padding: 1px 6px; font: 600 13px var(--mono); background: #fff; border: 1px solid #8f8873; border-bottom-width: 2px; border-radius: 3px; white-space: nowrap; }
+
+  /* self-check */
+  .quiz { margin: 10px 0; padding-left: 1.7em; list-style: decimal; }
+  .quiz > li::marker { font-weight: 700; }
+  .quiz > li { margin: 0 0 14px; padding: 14px 16px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .q-text { margin: 0 0 10px; font-weight: 700; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .options button { min-height: 44px; padding: 8px 12px; text-align: left; font: 15.5px/1.4 var(--text); color: var(--ink); background: #fff; border: 1px solid #a9a28c; border-radius: 3px; cursor: pointer; }
+  .options button:hover { border-color: var(--ink); }
+  .options button[data-state="right"] { background: #e2eee0; border: 2px solid var(--green); }
+  .options button[data-state="wrong"] { background: #f4e1db; border: 2px solid var(--red); }
+  .options-static { margin: 0; padding-left: 20px; }
+  .feedback { min-height: 1.3em; margin: 8px 0 0; font-size: 15.5px; }
+  .sources { font-size: 14.5px; color: var(--ink-2); }
+  .sources ol { padding-left: 24px; }
+  .sources li { margin: 4px 0; overflow-wrap: anywhere; }
+  .sources .for { font-size: 13px; }
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 8px; padding: 16px 18px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .next p { margin: 0; }
+  [hidden] { display: none !important; }
+  .rv-mark { color: #8a5a00; margin-right: 2px; }
+  .rv { padding: 0 5px; border-left: 3px solid #8a5a00; background: #f3e6c8; font: 12.5px var(--mono); color: #4a3300; }
+
+  @media (max-width: 940px) { .page { margin: 0; } }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .masthead { padding: 22px 16px 18px; }
+    h1 { font-size: 30px; }
+    main { padding: 0 16px 28px; }
+    h2 { font-size: 23px; }
+    .modes { grid-template-columns: 1fr; }
+    .eq { font-size: 23px; }
+    .ctrl .lbl { flex-basis: 100%; }
+    .diag-notation .big { font-size: 48px; }
+  }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; max-width: none; }
+    .explorer, .go, .next, .modes, .noprint { display: none !important; }
+    section { break-inside: avoid-page; }
+    a { color: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <p class="eyebrow">Pre-lab · <span id="mode-name">all modes</span></p>
+    <h1>Star to Black Hole</h1>
+    <p class="dek">The reading to do before you run a star in the tool. Each section is short and most have a small explorer to try. Check yourself at the end.</p>
+    <p class="mast-actions"><a class="go" href="../">Start the tool <span aria-hidden="true">→</span></a><span class="mast-note">Not graded · about 15 minutes</span></p>
+    <nav class="modes noprint" aria-label="Mode"><a class="modelink" href="?mode=elements" data-mode="elements"><b>Elements</b><span>Introductory chemistry: the periodic table</span></a><a class="modelink" href="?mode=nuclear" data-mode="nuclear"><b>Nuclear equations</b><span>Introductory chemistry: nuclear chemistry</span></a><a class="modelink" href="?mode=genchem" data-mode="genchem"><b>Energy and light</b><span>General Chemistry I</span></a></nav>
+  </header>
+
+  <main>
+    <noscript><p class="oos">The explorers and the self-check need JavaScript. The readings and diagrams work without it.</p></noscript>
+    <p class="oos noprint" id="mode-note">Showing every section. Pick your mode above to see only the sections for it.</p>
+
+<section id="star" data-modes="elements nuclear genchem" aria-labelledby="star-title">
+    <h2 id="star-title"><span class="num">1</span>What a star is</h2>
+    <p>A star is a huge ball of hot gas, mostly hydrogen, held together by its own gravity. Gravity pulls every part of the star toward its center. The hot gas pushes back: the hotter a gas is, the harder it presses outward. While the outward push of the gas balances the inward pull of gravity, the star keeps the same size and is stable.</p>
+    <p>The heat comes from fusion in the core, the hot, dense center of the star. When the core runs out of one fuel, fusion there slows, and gravity squeezes the core smaller. The squeezing heats it until it is hot enough for the next fuel to fuse.</p>
+    <p>The mass a star starts with decides almost everything else: how hot its core gets, how fast it uses up its fuel, and how it ends.</p>
+    <figure class="diagram"><svg viewBox="0 0 470 220" role="img" aria-label="A star as a circle. Arrows from outside point inward: gravity. Arrows from the hot core point outward: gas pressure. Not to scale.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+      <ellipse cx="160" cy="110" rx="100" ry="76" class="star"/><ellipse cx="160" cy="110" rx="32" ry="24" class="core"/><line x1="278" y1="110" x2="244" y2="110" class="ar in"/>
+        <line x1="210" y1="110" x2="234" y2="110" class="ar out"/><line x1="219" y1="186.21023553303058" x2="202" y2="163.6935750346352" class="ar in"/>
+        <line x1="185" y1="142.0429399400242" x2="197" y2="157.6313972081441" class="ar out"/><line x1="101.00000000000003" y1="186.2102355330306" x2="118.00000000000003" y2="163.69357503463522" class="ar in"/>
+        <line x1="135" y1="142.04293994002424" x2="123.00000000000001" y2="157.63139720814414" class="ar out"/><line x1="42" y1="110.00000000000001" x2="76" y2="110.00000000000001" class="ar in"/>
+        <line x1="110" y1="110" x2="86" y2="110" class="ar out"/><line x1="100.99999999999994" y1="33.789764466969416" x2="117.99999999999997" y2="56.30642496536481" class="ar in"/>
+        <line x1="134.99999999999997" y1="77.95706005997577" x2="122.99999999999997" y2="62.368602791855885" class="ar out"/><line x1="219" y1="33.7897644669694" x2="202" y2="56.306424965364805" class="ar in"/>
+        <line x1="185" y1="77.95706005997577" x2="197" y2="62.36860279185588" class="ar out"/>
+      <text x="290" y="60" class="lab">gravity pulls in</text><line x1="286" y1="56" x2="262" y2="70" class="lead"/>
+      <text x="290" y="120" class="lab">hot gas pushes out</text><line x1="286" y1="116" x2="222" y2="116" class="lead"/>
+      <text x="290" y="170" class="lab">core: fusion</text><line x1="286" y1="166" x2="185" y2="122" class="lead"/>
+      <text x="290" y="205" class="note">not to scale</text></svg></figure>
+    
+  </section>
+<section id="nuclide" data-modes="elements nuclear genchem" aria-labelledby="nuclide-title">
+    <h2 id="nuclide-title"><span class="num">2</span>Reading a nucleus</h2>
+    <p>Every atom has a tiny nucleus made of protons and neutrons. The number of protons is the atomic number, and it names the element: every atom with 6 protons is carbon, and every atom with 8 protons is oxygen. The mass number is the total number of protons and neutrons.</p>
+    <p>Atoms of the same element can have different numbers of neutrons. These are isotopes: they have the same atomic number and different mass numbers. Carbon-12 has 6 neutrons and carbon-13 has 7.</p>
+    <p>In nuclear notation the mass number is written at the top left of the symbol and the atomic number at the bottom left. Carbon-12 is <span class="nuc" role="img" aria-label="C with mass number 12 and atomic number 6"><span class="az" aria-hidden="true"><span>12</span><span>6</span></span><span class="s" aria-hidden="true">C</span></span> and carbon-13 is <span class="nuc" role="img" aria-label="C with mass number 13 and atomic number 6"><span class="az" aria-hidden="true"><span>13</span><span>6</span></span><span class="s" aria-hidden="true">C</span></span>. To find the number of neutrons, subtract the atomic number from the mass number: for carbon-13, 13 − 6 = 7.</p>
+    <figure class="diagram"><div class="diag-notation" role="img" aria-label="Nuclear notation for carbon-12: mass number 12 at the top left, atomic number 6 at the bottom left, symbol C.">
+      <div class="big"><span class="nuc" role="img" aria-label="C with mass number 12 and atomic number 6"><span class="az" aria-hidden="true"><span>12</span><span>6</span></span><span class="s" aria-hidden="true">C</span></span></div>
+      <ul><li><b>12</b> mass number: protons + neutrons</li><li><b>6</b> atomic number: protons</li><li><b>C</b> symbol: names the element</li></ul></div></figure>
+    <div class="explorer" data-explorer="build" id="ex-build">
+      <header><b>Explorer · Build a nucleus</b><span>Add or remove protons and neutrons; the page names the nucleus and writes its symbol.</span></header>
+      <div class="body"><p class="help">Add or remove protons and neutrons with the buttons. The page names the nucleus and writes it in nuclear notation. It does not say whether that nucleus is stable.</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>
+  </section>
+<section id="fusion" data-modes="elements nuclear genchem" aria-labelledby="fusion-title">
+    <h2 id="fusion-title"><span class="num">3</span>Fusion: making bigger nuclei</h2>
+    <p>In fusion, small nuclei join to make a larger nucleus. In the core of a star like the Sun, hydrogen nuclei, which are single protons, fuse step by step into helium-4.</p>
+    <p>Nothing appears from nowhere and nothing vanishes. Count the protons and neutrons before and after, and the totals match. Three helium-4 nuclei have 3 × 2 = 6 protons and 3 × 2 = 6 neutrons, and they fuse into one carbon-12 nucleus with 6 protons and 6 neutrons. In a few steps a proton turns into a neutron, and a particle carries off the difference; the next section shows how to keep track of that.</p>
+    <p>Hydrogen fuses to helium, and helium fuses to carbon and oxygen. Heavier stars go further. Each new fuel needs a hotter core than the one before, and it lasts a shorter time.</p>
+    <figure class="diagram"><svg viewBox="0 0 470 190" role="img" aria-label="Three helium-4 nuclei, each with 2 protons and 2 neutrons, become one carbon-12 nucleus with 6 protons and 6 neutrons.">
+      <circle cx="54" cy="64" r="7" class="p"/><circle cx="66" cy="64" r="7" class="n"/><circle cx="54" cy="76" r="7" class="n"/><circle cx="66" cy="76" r="7" class="p"/><circle cx="114" cy="64" r="7" class="p"/><circle cx="126" cy="64" r="7" class="n"/><circle cx="114" cy="76" r="7" class="n"/><circle cx="126" cy="76" r="7" class="p"/><circle cx="84" cy="114" r="7" class="p"/><circle cx="96" cy="114" r="7" class="n"/><circle cx="84" cy="126" r="7" class="n"/><circle cx="96" cy="126" r="7" class="p"/><text x="220" y="104" class="op">→</text><circle cx="346" cy="84" r="7" class="p"/><circle cx="360" cy="84" r="7" class="n"/><circle cx="374" cy="84" r="7" class="p"/><circle cx="339" cy="96" r="7" class="n"/><circle cx="353" cy="96" r="7" class="p"/><circle cx="367" cy="96" r="7" class="n"/><circle cx="381" cy="96" r="7" class="p"/><circle cx="346" cy="108" r="7" class="n"/><circle cx="360" cy="108" r="7" class="p"/><circle cx="374" cy="108" r="7" class="n"/><circle cx="353" cy="120" r="7" class="p"/><circle cx="367" cy="120" r="7" class="n"/>
+      <text x="20" y="170" class="lab">three helium-4 nuclei</text><text x="300" y="170" class="lab">one carbon-12 nucleus</text>
+      <circle cx="30" cy="16" r="7" class="p"/><text x="42" y="21" class="lab sm">proton</text>
+      <circle cx="120" cy="16" r="7" class="n"/><text x="132" y="21" class="lab sm">neutron</text>
+      <text x="250" y="21" class="note">drawn for counting, not to scale</text></svg></figure>
+    <div class="explorer" data-explorer="fuse" id="ex-fuse">
+      <header><b>Explorer · Fuse it</b><span>Pick two nuclei from a short list; the page shows the product and the count of protons and neutrons on each side.</span></header>
+      <div class="body"><p class="help">Pick two nuclei. The page joins them into one nucleus and counts the protons and neutrons on each side. If a star's equations in the tool use this pair, the page shows what the star really makes from it.</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>
+  </section>
+<section id="equations" data-modes="nuclear genchem" aria-labelledby="equations-title">
+    <h2 id="equations-title"><span class="num">4</span>Writing nuclear equations</h2>
+    <p>A nuclear equation shows nuclei changing into other nuclei. It is balanced when the mass numbers add up to the same total on both sides of the arrow, and the atomic numbers do too.</p>
+    <p>A few particles appear in a star's equations. A proton is <span class="nuc" role="img" aria-label="H with mass number 1 and atomic number 1"><span class="az" aria-hidden="true"><span>1</span><span>1</span></span><span class="s" aria-hidden="true">H</span></span> and a neutron is <span class="nuc" role="img" aria-label="n with mass number 1 and atomic number 0"><span class="az" aria-hidden="true"><span>1</span><span>0</span></span><span class="s" aria-hidden="true">n</span></span>. A positron, <span class="nuc" role="img" aria-label="e with mass number 0 and atomic number plus 1"><span class="az" aria-hidden="true"><span>0</span><span>+1</span></span><span class="s" aria-hidden="true">e</span></span>, has the mass of an electron and a charge of 1+. A beta particle, <span class="nuc" role="img" aria-label="e with mass number 0 and atomic number −1"><span class="az" aria-hidden="true"><span>0</span><span>−1</span></span><span class="s" aria-hidden="true">e</span></span>, is an electron given off by a nucleus. A gamma ray, <span class="nuc" role="img" aria-label="γ with mass number 0 and atomic number 0"><span class="az" aria-hidden="true"><span>0</span><span>0</span></span><span class="s" aria-hidden="true">γ</span></span>, is energy, with no mass and no charge.</p>
+    <p>In positron emission a proton becomes a neutron. The atomic number drops by one and the mass number stays the same: <span class="nuc" role="img" aria-label="N with mass number 13 and atomic number 7"><span class="az" aria-hidden="true"><span>13</span><span>7</span></span><span class="s" aria-hidden="true">N</span></span> → <span class="nuc" role="img" aria-label="C with mass number 13 and atomic number 6"><span class="az" aria-hidden="true"><span>13</span><span>6</span></span><span class="s" aria-hidden="true">C</span></span> + <span class="nuc" role="img" aria-label="e with mass number 0 and atomic number plus 1"><span class="az" aria-hidden="true"><span>0</span><span>+1</span></span><span class="s" aria-hidden="true">e</span></span>.</p>
+    <p>To find a missing term, subtract to get its mass number, then subtract again to get its atomic number, then look up the element with that atomic number in the periodic table.</p>
+    
+    <div class="explorer" data-explorer="balance" id="ex-balance">
+      <header><b>Explorer · Find the missing nucleus</b><span>An equation with one blank; the page shows the two sums as the student fills it in.</span></header>
+      <div class="body"><p class="help">Type the missing number or symbol. The sums underneath update as you type. Use “Another equation” for a new one.</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>
+  </section>
+<section id="halflife" data-modes="nuclear genchem" aria-labelledby="halflife-title">
+    <h2 id="halflife-title"><span class="num">5</span>Half-life</h2>
+    <p>A radioactive nucleus decays on its own, and no one can say when any single nucleus will. A large sample, though, decays at a steady pace. The half-life is the time it takes for half of the nuclei in a sample to decay.</p>
+    <p>After one half-life, half of the sample is left. After two half-lives, half of that half is left: one quarter. After three, one eighth. Each half-life cuts what is left in half again.</p>
+    <p>A supernova runs on this clock. The explosion makes nickel-56, which decays with a half-life of <span class="v" data-status="sourced" data-source="Shen and Schwab, arXiv:1610.06573">6.1 days</span> to cobalt-56. Cobalt-56 decays in turn, with a half-life of <span class="v" data-status="sourced" data-source="Shen and Schwab, arXiv:1610.06573">77 days</span>, to stable iron-56. The energy of these decays keeps the cloud from the explosion glowing for months, fading as first the nickel and then the cobalt run out.</p>
+    <figure class="diagram"><svg viewBox="0 0 470 205" role="img" aria-label="Bars for 0 to 4 half-lives: 1, one half, one quarter, one eighth and one sixteenth of the sample left.">
+      <line x1="60" y1="160" x2="440" y2="160" class="axis"/><rect x="70" y="30" width="44" height="130" class="bar"/><text x="92" y="24" class="lab mid">1</text><text x="92" y="178" class="lab mid">0</text><rect x="142" y="95" width="44" height="65" class="bar"/><text x="164" y="89" class="lab mid">1/2</text><text x="164" y="178" class="lab mid">1</text><rect x="214" y="127.5" width="44" height="32.5" class="bar"/><text x="236" y="121.5" class="lab mid">1/4</text><text x="236" y="178" class="lab mid">2</text><rect x="286" y="143.75" width="44" height="16.25" class="bar"/><text x="308" y="137.75" class="lab mid">1/8</text><text x="308" y="178" class="lab mid">3</text><rect x="358" y="151.875" width="44" height="8.125" class="bar"/><text x="380" y="145.875" class="lab mid">1/16</text><text x="380" y="178" class="lab mid">4</text>
+      <text x="250" y="198" class="lab mid">half-lives passed</text><text x="10" y="18" class="lab">fraction of the sample left</text></svg></figure>
+    <div class="explorer" data-explorer="clock" id="ex-clock">
+      <header><b>Explorer · Decay clock</b><span>A sample of nickel-56 decays as a slider moves through time; the fraction left is shown as a number and a bar.</span></header>
+      <div class="body"><p class="help">Move the slider through time. The page shows how much of a sample of nickel-56 is left.</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>
+  </section>
+<section id="iron" data-modes="nuclear genchem" aria-labelledby="iron-title">
+    <h2 id="iron-title"><span class="num">6</span>Fission, fusion and the iron limit</h2>
+    <p>Light nuclei, such as hydrogen and helium, release energy when they fuse into larger ones. Very heavy nuclei, such as uranium, release energy when they split into smaller ones: that is fission.</p>
+    <p>The nuclei of the iron group, around iron and nickel in the periodic table, sit between the two. They are the most tightly bound nuclei there are. Fusing them into anything heavier takes in energy instead of giving it out.</p>
+    <p>That makes the iron group the end of the line for fusion. When a massive star's core has turned into iron-group nuclei, it has no fuel left that releases energy. Nothing holds the core up against gravity any more, and it collapses.</p>
+    <figure class="diagram"><svg viewBox="0 0 470 150" role="img" aria-label="Light nuclei on the left and very heavy nuclei on the right both move toward the iron group in the middle: fusing releases energy on the left, splitting releases energy on the right. A sketch with no scale.">
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+      <rect x="185" y="40" width="100" height="44" rx="4" class="iron"/><text x="235" y="67" class="lab mid b">iron group</text>
+      <text x="20" y="67" class="lab">light nuclei</text><text x="450" y="67" class="lab end">very heavy nuclei</text>
+      <line x1="110" y1="62" x2="178" y2="62" class="ar" marker-end="url(#ah2)"/><line x1="326" y1="62" x2="292" y2="62" class="ar" marker-end="url(#ah2)"/>
+      <text x="20" y="110" class="lab sm">fusing releases energy</text><text x="450" y="110" class="lab sm end">splitting releases energy</text>
+      <text x="235" y="140" class="note mid">a sketch, no scale</text></svg></figure>
+    
+  </section>
+<section id="energy" data-modes="genchem" aria-labelledby="energy-title">
+    <h2 id="energy-title"><span class="num">7</span>Where the energy comes from</h2>
+    <p>The products of fusion have slightly less mass than the nuclei that went in. The missing mass is not lost: it leaves as energy, by Einstein's E = mc². Because c², the speed of light squared, is so large, a tiny loss of mass releases a great deal of energy.</p>
+    <p>Making helium from hydrogen releases <span class="v" data-status="calculated" data-source="calculated from 26.73 MeV">2.579 billion kJ/mol of helium-4 formed</span>. Per gram of hydrogen, fusion releases <span class="v" data-status="calculated" data-source="calculated from 26.73 MeV and 1.00794 g/mol">639.7 million kJ/g of hydrogen fused</span>, while burning hydrogen in oxygen, a chemical reaction, releases <span class="v" data-status="calculated" data-source="calculated from 285.8 kJ/mol">141.8 kJ/g of hydrogen burned</span>. Gram for gram, fusion gives millions of times more energy than burning. These energies are worked out from atomic masses, so they include the energy released when positrons from fusion meet electrons.</p>
+    <p>Not every step in a star releases energy. A few steps take energy in: their products have more mass than the nuclei that went in. They happen because the core is so hot that its particles carry the energy those steps need.</p>
+    
+    <div class="explorer" data-explorer="compare" id="ex-compare">
+      <header><b>Explorer · Fusion against burning</b><span>Enter a mass of hydrogen in grams; the page works out the energy from fusion and from combustion, every step shown with units.</span></header>
+      <div class="body"><p class="help">Type a mass of hydrogen in grams. The page works out the energy from fusing it and from burning it.</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>
+  </section>
+<section id="light" data-modes="genchem" aria-labelledby="light-title">
+    <h2 id="light-title"><span class="num">8</span>Reading starlight</h2>
+    <p>Anything hot glows, and the color of the glow depends on the temperature. A cooler surface glows red or orange; a hotter one glows white, and a hotter one still glows blue. The color of a star tells its surface temperature.</p>
+    <p>Light from a star's surface passes through its outer layers on the way out. The atoms there absorb light, but only at certain wavelengths, which are different for each element. Those wavelengths are missing from the starlight, and they show up as dark lines in its spectrum.</p>
+    <p>Each element has its own pattern of lines, measured in the laboratory. Matching the dark lines in a star's spectrum to these patterns is how we know what stars are made of, though no one has ever been to one.</p>
+    <figure class="diagram"><svg viewBox="0 0 470 120" role="img" aria-label="Two glowing balls: the cooler one red-orange, the hotter one blue-white.">
+      <defs><radialGradient id="gc"><stop offset="0" stop-color="#ffd0a0"/><stop offset="1" stop-color="#d84a1c"/></radialGradient><radialGradient id="gh"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#6f9dff"/></radialGradient></defs>
+      <circle cx="80" cy="56" r="40" fill="url(#gc)" class="ball"/><circle cx="300" cy="56" r="40" fill="url(#gh)" class="ball"/>
+      <text x="130" y="60" class="lab">cooler surface: redder</text><text x="350" y="60" class="lab">hotter surface: bluer</text></svg></figure>
+    <div class="explorer" data-explorer="lines" id="ex-lines">
+      <header><b>Explorer · Whose line is it?</b><span>A spectrum with dark lines; the student matches each line to an element using the wavelengths in the data.</span></header>
+      <div class="body"><p class="help">Each dark line is numbered. Pick the element that absorbs at that wavelength, using the laboratory wavelengths in the table.</p><div class="ex-ui"><p class="needjs">This explorer needs JavaScript.</p></div></div></div>
+  </section>
+<section id="origin" data-modes="elements nuclear genchem" aria-labelledby="origin-title">
+    <h2 id="origin-title"><span class="num">9</span>Where the elements come from</h2>
+    <p>Hydrogen and most of the helium in the universe were made in its first few minutes, in the Big Bang. Almost everything heavier was made later, by stars.</p>
+    <p>Stars build the elements up to the iron group by fusion in their cores. When the stars die, they release those elements into space, where they become part of new stars and planets, and of us.</p>
+    <p>Elements heavier than the iron group are not made by fusion. They are built by neutron capture: a nucleus captures neutrons, and some of the neutrons then turn into protons by beta decay. This happens in dying stars and when neutron stars collide.</p>
+    <p>The tool colors the periodic table by these sources. In this build that coloring is draft data that has not yet been checked.</p>
+    
+    
+  </section>
+<section id="ending" data-modes="elements nuclear genchem" aria-labelledby="ending-title">
+    <h2 id="ending-title"><span class="num">10</span>How a star ends</h2>
+    <p>A star of up to about <span class="v" data-status="sourced" data-source="NASA, The Lives, Times, and Deaths of Stars">8 solar masses (starting mass)</span> ends quietly. When its fuel runs out, its outer layers drift away into space as a glowing shell, and its hot core is left behind as a white dwarf, about the size of Earth.</p>
+    <p>A heavier star ends with an explosion. Its core collapses and the star blows apart as a supernova. The collapsed core is left behind as a neutron star or, if it is heavy enough, a black hole.</p>
+    <p>A black hole is a region whose gravity is so strong that light cannot leave it. Its size is set by its mass: the radius of its edge, the horizon, is about <span class="v" data-status="calculated" data-source="calculated from r_s = 2GM/c^2">2.953 km per solar mass</span>.</p>
+    <figure class="diagram"><svg viewBox="0 0 470 170" role="img" aria-label="Three remnants: a white dwarf from stars up to the boundary mass; a neutron star or a black hole from heavier stars. Not to scale.">
+      <circle cx="70" cy="70" r="22" class="wd"/><circle cx="235" cy="70" r="10" class="ns"/><circle cx="390" cy="70" r="16" class="bh"/>
+      <text x="70" y="115" class="lab mid">white dwarf</text><text x="235" y="115" class="lab mid">neutron star</text><text x="390" y="115" class="lab mid">black hole</text>
+      <text x="70" y="140" class="lab sm mid">up to about 8 solar masses (starting mass)</text><text x="312" y="140" class="lab sm mid">heavier stars</text>
+      <text x="235" y="165" class="note mid">not to scale</text></svg></figure>
+    
+  </section>
+
+    <section id="before" aria-labelledby="before-title">
+      <h2 id="before-title">Before you start</h2>
+      <h3>Credit</h3><ul class="plain">
+  <li data-modes="elements">Elements mode: finishing all three stars is worth <b>3 points</b> of extra credit.</li><li data-modes="nuclear">Nuclear equations mode: finishing all three stars is worth <b>3 points</b> of extra credit.</li><li data-modes="genchem">Energy and light mode: finishing all three stars is worth <b>6 points</b> of extra credit.</li>
+  <li>A star is finished when you reach its summary with every equation and question done. When all three stars are finished in a mode, the tool gives you a <b>completion code</b>: type your course username, then enter the username and the code in the course assignment.</li>
+  <li>A wrong answer costs nothing. After three tries the tool shows the worked answer and you go on.</li></ul>
+  <h3>Controls</h3>
+  <div class="tablewrap"><table><tbody>
+    <tr><td><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Move between buttons and answer boxes</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Check an answer, or press the button that has focus</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Play, pause or continue (when no button has focus)</td></tr>
+    <tr><td><kbd>N</kbd> <kbd>P</kbd> <kbd>C</kbd></td><td>Next stage, previous stage, cutaway on or off</td></tr>
+    <tr><td>Arrow keys</td><td>Move around the periodic table</td></tr>
+    <tr><td>Drag, pinch or scroll</td><td>Look around the 3D view</td></tr>
+  </tbody></table></div>
+  <h3>What you need</h3>
+  <ul class="plain"><li>A phone, tablet, Chromebook or computer with a current browser. The start screen checks your device and picks a graphics setting; you can change it there or with <b>Graphics</b> in the top bar.</li>
+  <li>About 15 minutes for this page, and about 15 minutes for each star in the tool. The star of 1 solar mass is shorter.</li>
+  <li>Sound is off until you turn it on. Nothing in the tool needs it.</li></ul>
+  <h3>Your progress and your privacy</h3>
+  <ul class="plain"><li>The tool remembers which stars you have finished in each mode, in this browser on this device. It also remembers your settings.</li>
+  <li>Nothing about you is recorded or sent. The tool keeps no names, IDs or scores; your course username is used only on the code screen to make the code, and it is not saved. Nothing on this page is scored or saved either.</li></ul>
+    </section>
+
+    <section id="check" aria-labelledby="check-title">
+      <h2 id="check-title">Check yourself</h2>
+      <p>Not graded, and nothing is saved. Pick an answer to see whether it is right and why. You can change your answer as often as you like.</p>
+      <ol class="quiz" id="quiz">
+<li data-modes="elements nuclear genchem" data-q="q1"><p class="q-text" id="q-q1">A carbon-12 nucleus has how many protons and how many neutrons?</p>
+    <ul class="options-static"><li>6 protons and 6 neutrons</li><li>12 protons and 6 neutrons</li><li>12 protons and no neutrons</li><li>6 protons and 12 neutrons</li></ul></li>
+<li data-modes="elements nuclear genchem" data-q="q2"><p class="q-text" id="q-q2">Three helium-4 nuclei fuse into one nucleus. Which nucleus is it?</p>
+    <ul class="options-static"><li>Carbon-12</li><li>Oxygen-16</li><li>Beryllium-8</li><li>Neon-20</li></ul></li>
+<li data-modes="elements nuclear genchem" data-q="q3"><p class="q-text" id="q-q3">What holds a star up against its own gravity while it burns hydrogen?</p>
+    <ul class="options-static"><li>The pull of nearby stars</li><li>The pressure of its hot gas, heated by fusion in the core</li><li>The speed of its spin</li><li>Chemical burning of hydrogen with oxygen</li></ul></li>
+<li data-modes="elements nuclear genchem" data-q="q4"><p class="q-text" id="q-q4">Which star lives longer?</p>
+    <ul class="options-static"><li>A star of 1 solar mass</li><li>A star of 25 solar masses</li><li>They live equally long</li></ul></li>
+<li data-modes="elements nuclear genchem" data-q="q5"><p class="q-text" id="q-q5">Which of these elements is not made by fusion inside a star and needs a different source?</p>
+    <ul class="options-static"><li>Gold</li><li>Carbon</li><li>Oxygen</li><li>Helium</li></ul></li>
+<li data-modes="elements" data-q="q6"><p class="q-text" id="q-q6">What does an element's atomic number tell you?</p>
+    <ul class="options-static"><li>The mass of one atom in grams</li><li>The number of protons in its nucleus</li><li>The number of neutrons in its nucleus</li><li>Protons plus neutrons</li></ul></li>
+<li data-modes="nuclear genchem" data-q="q7"><p class="q-text" id="q-q7">Nitrogen-14 (atomic number 7) captures a proton and gives off a gamma ray. What nucleus is made?</p>
+    <ul class="options-static"><li>Oxygen-14</li><li>Oxygen-15</li><li>Nitrogen-15</li><li>Oxygen-16</li></ul></li>
+<li data-modes="nuclear genchem" data-q="q8"><p class="q-text" id="q-q8">Nitrogen-13 (atomic number 7) decays to carbon-13 (atomic number 6). What particle is given off?</p>
+    <ul class="options-static"><li>A neutron</li><li>A positron</li><li>A beta particle</li><li>An alpha particle</li></ul></li>
+<li data-modes="nuclear genchem" data-q="q9"><p class="q-text" id="q-q9">Nickel-56 has a half-life of <span class="v" data-status="sourced" data-source="Shen and Schwab, arXiv:1610.06573">6.1 days</span>. What fraction of a sample is left after two half-lives?</p>
+    <ul class="options-static"><li>None</li><li>One eighth</li><li>One quarter</li><li>One half</li></ul></li>
+<li data-modes="nuclear genchem" data-q="q10"><p class="q-text" id="q-q10">Fusion and fission both release energy. Which statement is right?</p>
+    <ul class="options-static"><li>Only uranium can release nuclear energy</li><li>All nuclei release energy by splitting</li><li>Light nuclei release energy by fusing, and very heavy nuclei by splitting</li><li>All nuclei release energy by fusing</li></ul></li>
+<li data-modes="nuclear genchem" data-q="q11"><p class="q-text" id="q-q11">Why does a massive star's core collapse after silicon burning?</p>
+    <ul class="options-static"><li>Fusing iron-group nuclei absorbs energy, so nothing is left to heat the core</li><li>The outer layers have burned away</li><li>The star has run out of protons</li><li>The core has become too cold to hold any gas</li></ul></li>
+<li data-modes="genchem" data-q="q12"><p class="q-text" id="q-q12">Gram for gram, about how much more energy does fusing hydrogen release than burning it?</p>
+    <ul class="options-static"><li>Millions of times more</li><li>The same</li><li>About ten times more</li><li>About a thousand times more</li></ul></li>
+<li data-modes="genchem" data-q="q13"><p class="q-text" id="q-q13">A star's spectrum has a close pair of dark lines at 589.0 nm and 589.6 nm. Which element is in its outer layers?</p>
+    <ul class="options-static"><li>Sodium</li><li>Magnesium</li><li>Calcium</li><li>Hydrogen</li></ul></li>
+<li data-modes="genchem" data-q="q14"><p class="q-text" id="q-q14">Two stars are the same size. One has a hotter surface. How does it look?</p>
+    <ul class="options-static"><li>Bluer</li><li>Redder</li><li>The same color, only dimmer</li><li>Darker</li></ul></li>
+<li data-modes="genchem" data-q="q15"><p class="q-text" id="q-q15">What keeps a white dwarf from collapsing further?</p>
+    <ul class="options-static"><li>Electrons cannot all crowd into the lowest energy states</li><li>Fusion of carbon in its core</li><li>The heat of its gas alone</li><li>Its rapid spin</li></ul></li>
+      </ol>
+    </section>
+
+    <div class="next">
+      <p><b>Ready?</b> Pick a star and start.</p>
+      <a class="go" href="../">Start the tool <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <p>The sources named in the data files for every value this page uses. Values still marked “to verify” or “draft” are waiting for a check; the print page lists them.</p>
+      <ol>
+<li>Shen and Schwab, arXiv:1610.06573 <span class="for">(ni56 half life; co56 half life)</span></li>
+<li>calculated from 26.73 MeV <span class="for">(hydrogen fusion per mol he)</span></li>
+<li>calculated from 26.73 MeV and 1.00794 g/mol <span class="for">(hydrogen fusion per g h)</span></li>
+<li>calculated from 285.8 kJ/mol <span class="for">(h2 combustion per g)</span></li>
+<li>NASA, The Lives, Times, and Deaths of Stars <span class="for">(low high mass boundary)</span></li>
+<li>calculated from r_s = 2GM/c^2 <span class="for">(horizon radius per solar mass)</span></li>
+<li>calculated <span class="for">(fusion to combustion ratio)</span></li>
+<li>Britannica, Chandrasekhar limit <span class="for">(chandrasekhar limit)</span></li>
+<li>range of visible light as printed in general chemistry textbooks; added during the build <span class="for">(visible range)</span></li>
+<li>Air wavelengths as printed in general chemistry textbooks; unchecked against NIST. One field per line, so vacuum values can be swapped in. <span class="for">(spectral line wavelengths)</span></li>
+<li>Draft assignment written from memory of Jennifer Johnson's Origin of the Elements chart. It has NOT been transcribed from the chart. Replace it with a checked transcription before any student sees the tool. (CC BY-SA 4.0 (this folder only); see LICENSE and CREDITS.md here.) <span class="for">(cosmic origin of the elements)</span></li>
+<li>periodictable Python package v2.1.0 (NIST isotope mass data) <span class="for">(atomic masses behind the reaction energies)</span></li>
+      </ol>
+      <p>The diagrams and explorers were drawn for this page and are not to scale.</p>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="data">{"modes":{"elements":{"label":"Elements","for":"Introductory chemistry: the periodic table","points":3},"nuclear":{"label":"Nuclear equations","for":"Introductory chemistry: nuclear chemistry","points":3},"genchem":{"label":"Energy and light","for":"General Chemistry I","points":6}},"completion":true,"elements":[[1,"H","Hydrogen"],[2,"He","Helium"],[3,"Li","Lithium"],[4,"Be","Beryllium"],[5,"B","Boron"],[6,"C","Carbon"],[7,"N","Nitrogen"],[8,"O","Oxygen"],[9,"F","Fluorine"],[10,"Ne","Neon"],[11,"Na","Sodium"],[12,"Mg","Magnesium"],[13,"Al","Aluminum"],[14,"Si","Silicon"],[15,"P","Phosphorus"],[16,"S","Sulfur"],[17,"Cl","Chlorine"],[18,"Ar","Argon"],[19,"K","Potassium"],[20,"Ca","Calcium"],[21,"Sc","Scandium"],[22,"Ti","Titanium"],[23,"V","Vanadium"],[24,"Cr","Chromium"],[25,"Mn","Manganese"],[26,"Fe","Iron"],[27,"Co","Cobalt"],[28,"Ni","Nickel"],[29,"Cu","Copper"],[30,"Zn","Zinc"],[31,"Ga","Gallium"],[32,"Ge","Germanium"],[33,"As","Arsenic"],[34,"Se","Selenium"],[35,"Br","Bromine"],[36,"Kr","Krypton"],[37,"Rb","Rubidium"],[38,"Sr","Strontium"],[39,"Y","Yttrium"],[40,"Zr","Zirconium"],[41,"Nb","Niobium"],[42,"Mo","Molybdenum"],[43,"Tc","Technetium"],[44,"Ru","Ruthenium"],[45,"Rh","Rhodium"],[46,"Pd","Palladium"],[47,"Ag","Silver"],[48,"Cd","Cadmium"],[49,"In","Indium"],[50,"Sn","Tin"],[51,"Sb","Antimony"],[52,"Te","Tellurium"],[53,"I","Iodine"],[54,"Xe","Xenon"],[55,"Cs","Cesium"],[56,"Ba","Barium"],[57,"La","Lanthanum"],[58,"Ce","Cerium"],[59,"Pr","Praseodymium"],[60,"Nd","Neodymium"],[61,"Pm","Promethium"],[62,"Sm","Samarium"],[63,"Eu","Europium"],[64,"Gd","Gadolinium"],[65,"Tb","Terbium"],[66,"Dy","Dysprosium"],[67,"Ho","Holmium"],[68,"Er","Erbium"],[69,"Tm","Thulium"],[70,"Yb","Ytterbium"],[71,"Lu","Lutetium"],[72,"Hf","Hafnium"],[73,"Ta","Tantalum"],[74,"W","Tungsten"],[75,"Re","Rhenium"],[76,"Os","Osmium"],[77,"Ir","Iridium"],[78,"Pt","Platinum"],[79,"Au","Gold"],[80,"Hg","Mercury"],[81,"Tl","Thallium"],[82,"Pb","Lead"],[83,"Bi","Bismuth"],[84,"Po","Polonium"],[85,"At","Astatine"],[86,"Rn","Radon"],[87,"Fr","Francium"],[88,"Ra","Radium"],[89,"Ac","Actinium"],[90,"Th","Thorium"],[91,"Pa","Protactinium"],[92,"U","Uranium"],[93,"Np","Neptunium"],[94,"Pu","Plutonium"],[95,"Am","Americium"],[96,"Cm","Curium"],[97,"Bk","Berkelium"],[98,"Cf","Californium"],[99,"Es","Einsteinium"],[100,"Fm","Fermium"],[101,"Md","Mendelevium"],[102,"No","Nobelium"],[103,"Lr","Lawrencium"],[104,"Rf","Rutherfordium"],[105,"Db","Dubnium"],[106,"Sg","Seaborgium"],[107,"Bh","Bohrium"],[108,"Hs","Hassium"],[109,"Mt","Meitnerium"],[110,"Ds","Darmstadtium"],[111,"Rg","Roentgenium"],[112,"Cn","Copernicium"],[113,"Nh","Nihonium"],[114,"Fl","Flerovium"],[115,"Mc","Moscovium"],[116,"Lv","Livermorium"],[117,"Ts","Tennessine"],[118,"Og","Oganesson"]],"particles":{"positron":["e",0,1],"electron":["e",0,-1],"neutrino":["ν",0,0],"antineutrino":["ν̄",0,0],"gamma":["γ",0,0]},"fuse":{"nuclides":[{"s":"H","A":1,"Z":1},{"s":"H","A":2,"Z":1},{"s":"He","A":3,"Z":2},{"s":"He","A":4,"Z":2},{"s":"Be","A":8,"Z":4},{"s":"C","A":12,"Z":6},{"s":"C","A":13,"Z":6},{"s":"N","A":14,"Z":7},{"s":"N","A":15,"Z":7},{"s":"O","A":16,"Z":8},{"s":"Ne","A":20,"Z":10},{"s":"Si","A":28,"Z":14},{"s":"S","A":32,"Z":16},{"s":"Ar","A":36,"Z":18},{"s":"Ca","A":40,"Z":20},{"s":"Ti","A":44,"Z":22},{"s":"Cr","A":48,"Z":24},{"s":"Fe","A":52,"Z":26}],"reactions":[{"id":"pp1","lhs":[{"s":"H","A":1,"Z":1,"n":2}],"rhs":[{"s":"H","A":2,"Z":1,"n":1},{"p":"positron","n":1},{"p":"neutrino","n":1}]},{"id":"pp2","lhs":[{"s":"H","A":2,"Z":1,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"He","A":3,"Z":2,"n":1},{"p":"gamma","n":1}]},{"id":"pp3","lhs":[{"s":"He","A":3,"Z":2,"n":2}],"rhs":[{"s":"He","A":4,"Z":2,"n":1},{"s":"H","A":1,"Z":1,"n":2}]},{"id":"cno1","lhs":[{"s":"C","A":12,"Z":6,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"N","A":13,"Z":7,"n":1},{"p":"gamma","n":1}]},{"id":"cno3","lhs":[{"s":"C","A":13,"Z":6,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"N","A":14,"Z":7,"n":1},{"p":"gamma","n":1}]},{"id":"cno4","lhs":[{"s":"N","A":14,"Z":7,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"O","A":15,"Z":8,"n":1},{"p":"gamma","n":1}]},{"id":"cno6","lhs":[{"s":"N","A":15,"Z":7,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"C","A":12,"Z":6,"n":1},{"s":"He","A":4,"Z":2,"n":1}]},{"id":"he1","lhs":[{"s":"He","A":4,"Z":2,"n":2}],"rhs":[{"s":"Be","A":8,"Z":4,"n":1}]},{"id":"he2","lhs":[{"s":"Be","A":8,"Z":4,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"C","A":12,"Z":6,"n":1},{"p":"gamma","n":1}]},{"id":"he3","lhs":[{"s":"C","A":12,"Z":6,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"O","A":16,"Z":8,"n":1},{"p":"gamma","n":1}]},{"id":"c1","lhs":[{"s":"C","A":12,"Z":6,"n":2}],"rhs":[{"s":"Ne","A":20,"Z":10,"n":1},{"s":"He","A":4,"Z":2,"n":1}]},{"id":"c2","lhs":[{"s":"C","A":12,"Z":6,"n":2}],"rhs":[{"s":"Na","A":23,"Z":11,"n":1},{"s":"H","A":1,"Z":1,"n":1}]},{"id":"c3","lhs":[{"s":"C","A":12,"Z":6,"n":2}],"rhs":[{"s":"Mg","A":23,"Z":12,"n":1},{"s":"n","A":1,"Z":0,"n":1}]},{"id":"ne2","lhs":[{"s":"Ne","A":20,"Z":10,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Mg","A":24,"Z":12,"n":1},{"p":"gamma","n":1}]},{"id":"o1","lhs":[{"s":"O","A":16,"Z":8,"n":2}],"rhs":[{"s":"Si","A":28,"Z":14,"n":1},{"s":"He","A":4,"Z":2,"n":1}]},{"id":"o2","lhs":[{"s":"O","A":16,"Z":8,"n":2}],"rhs":[{"s":"P","A":31,"Z":15,"n":1},{"s":"H","A":1,"Z":1,"n":1}]},{"id":"o3","lhs":[{"s":"O","A":16,"Z":8,"n":2}],"rhs":[{"s":"S","A":31,"Z":16,"n":1},{"s":"n","A":1,"Z":0,"n":1}]},{"id":"si1","lhs":[{"s":"Si","A":28,"Z":14,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"S","A":32,"Z":16,"n":1},{"p":"gamma","n":1}]},{"id":"si2","lhs":[{"s":"S","A":32,"Z":16,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Ar","A":36,"Z":18,"n":1},{"p":"gamma","n":1}]},{"id":"si3","lhs":[{"s":"Ar","A":36,"Z":18,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Ca","A":40,"Z":20,"n":1},{"p":"gamma","n":1}]},{"id":"si4","lhs":[{"s":"Ca","A":40,"Z":20,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Ti","A":44,"Z":22,"n":1},{"p":"gamma","n":1}]},{"id":"si5","lhs":[{"s":"Ti","A":44,"Z":22,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Cr","A":48,"Z":24,"n":1},{"p":"gamma","n":1}]},{"id":"si6","lhs":[{"s":"Cr","A":48,"Z":24,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Fe","A":52,"Z":26,"n":1},{"p":"gamma","n":1}]},{"id":"si7","lhs":[{"s":"Fe","A":52,"Z":26,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Ni","A":56,"Z":28,"n":1},{"p":"gamma","n":1}]}]},"balance":[{"id":"cno1","label":"Carbon-12 captures a proton","lhs":[{"s":"C","A":12,"Z":6,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"N","A":13,"Z":7,"n":1},{"p":"gamma","n":1}],"blank":{"side":"rhs","index":0,"hide":"symbol"}},{"id":"cno2","label":"Nitrogen-13 decays by positron emission","lhs":[{"s":"N","A":13,"Z":7,"n":1}],"rhs":[{"s":"C","A":13,"Z":6,"n":1},{"p":"positron","n":1},{"p":"neutrino","n":1}],"blank":{"side":"rhs","index":0,"hide":"Z"}},{"id":"cno3","label":"Carbon-13 captures a proton","lhs":[{"s":"C","A":13,"Z":6,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"rhs":[{"s":"N","A":14,"Z":7,"n":1},{"p":"gamma","n":1}],"blank":{"side":"rhs","index":0,"hide":"A"}},{"id":"cno5","label":"Oxygen-15 decays by positron emission","lhs":[{"s":"O","A":15,"Z":8,"n":1}],"rhs":[{"s":"N","A":15,"Z":7,"n":1},{"p":"positron","n":1},{"p":"neutrino","n":1}],"blank":{"side":"rhs","index":0,"hide":"Z"}},{"id":"he2","label":"Beryllium-8 captures a third helium-4","lhs":[{"s":"Be","A":8,"Z":4,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"C","A":12,"Z":6,"n":1},{"p":"gamma","n":1}],"blank":{"side":"rhs","index":0,"hide":"A"}},{"id":"c2","label":"Two carbon-12 nuclei make sodium-23 and a proton","lhs":[{"s":"C","A":12,"Z":6,"n":2}],"rhs":[{"s":"Na","A":23,"Z":11,"n":1},{"s":"H","A":1,"Z":1,"n":1}],"blank":{"side":"rhs","index":0,"hide":"A"}},{"id":"o1","label":"Two oxygen-16 nuclei make silicon-28 and helium-4","lhs":[{"s":"O","A":16,"Z":8,"n":2}],"rhs":[{"s":"Si","A":28,"Z":14,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"blank":{"side":"rhs","index":0,"hide":"symbol"}},{"id":"si3","label":"Argon-36 captures helium-4","lhs":[{"s":"Ar","A":36,"Z":18,"n":1},{"s":"He","A":4,"Z":2,"n":1}],"rhs":[{"s":"Ca","A":40,"Z":20,"n":1},{"p":"gamma","n":1}],"blank":{"side":"rhs","index":0,"hide":"Z"}},{"id":"d1","label":"Nickel-56 decays to cobalt-56 by electron capture","lhs":[{"s":"Ni","A":56,"Z":28,"n":1},{"p":"electron","n":1}],"rhs":[{"s":"Co","A":56,"Z":27,"n":1},{"p":"neutrino","n":1}],"blank":{"side":"rhs","index":0,"hide":"Z"}},{"id":"n2","label":"Iron-59 decays by beta emission to cobalt-59","lhs":[{"s":"Fe","A":59,"Z":26,"n":1}],"rhs":[{"s":"Co","A":59,"Z":27,"n":1},{"p":"electron","n":1},{"p":"antineutrino","n":1}],"blank":{"side":"rhs","index":0,"hide":"symbol"}}],"clock":{"half":6.1,"unit":"days","text":"6.1 days"},"compare":{"fusion":639700000,"fusionUnit":"kJ/g of hydrogen fused","burn":141.8,"burnUnit":"kJ/g of hydrogen burned"},"lines":[{"element":"H","name":"H-alpha","nm":656.3},{"element":"H","name":"H-beta","nm":486.1},{"element":"H","name":"H-gamma","nm":434},{"element":"H","name":"H-delta","nm":410.2},{"element":"Na","name":"Na D2","nm":589},{"element":"Na","name":"Na D1","nm":589.6},{"element":"Ca","name":"Ca II K","nm":393.4},{"element":"Ca","name":"Ca II H","nm":396.8},{"element":"Mg","name":"Mg b","nm":518.4}],"visible":[380,750],"colors":[[380,"#3a0a5e"],[420,"#4a1dd6"],[460,"#1d5cff"],[490,"#13c6e8"],[520,"#2fd84a"],[565,"#d6e81a"],[590,"#ffb21a"],[620,"#ff5a1a"],[680,"#d31010"],[750,"#4a0606"]],"questions":[{"id":"q1","modes":["elements","nuclear","genchem"],"text":"A carbon-12 nucleus has how many protons and how many neutrons?","why":"Carbon's atomic number is 6, so it has 6 protons. The mass number 12 is protons plus neutrons, so 12 − 6 = 6 neutrons.","options":[{"html":"6 protons and 6 neutrons","right":true},{"html":"12 protons and 6 neutrons","right":false},{"html":"12 protons and no neutrons","right":false},{"html":"6 protons and 12 neutrons","right":false}]},{"id":"q2","modes":["elements","nuclear","genchem"],"text":"Three helium-4 nuclei fuse into one nucleus. Which nucleus is it?","why":"Three nuclei with 2 protons each give 6 protons, which is carbon. Three mass numbers of 4 add up to 12.","options":[{"html":"Carbon-12","right":true},{"html":"Oxygen-16","right":false},{"html":"Beryllium-8","right":false},{"html":"Neon-20","right":false}]},{"id":"q3","modes":["elements","nuclear","genchem"],"text":"What holds a star up against its own gravity while it burns hydrogen?","why":"Fusion heats the core, and the pressure of the hot gas balances gravity.","options":[{"html":"The pull of nearby stars","right":false},{"html":"The pressure of its hot gas, heated by fusion in the core","right":true},{"html":"The speed of its spin","right":false},{"html":"Chemical burning of hydrogen with oxygen","right":false}]},{"id":"q4","modes":["elements","nuclear","genchem"],"text":"Which star lives longer?","why":"A heavier star has a hotter core and burns through its fuel far faster, even though it starts with more.","options":[{"html":"A star of 1 solar mass","right":true},{"html":"A star of 25 solar masses","right":false},{"html":"They live equally long","right":false}]},{"id":"q5","modes":["elements","nuclear","genchem"],"text":"Which of these elements is not made by fusion inside a star and needs a different source?","why":"Fusion stops paying at the iron group. Heavier elements such as gold are built by neutron capture.","options":[{"html":"Gold","right":true},{"html":"Carbon","right":false},{"html":"Oxygen","right":false},{"html":"Helium","right":false}]},{"id":"q6","modes":["elements"],"text":"What does an element's atomic number tell you?","why":"The atomic number is the number of protons, and it is what makes an atom that element.","options":[{"html":"The mass of one atom in grams","right":false},{"html":"The number of protons in its nucleus","right":true},{"html":"The number of neutrons in its nucleus","right":false},{"html":"Protons plus neutrons","right":false}]},{"id":"q7","modes":["nuclear","genchem"],"text":"Nitrogen-14 (atomic number 7) captures a proton and gives off a gamma ray. What nucleus is made?","why":"Mass numbers: 14 + 1 = 15. Atomic numbers: 7 + 1 = 8, which is oxygen.","options":[{"html":"Oxygen-14","right":false},{"html":"Oxygen-15","right":true},{"html":"Nitrogen-15","right":false},{"html":"Oxygen-16","right":false}]},{"id":"q8","modes":["nuclear","genchem"],"text":"Nitrogen-13 (atomic number 7) decays to carbon-13 (atomic number 6). What particle is given off?","why":"The mass number stays at 13 and the atomic number drops by one, so the particle has mass number 0 and charge 1+: a positron.","options":[{"html":"A neutron","right":false},{"html":"A positron","right":true},{"html":"A beta particle","right":false},{"html":"An alpha particle","right":false}]},{"id":"q9","modes":["nuclear","genchem"],"text":"Nickel-56 has a half-life of \u003cspan class=\"v\" data-status=\"sourced\" data-source=\"Shen and Schwab, arXiv:1610.06573\">6.1 days\u003c/span>. What fraction of a sample is left after two half-lives?","why":"Half is left after one half-life, and half of that, one quarter, after two.","options":[{"html":"None","right":false},{"html":"One eighth","right":false},{"html":"One quarter","right":true},{"html":"One half","right":false}]},{"id":"q10","modes":["nuclear","genchem"],"text":"Fusion and fission both release energy. Which statement is right?","why":"Nuclei in the iron group are the most stable. Lighter nuclei move toward them by fusing and much heavier ones by splitting.","options":[{"html":"Only uranium can release nuclear energy","right":false},{"html":"All nuclei release energy by splitting","right":false},{"html":"Light nuclei release energy by fusing, and very heavy nuclei by splitting","right":true},{"html":"All nuclei release energy by fusing","right":false}]},{"id":"q11","modes":["nuclear","genchem"],"text":"Why does a massive star's core collapse after silicon burning?","why":"With no energy-releasing fuel left, the pressure that held the core up falls and gravity wins.","options":[{"html":"Fusing iron-group nuclei absorbs energy, so nothing is left to heat the core","right":true},{"html":"The outer layers have burned away","right":false},{"html":"The star has run out of protons","right":false},{"html":"The core has become too cold to hold any gas","right":false}]},{"id":"q12","modes":["genchem"],"text":"Gram for gram, about how much more energy does fusing hydrogen release than burning it?","why":"Fusion releases \u003cspan class=\"v\" data-status=\"calculated\" data-source=\"calculated from 26.73 MeV and 1.00794 g/mol\">639.7 million kJ/g of hydrogen fused\u003c/span> and burning releases \u003cspan class=\"v\" data-status=\"calculated\" data-source=\"calculated from 285.8 kJ/mol\">141.8 kJ/g of hydrogen burned\u003c/span>, a ratio of \u003cspan class=\"v\" data-status=\"calculated\" data-source=\"calculated\">4.51 million times (per gram of hydrogen)\u003c/span>.","options":[{"html":"Millions of times more","right":true},{"html":"The same","right":false},{"html":"About ten times more","right":false},{"html":"About a thousand times more","right":false}]},{"id":"q13","modes":["genchem"],"text":"A star's spectrum has a close pair of dark lines at 589.0 nm and 589.6 nm. Which element is in its outer layers?","why":"Those two wavelengths are the pair of lines that sodium absorbs.","options":[{"html":"Sodium","right":true},{"html":"Magnesium","right":false},{"html":"Calcium","right":false},{"html":"Hydrogen","right":false}]},{"id":"q14","modes":["genchem"],"text":"Two stars are the same size. One has a hotter surface. How does it look?","why":"A hotter surface gives off more of its light at shorter wavelengths, toward the blue.","options":[{"html":"Bluer","right":true},{"html":"Redder","right":false},{"html":"The same color, only dimmer","right":false},{"html":"Darker","right":false}]},{"id":"q15","modes":["genchem"],"text":"What keeps a white dwarf from collapsing further?","why":"This is the Pauli exclusion principle at work. It holds only up to \u003cspan class=\"v\" data-status=\"sourced\" data-source=\"Britannica, Chandrasekhar limit\">1.44 solar masses\u003c/span>.","options":[{"html":"Electrons cannot all crowd into the lowest energy states","right":true},{"html":"Fusion of carbon in its core","right":false},{"html":"The heat of its gas alone","right":false},{"html":"Its rapid spin","right":false}]}]}</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var MINUS = '−';
+  var minus = function (n) { return String(n).replace('-', MINUS); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var BYZ = {}, BYS = {};
+  DATA.elements.forEach(function (e) { BYZ[e[0]] = e; BYS[e[1]] = e; });
+  var maxZ = DATA.elements.length;
+
+  // ---- numbers ----
+  function sci(v, sig) {
+    if (v === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
+    var s = m.toFixed(sig - 1).replace(/\.?0+$/, '');
+    if (Math.abs(e) < 4) return sep(Number(v.toPrecision(sig)));
+    return minus(s) + ' × 10<sup>' + minus(e) + '</sup>';
+  }
+  function sep(v) { var p = String(v).split('.'); return minus(p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + (p[1] ? '.' + p[1] : ''); }
+
+  // ---- mode ----
+  var params = new URLSearchParams(location.search);
+  var mode = DATA.modes[params.get('mode')] ? params.get('mode') : null;
+  if (mode) {
+    each(document.querySelectorAll('[data-modes]'), function (el) { if (el.getAttribute('data-modes').split(' ').indexOf(mode) < 0) el.hidden = true; });
+    $('mode-name').textContent = DATA.modes[mode].label;
+    $('mode-note').textContent = 'Showing the sections for ' + DATA.modes[mode].label + ' (' + DATA.modes[mode].for + ').';
+    each(document.querySelectorAll('.go'), function (a) { a.href = '../?mode=' + mode; });
+    each(document.querySelectorAll('.modelink'), function (a) { if (a.getAttribute('data-mode') === mode) a.setAttribute('aria-current', 'page'); });
+  }
+  // review marks: ?review=1 flags every value still marked to-verify or draft and shows its source
+  if (params.get('review') === '1') {
+    each(document.querySelectorAll('.v[data-status]'), function (v) {
+      var st = v.getAttribute('data-status');
+      if (st !== 'to-verify' && st !== 'draft') return;
+      v.insertAdjacentHTML('afterbegin', '<span class="rv-mark" aria-hidden="true">⚑</span>');
+      v.insertAdjacentHTML('afterend', ' <span class="rv">' + esc(st) + ': ' + esc(v.getAttribute('data-source')) + '</span>');
+    });
+  }
+  var n = 0;
+  each(document.querySelectorAll('main section[data-modes]'), function (s) { if (!s.hidden) s.querySelector('.num').textContent = ++n; });
+
+  // ---- nuclear notation ----
+  function nuc(A, Z, sym, label) {
+    var z = Z > 0 && (sym === 'e') ? '+' + Z : minus(Z);
+    return '<span class="nuc" role="img" aria-label="' + esc(label || (sym + ' with mass number ' + A + ' and atomic number ' + z)) + '"><span class="az" aria-hidden="true"><span>' + A + '</span><span>' + z + '</span></span><span class="s" aria-hidden="true">' + sym + '</span></span>';
+  }
+  function termA(t) { return t.p ? DATA.particles[t.p][1] : t.A; }
+  function termZ(t) { return t.p ? DATA.particles[t.p][2] : t.Z; }
+  function termSym(t) { return t.p ? DATA.particles[t.p][0] : t.s; }
+  function termHTML(t) { return (t.n > 1 ? t.n + ' ' : '') + nuc(termA(t), termZ(t), termSym(t)); }
+  function nameOf(Z, A) { var e = BYZ[Z]; return e ? e[2].toLowerCase() + '-' + A : 'no element'; }
+  function ui(id) { var host = document.querySelector('#ex-' + id + ' .ex-ui'); return host; }
+
+  // ---- explorer: build a nucleus ----
+  (function () {
+    var host = ui('build'); if (!host) return;
+    var start = DATA.fuse.nuclides.filter(function (x) { return x.s === 'C'; })[0] || DATA.fuse.nuclides[0];
+    var p = start.Z, nn = start.A - start.Z;
+    host.innerHTML = '<div class="ctrl" role="group" aria-label="Protons"><span class="lbl">Protons</span><button type="button" data-d="p-">Remove a proton</button><output id="b-p"></output><button type="button" data-d="p+">Add a proton</button></div>' +
+      '<div class="ctrl" role="group" aria-label="Neutrons"><span class="lbl">Neutrons</span><button type="button" data-d="n-">Remove a neutron</button><output id="b-n"></output><button type="button" data-d="n+">Add a neutron</button></div>' +
+      '<div class="readout" aria-live="polite" id="b-out"></div>';
+    function draw() {
+      $('b-p').textContent = p + (p === 1 ? ' proton' : ' protons');
+      $('b-n').textContent = nn + (nn === 1 ? ' neutron' : ' neutrons');
+      var A = p + nn, e = BYZ[p];
+      $('b-out').innerHTML = p === 0
+        ? '<p>With no protons there is no element. Add a proton.</p>'
+        : '<div class="big">' + nuc(A, p, e[1]) + '</div><p>' + esc(e[2]) + '-' + A + ': atomic number ' + p + ' (the protons), mass number ' + p + ' + ' + nn + ' = ' + A + ' (protons plus neutrons).</p>';
+    }
+    host.addEventListener('click', function (ev) {
+      var d = ev.target.getAttribute && ev.target.getAttribute('data-d'); if (!d) return;
+      if (d === 'p+' && p < maxZ) p++; if (d === 'p-' && p > 0) p--;
+      if (d === 'n+') nn++; if (d === 'n-' && nn > 0) nn--;
+      draw();
+    });
+    draw();
+  })();
+
+  // ---- explorer: fuse two nuclei ----
+  (function () {
+    var host = ui('fuse'); if (!host) return;
+    var L = DATA.fuse.nuclides;
+    var opts = L.map(function (x, i) { return '<option value="' + i + '">' + esc(nameOf(x.Z, x.A)) + '</option>'; }).join('');
+    host.innerHTML = '<div class="ctrl"><label class="lbl" for="f-a">First nucleus</label><select id="f-a">' + opts + '</select></div>' +
+      '<div class="ctrl"><label class="lbl" for="f-b">Second nucleus</label><select id="f-b">' + opts + '</select></div>' +
+      '<div class="readout" aria-live="polite" id="f-out"></div>';
+    var he = L.findIndex(function (x) { return x.s === 'He'; });
+    $('f-a').value = String(he < 0 ? 0 : he); $('f-b').value = String(he < 0 ? 0 : he);
+    function draw() {
+      var a = L[+$('f-a').value], b = L[+$('f-b').value];
+      var Z = a.Z + b.Z, A = a.A + b.A, e = BYZ[Z];
+      var real = DATA.fuse.reactions.filter(function (r) {
+        var ks = []; r.lhs.forEach(function (t) { for (var i = 0; i < t.n; i++) ks.push(t.s + t.A); });
+        var want = [a.s + a.A, b.s + b.A];
+        return ks.length === 2 && ks.slice().sort().join() === want.slice().sort().join();
+      });
+      var html = '<div class="eq">' + nuc(a.A, a.Z, a.s) + '<span class="op">+</span>' + nuc(b.A, b.Z, b.s) + '<span class="op">→</span>' + (e ? nuc(A, Z, e[1]) : '?') + '</div>' +
+        '<p class="sums">Protons: ' + a.Z + ' + ' + b.Z + ' = ' + Z + ' before, ' + Z + ' after. Neutrons: ' + (a.A - a.Z) + ' + ' + (b.A - b.Z) + ' = ' + (A - Z) + ' before, ' + (A - Z) + ' after.</p>' +
+        '<p>Joined together they make ' + esc(nameOf(Z, A)) + ': ' + Z + ' protons make it ' + (e ? esc(e[2].toLowerCase()) : 'no element') + '.</p>';
+      if (real.length) html += '<p><b>In the star:</b> this pair is in the tool’s equations.</p>' + real.map(function (r) { return '<div class="eq">' + r.lhs.map(termHTML).join('<span class="op">+</span>') + '<span class="op">→</span>' + r.rhs.map(termHTML).join('<span class="op">+</span>') + '</div>'; }).join('');
+      $('f-out').innerHTML = html;
+    }
+    $('f-a').addEventListener('change', draw); $('f-b').addEventListener('change', draw);
+    draw();
+  })();
+
+  // ---- explorer: find the missing nucleus ----
+  (function () {
+    var host = ui('balance'); if (!host) return;
+    var k = 0, tries = 0;
+    host.innerHTML = '<p id="bl-label"></p><div class="eq" id="bl-eq"></div><p class="sums" id="bl-sums" aria-live="polite"></p>' +
+      '<div class="ctrl"><button type="button" id="bl-check">Check</button><button type="button" id="bl-next">Another equation</button></div><div class="readout" id="bl-out" aria-live="polite"></div>';
+    function cur() { return DATA.balance[k]; }
+    function draw() {
+      var r = cur(), b = r.blank; tries = 0;
+      $('bl-label').textContent = r.label + '. Fill in the ' + (b.hide === 'A' ? 'mass number' : b.hide === 'Z' ? 'atomic number' : 'symbol') + ' of the missing nucleus.';
+      var side = function (name) {
+        return r[name].map(function (t, i) {
+          if (b.side === name && b.index === i) {
+            var A = b.hide === 'A' ? '<input class="num" id="bl-in" inputmode="numeric" aria-label="Mass number of the missing nucleus">' : '<span>' + t.A + '</span>';
+            var Z = b.hide === 'Z' ? '<input class="num" id="bl-in" inputmode="numeric" aria-label="Atomic number of the missing nucleus">' : '<span>' + t.Z + '</span>';
+            var S = b.hide === 'symbol' ? '<input class="sym" id="bl-in" maxlength="3" aria-label="Symbol of the missing nucleus">' : '<span>' + t.s + '</span>';
+            return '<span class="slot"><span class="az">' + A + Z + '</span>' + S + '</span>';
+          }
+          return termHTML(t);
+        }).join('<span class="op">+</span>');
+      };
+      $('bl-eq').innerHTML = side('lhs') + '<span class="op">→</span>' + side('rhs');
+      $('bl-out').textContent = '';
+      $('bl-in').addEventListener('input', sumsDraw);
+      $('bl-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+      sumsDraw();
+    }
+    function guess() { var v = $('bl-in').value.trim().replace(MINUS, '-'); return /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : null; }
+    function total(terms, name, key, g) {
+      var r = cur(), b = r.blank, s = 0, known = true;
+      terms.forEach(function (t, i) {
+        var v = key === 'A' ? termA(t) : termZ(t);
+        if (b.side === name && b.index === i && b.hide === key) { if (g === null) known = false; else v = g; }
+        s += v * t.n;
+      });
+      return known ? s : null;
+    }
+    function sumsDraw() {
+      var r = cur(), g = r.blank.hide === 'symbol' ? null : guess();
+      var line = function (key, name) {
+        var l = total(r.lhs, 'lhs', key, g), rr = total(r.rhs, 'rhs', key, g);
+        return name + ': left ' + (l === null ? '?' : minus(l)) + ', right ' + (rr === null ? '?' : minus(rr)) + (l !== null && rr !== null ? (l === rr ? ' (balanced)' : ' (not balanced)') : '');
+      };
+      $('bl-sums').innerHTML = line('A', 'Mass numbers') + '<br>' + line('Z', 'Atomic numbers');
+    }
+    function check() {
+      var r = cur(), b = r.blank, t = r[b.side][b.index], input = $('bl-in');
+      var ans = b.hide === 'A' ? t.A : b.hide === 'Z' ? t.Z : t.s;
+      var raw = input.value.trim(), ok;
+      if (!raw) { $('bl-out').textContent = 'Type an answer first.'; return; }
+      if (b.hide === 'symbol') ok = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() === ans; else ok = guess() === ans;
+      if (ok) { $('bl-out').innerHTML = '<span class="ok">Right.</span>'; return; }
+      tries++;
+      if (tries >= 3) {
+        input.value = ans; sumsDraw();
+        $('bl-out').innerHTML = '<span class="no">Here is the answer:</span> ' + (b.hide === 'symbol' ? 'atomic number ' + t.Z + ' is ' + esc(BYZ[t.Z][2].toLowerCase()) + ', ' + t.s + '.' : 'the sums on both sides must be equal, so the missing number is ' + ans + '.');
+        return;
+      }
+      $('bl-out').innerHTML = '<span class="no">Not yet.</span> ' + (b.hide === 'symbol' ? (BYS[raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase()] ? 'That element has atomic number ' + BYS[raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase()][0] + '; the missing nucleus has atomic number ' + t.Z + '.' : 'That is not an element symbol.') : 'Compare the two sums underneath: they must be equal.') + ' Try again (' + tries + ' of 3 tries).';
+    }
+    $('bl-check').addEventListener('click', check);
+    $('bl-next').addEventListener('click', function () { k = (k + 1) % DATA.balance.length; draw(); $('bl-in').focus(); });
+    draw();
+  })();
+
+  // ---- explorer: decay clock ----
+  (function () {
+    var host = ui('clock'); if (!host) return;
+    var T = DATA.clock.half, steps = 80;
+    host.innerHTML = '<div class="ctrl"><label class="lbl" for="c-t">Time since the explosion</label><input type="range" id="c-t" min="0" max="' + steps + '" step="1" value="0"><output id="c-tv"></output></div>' +
+      '<div class="bar-track" aria-hidden="true"><div class="bar-fill" id="c-bar"></div></div><div class="readout" aria-live="polite" id="c-out"></div>';
+    function draw() {
+      var t = (+$('c-t').value / steps) * 8 * T, h = t / T, f = Math.pow(0.5, h);
+      var tt = sep(Number(t.toFixed(1))) + ' ' + DATA.clock.unit;
+      $('c-tv').textContent = tt;
+      $('c-t').setAttribute('aria-valuetext', tt);
+      $('c-bar').style.width = (100 * f).toFixed(1) + '%';
+      $('c-out').innerHTML = 'After ' + tt + ', which is ' + h.toFixed(2) + ' half-lives of ' + esc(DATA.clock.text) + ': (1/2)<sup>' + h.toFixed(2) + '</sup> = ' + f.toFixed(3) + ' of the nickel-56 is left, ' + (100 * f).toFixed(1) + '% of the sample.';
+    }
+    $('c-t').addEventListener('input', draw);
+    draw();
+  })();
+
+  // ---- explorer: fusion against burning ----
+  (function () {
+    var host = ui('compare'); if (!host) return;
+    var D = DATA.compare;
+    host.innerHTML = '<div class="ctrl"><label class="lbl" for="cp-g">Mass of hydrogen</label><input class="num" id="cp-g" inputmode="decimal" value="1"><span>g</span></div><div class="readout" aria-live="polite" id="cp-out"></div>';
+    function draw() {
+      var g = parseFloat($('cp-g').value.replace(',', '.'));
+      if (!(g > 0)) { $('cp-out').textContent = 'Type a mass in grams, larger than zero.'; return; }
+      var ef = g * D.fusion, eb = g * D.burn;
+      $('cp-out').innerHTML = '<p>Fusion: ' + sep(g) + ' g × ' + sci(D.fusion, 4) + ' ' + esc(D.fusionUnit) + ' = ' + sci(ef, 4) + ' kJ</p>' +
+        '<p>Burning: ' + sep(g) + ' g × ' + sci(D.burn, 4) + ' ' + esc(D.burnUnit) + ' = ' + sci(eb, 4) + ' kJ</p>' +
+        '<p>Fusion releases ' + sci(ef, 4) + ' kJ ÷ ' + sci(eb, 4) + ' kJ = ' + sci(ef / eb, 3) + ' times as much energy.</p>';
+    }
+    $('cp-g').addEventListener('input', draw);
+    draw();
+  })();
+
+  // ---- explorer: whose line is it? ----
+  (function () {
+    var host = ui('lines'); if (!host) return;
+    var lines = DATA.lines.slice().sort(function (a, b) { return a.nm - b.nm; });
+    var els = []; lines.forEach(function (l) { if (els.indexOf(l.element) < 0) els.push(l.element); });
+    var v0 = DATA.visible[0], v1 = DATA.visible[1], W = 380, H = 92, L = 10, R = 10;
+    var xs = function (nm) { return L + ((nm - v0) / (v1 - v0)) * (W - L - R); };
+    var stops = DATA.colors.map(function (c) { return '<stop offset="' + ((c[0] - v0) / (v1 - v0)) + '" stop-color="' + c[1] + '"/>'; }).join('');
+    var marks = lines.map(function (l, i) { var x = xs(l.nm); return '<line x1="' + x + '" x2="' + x + '" y1="20" y2="58" stroke="#000" stroke-width="1.6"/><text x="' + x + '" y="' + (i % 2 ? 8 : 17) + '" text-anchor="middle" font-size="10.5">' + (i + 1) + '</text>'; }).join('');
+    var ticks = [400, 500, 600, 700].map(function (nm) { return '<text x="' + xs(nm) + '" y="74" text-anchor="middle" font-size="11">' + nm + '</text>'; }).join('');
+    var desc = 'An absorption spectrum from ' + v0 + ' nm to ' + v1 + ' nm with ' + lines.length + ' dark lines, numbered from short to long wavelength.';
+    var table = '<table><thead><tr><th>Element</th><th>Laboratory wavelengths</th></tr></thead><tbody>' + els.slice().sort().map(function (e) { return '<tr><td>' + esc(BYS[e][2]) + '</td><td>' + DATA.lines.filter(function (l) { return l.element === e; }).map(function (l) { return l.nm.toFixed(1) + ' nm'; }).join(', ') + '</td></tr>'; }).join('') + '</tbody></table>';
+    host.innerHTML = '<div class="spec"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + desc + '"><defs><linearGradient id="pl-g">' + stops + '</linearGradient></defs><rect x="' + L + '" y="20" width="' + (W - L - R) + '" height="38" fill="url(#pl-g)"/>' + marks + ticks + '<text x="' + W / 2 + '" y="89" text-anchor="middle" font-size="11.5">Wavelength (nm)</text></svg></div>' +
+      '<ol class="linelist">' + lines.map(function (l, i) { return '<li><label for="pl-' + i + '">Line ' + (i + 1) + ' at ' + l.nm.toFixed(1) + ' nm</label><select id="pl-' + i + '" data-i="' + i + '"><option value="">Choose</option>' + els.map(function (e) { return '<option value="' + e + '">' + esc(BYS[e][2]) + '</option>'; }).join('') + '</select><span aria-live="polite" id="pl-f' + i + '"></span></li>'; }).join('') + '</ol>' + table;
+    each(host.querySelectorAll('select'), function (sel) {
+      sel.addEventListener('change', function () {
+        var l = lines[+sel.getAttribute('data-i')], out = $('pl-f' + sel.getAttribute('data-i'));
+        if (!sel.value) { out.textContent = ''; return; }
+        out.innerHTML = sel.value === l.element ? '<span class="ok">Right: ' + esc(BYS[l.element][2]) + '.</span>' : '<span class="no">Not ' + esc(BYS[sel.value][2]) + '.</span> Compare with the table.';
+      });
+    });
+  })();
+
+  // ---- self-check: options shuffled on every load; nothing is scored or saved ----
+  (function () {
+    var quiz = $('quiz');
+    each(quiz.querySelectorAll('li[data-q]'), function (li) {
+      var q = DATA.questions.filter(function (x) { return x.id === li.getAttribute('data-q'); })[0];
+      var opts = q.options.map(function (o, i) { return { o: o, r: Math.random() }; }).sort(function (a, b) { return a.r - b.r; }).map(function (x) { return x.o; });
+      var group = document.createElement('div');
+      group.className = 'options'; group.setAttribute('role', 'group'); group.setAttribute('aria-labelledby', 'q-' + q.id);
+      var fb = document.createElement('p'); fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+      opts.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.innerHTML = o.html; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          each(group.children, function (x) { x.removeAttribute('data-state'); x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true'); b.setAttribute('data-state', o.right ? 'right' : 'wrong');
+          fb.innerHTML = (o.right ? '<span class="ok">Right.</span> ' : '<span class="no">Not quite.</span> ') + q.why;
+        });
+        group.appendChild(b);
+      });
+      var stat = li.querySelector('.options-static');
+      li.replaceChild(group, stat);
+      li.appendChild(fb);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

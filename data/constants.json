@@ -156,6 +156,61 @@
       "unit": "m/s^2 across a 2 m object at the horizon, for 10 and 1e8 solar masses",
       "source": "Newtonian estimate 2GML/r^3, calculated",
       "status": "calculated"
+    },
+    "planck_constant": {
+      "value": 6.62607015e-34,
+      "unit": "J s",
+      "source": "SI definition (exact); added during the build",
+      "status": "to-verify"
+    },
+    "boltzmann_constant": {
+      "value": 1.380649e-23,
+      "unit": "J/K",
+      "source": "SI definition (exact); added during the build",
+      "status": "to-verify"
+    },
+    "hydrogen_molar_mass": {
+      "value": 1.00794,
+      "unit": "g/mol",
+      "source": "standard atomic weight of hydrogen as printed in general chemistry textbooks (the value tools/check.py uses); added during the build",
+      "status": "to-verify"
+    },
+    "h2_molar_mass": {
+      "value": 2.01588,
+      "unit": "g/mol",
+      "source": "calculated as 2 x hydrogen_molar_mass; added during the build",
+      "status": "to-verify"
+    },
+    "days_per_year": {
+      "value": 365.25,
+      "unit": "days per year",
+      "source": "Julian year (IAU definition); added during the build",
+      "status": "to-verify"
+    },
+    "days_per_month": {
+      "value": 30.4375,
+      "unit": "days per month",
+      "source": "one twelfth of a Julian year; added during the build",
+      "status": "to-verify"
+    },
+    "visible_range": {
+      "value": [
+        380.0,
+        750.0
+      ],
+      "unit": "nm (range)",
+      "source": "range of visible light as printed in general chemistry textbooks; added during the build",
+      "status": "to-verify"
+    },
+    "display_rgb_wavelengths": {
+      "value": [
+        610.0,
+        550.0,
+        465.0
+      ],
+      "unit": "nm (red, green, blue)",
+      "source": "rendering choice made during the build: the star's on-screen color is its blackbody brightness at these three wavelengths. Not a measurement.",
+      "status": "draft"
     }
   },
   "spectral_lines": {

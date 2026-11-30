@@ -1,0 +1,98 @@
+# Star to Black Hole (working title)
+
+A browser teaching tool for chemistry, built with three.js. A student picks a star's starting mass (1, 15 or 25 solar masses) and runs its life in stages. At each stage the student works the nuclear equations that power the star, a periodic table fills in with the elements the star makes, and the run ends with what the star leaves behind: a white dwarf, a neutron star or a black hole.
+
+The title is set in `data/config.json` and nowhere else.
+
+## The three modes
+
+| Mode | Course use | What the student does |
+|---|---|---|
+| `?mode=elements` | Introductory chemistry, periodic table chapter | Counts protons and neutrons as nuclei fuse; watches the periodic table fill in by cosmic origin; three closing questions on where the elements in us came from |
+| `?mode=nuclear` | Introductory chemistry, nuclear chemistry chapter | Completes each nuclear equation (one blank each); two half-life questions at the supernova |
+| `?mode=genchem` | General Chemistry I | Everything in Nuclear equations, plus the energy of every step in MeV and kJ/mol, the Energy tab (fusion against burning), the Light tab (Wien's law and a spectrum to match), and cards on gas pressure and the Pauli exclusion principle |
+
+Other parameters: `?star=m1|m15|m25` picks a star, `?tier=high|medium|low` picks a graphics setting and skips the check, `?review=1` turns on review marks.
+
+### Links for a course page
+
+GitHub Pages is not turned on for this repository yet. Once the owner turns it on (Settings → Pages → deploy from this branch's root), the links will be:
+
+| | Tool | Pre-lab |
+|---|---|---|
+| Elements | https://neogio73.github.io/star-to-black-hole/?mode=elements | https://neogio73.github.io/star-to-black-hole/prelab/?mode=elements |
+| Nuclear equations | https://neogio73.github.io/star-to-black-hole/?mode=nuclear | https://neogio73.github.io/star-to-black-hole/prelab/?mode=nuclear |
+| Energy and light | https://neogio73.github.io/star-to-black-hole/?mode=genchem | https://neogio73.github.io/star-to-black-hole/prelab/?mode=genchem |
+
+Without a `mode` the tool opens on a start screen with the three modes, and the pre-lab shows every section with a mode chooser at the top.
+
+### Embedding it in a course page
+
+In the course page's HTML editor, insert this (change the mode to suit the course):
+
+```html
+<iframe src="https://neogio73.github.io/star-to-black-hole/?mode=nuclear"
+        title="Star to Black Hole: a star's life in nuclear equations"
+        width="100%" height="860" style="border:0;"
+        allow="fullscreen" allowfullscreen></iframe>
+```
+
+Below 900 px wide the panel moves under the 3D view and the page scrolls, so the frame works on phones too. A link that opens in a new window gives students the most room.
+
+### What students need
+
+A phone, tablet, Chromebook or computer with a current browser. The first load is about 1.1 MB. The start screen measures the device and picks a graphics setting (High, Medium or Low); students can change it. Progress (which stars are finished in each mode) and settings stay in the browser. Nothing about the student is recorded or sent.
+
+### Extra credit
+
+Finishing all three stars in a mode gives a completion code, made with the owner's existing scheme (`src/code.js`, copied unchanged). Points, prefixes and secrets are in `data/config.json`. While `features.code_registered` is `false` the code screen says the code is not registered in the instructor's checker yet. Setting `features.completion_code` to `false` removes the code screen and every mention of points and codes, in the tool and in the pre-lab.
+
+## For the reviewer
+
+`print.html` is one long page for printing: every value, unit, source and status, and every equation with its energy, generated from the same data. `REVIEW.md` lists every value still marked `to-verify` or `draft` and everything added during the build.
+
+## Editing it
+
+Every number, equation and sentence of science text is in `data/*.json`; nothing scientific is typed into `src/`. To change a value, edit the data, then rebuild:
+
+```sh
+npm install
+npm run build              # writes app.js, prelab/index.html and print.html
+python3 tools/check.py     # must print zero failures before every commit
+python3 -m http.server     # or any static server, then open http://localhost:8000
+```
+
+| File | What it holds |
+|---|---|
+| `data/stars.json` | The three stars: stages, fuels, products, temperatures, durations, radii, endings |
+| `data/reactions.json` | The 35 nuclear equations, their energies and which part is blank |
+| `data/masses.json`, `data/constants.json` | Atomic masses, constants, spectral lines |
+| `data/elements.json`, `data/origin/` | The elements and their cosmic origin (draft, CC BY-SA 4.0) |
+| `data/text.json` | Every sentence of science text the tool shows |
+| `data/prelab.json` | The pre-lab's sections, readings, explorers and questions |
+| `data/config.json` | Title, modes, points, code settings, feature switches |
+| `src/main.js` | Start screen, graphics check, render loop, transport, labels and scale bar |
+| `src/engine.js` | The three graphics tiers, in one table |
+| `src/scene.js` | Star field, star surface, cutaway, glow, ending shells, remnants, light bending |
+| `src/director.js` | The beats of a run and what the 3D view shows at each moment |
+| `src/panel.js`, `src/equations.js` | The panel, the equation cards, feedback and worked answers |
+| `src/periodic.js`, `src/timeline.js`, `src/plots.js` | Periodic table, timeline, light curve and other plots |
+| `src/genchem.js`, `src/codescreen.js`, `src/code.js` | Energy and Light tabs, the completion code |
+| `src/audio.js` | Sound, made in the browser with the Web Audio API |
+| `tools/build-prelab.mjs`, `prelab/template.html` | The pre-lab page |
+| `tools/build-print.mjs` | The print page |
+| `tools/check.py` | Checks the science data and the rules of the build (Python standard library only) |
+
+### Tests
+
+With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright:
+
+- `node test/keyboard.mjs` runs every star in every mode with key presses only (`--wrong` answers some wrong three times).
+- `node test/code.mjs` checks the completion code against `certCode()`.
+- `node test/prelab.mjs` checks the pre-lab in each mode on a desktop and a phone, and without JavaScript.
+
+## Credits and licenses
+
+- Code: MIT License (`LICENSE`). Text and data: CC BY 4.0 (`LICENSE-CONTENT`), except `data/origin/`, which is CC BY-SA 4.0 and adapted from Jennifer Johnson's chart “Origin of the Elements in the Solar System” (see `data/origin/CREDITS.md`).
+- Built with [three.js](https://threejs.org) and [KaTeX](https://katex.org) (MIT licenses) and the Barlow Semi Condensed and IBM Plex Mono fonts (SIL Open Font License). The license texts are in `licenses/`.
+- The data sources are named in the `source` field of every value, in the About box and on the print page.

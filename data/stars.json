@@ -1,6 +1,7 @@
 {
   "_about": {
-    "what": "The three stars of the first build. Every duration and temperature carries its own source and status."
+    "what": "The three stars of the first build. Every duration and temperature carries its own source and status.",
+    "added": "radius and surface_temperature of each stage were added during the first build (status to-verify); see REVIEW.md."
   },
   "stars": [
     {
@@ -33,6 +34,18 @@
             "unit": "years",
             "source": "textbook figure for a star like the Sun, unchecked",
             "status": "to-verify"
+          },
+          "radius": {
+            "value": 1.0,
+            "unit": "solar radii",
+            "source": "IAU 2015 nominal solar values (Resolution B3): 1 solar radius, effective temperature 5772 K",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 5772.0,
+            "unit": "K",
+            "source": "IAU 2015 nominal solar values (Resolution B3): 1 solar radius, effective temperature 5772 K",
+            "status": "to-verify"
           }
         },
         {
@@ -60,7 +73,19 @@
             "source": "textbook figure for a star like the Sun, unchecked",
             "status": "to-verify"
           },
-          "note": "The star never gets hot enough to burn carbon."
+          "note": "The star never gets hot enough to burn carbon.",
+          "radius": {
+            "value": 10.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 4700.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          }
         }
       ],
       "ending": {
@@ -109,6 +134,18 @@
             "unit": "years",
             "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
             "status": "to-verify"
+          },
+          "radius": {
+            "value": 6.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 30000.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -134,6 +171,18 @@
             "value": 2000000.0,
             "unit": "years",
             "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "radius": {
+            "value": 500.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 4000.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
             "status": "to-verify"
           }
         },
@@ -161,6 +210,18 @@
             "unit": "years",
             "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
             "status": "to-verify"
+          },
+          "radius": {
+            "value": 800.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3600.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -184,6 +245,18 @@
             "value": 0.7,
             "unit": "years",
             "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "radius": {
+            "value": 800.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3600.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
             "status": "to-verify"
           }
         },
@@ -210,6 +283,18 @@
             "value": 2.6,
             "unit": "years",
             "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "radius": {
+            "value": 800.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3600.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
             "status": "to-verify"
           }
         },
@@ -244,6 +329,18 @@
             "value": 18.0,
             "unit": "days",
             "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "radius": {
+            "value": 800.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3600.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
             "status": "to-verify"
           }
         }
@@ -294,6 +391,18 @@
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
             "status": "sourced"
+          },
+          "radius": {
+            "value": 8.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 37000.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -320,6 +429,18 @@
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
             "status": "sourced"
+          },
+          "radius": {
+            "value": 800.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3800.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -346,6 +467,18 @@
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
             "status": "sourced"
+          },
+          "radius": {
+            "value": 1100.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3500.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -370,6 +503,18 @@
             "unit": "years",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
             "status": "sourced"
+          },
+          "radius": {
+            "value": 1100.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3500.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -396,6 +541,18 @@
             "unit": "months",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
             "status": "sourced"
+          },
+          "radius": {
+            "value": 1100.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3500.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         },
         {
@@ -430,6 +587,18 @@
             "unit": "days",
             "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
             "status": "sourced"
+          },
+          "radius": {
+            "value": 1100.0,
+            "unit": "solar radii",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 3500.0,
+            "unit": "K",
+            "source": "typical value added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
           }
         }
       ],
