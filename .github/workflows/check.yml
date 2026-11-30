@@ -27,9 +27,9 @@ jobs:
       - run: npm run build
       - name: The committed built files match the source
         run: |
-          if ! git diff --quiet -- app.js prelab/index.html print.html sw.js; then
+          if ! git diff --quiet -- app.js prelab/index.html print.html sw.js worksheet; then
             echo "::error::app.js, prelab/index.html or print.html is out of date. Run npm run build and commit the result."
-            git diff --stat -- app.js prelab/index.html print.html sw.js
+            git diff --stat -- app.js prelab/index.html print.html sw.js worksheet
             exit 1
           fi
 

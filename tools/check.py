@@ -190,6 +190,23 @@ ok(len(prefixes) == 3, "the three modes must have different code prefixes")
 ok(not prefixes & {"DA", "LM", "RR", "SL", "TR"}, "a code prefix repeats one used by an earlier game")
 ok(bool(config.get("title")), "config has no title")
 
+# 11: worksheets
+ws = load("worksheet.json")
+star_ids = {s_["id"] for s_ in stars}
+ok(ws.get("_about", {}).get("status") in ("draft", "to-verify", "sourced"), "worksheet.json has no status")
+for sid in ws["equations"]["stars"]:
+    ok(sid in star_ids, "worksheet: unknown star %s" % sid)
+for rid in ws["energy"]["reactions"]:
+    ok(rid in by_id, "worksheet: unknown reaction %s" % rid)
+    if rid in by_id:
+        ok(all("p" not in t or t["p"] == "gamma" for t in by_id[rid]["lhs"] + by_id[rid]["rhs"]), "worksheet: energy reaction %s has a lepton; its atomic-mass sum needs electron bookkeeping" % rid)
+        for t in by_id[rid]["lhs"] + by_id[rid]["rhs"]:
+            if "s" in t:
+                ok("%s-%d" % (t["s"], t["A"]) in masses, "worksheet: no atomic mass for %s-%d" % (t["s"], t["A"]))
+for c in ws["energy"]["constants"]:
+    ok(c in constants, "worksheet: unknown constant %s" % c)
+ok(set(ws["equations"]["missing"]) == {"A", "Z", "symbol"}, "worksheet: a label for each kind of blank")
+
 # 8: no film or franchise words
 def scan(path):
     try:

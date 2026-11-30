@@ -105,6 +105,8 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 - `tools/build-prelab.mjs`: the text descriptions (`aria-label`) of the seven pre-lab diagrams.
 - `index.html`: the start screen, the Graphics and About dialogs, and the privacy note.
 - `src/codescreen.js`: the code screen.
+- `data/worksheet.json`: the worksheets' headings, instructions and the choice of what they cover (the equations of the 1 and 15 solar mass runs; three reactions for the energy part). The questions and answers themselves are the tool's own (`src/questions.js`).
+- `index.html`: the “Without a connection” note in the About box.
 
 ## 4. Open questions for the reviewer
 

@@ -6,6 +6,7 @@ import {
   elementName, plain, sciHTML, valueHTML, minus,
 } from './data.js';
 import { formula } from './formulas.js';
+import { blankQuestion } from './questions.js';
 
 export const MAX_TRIES = 3;
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -205,12 +206,8 @@ function countingBody(r, wrap, st, onChange, note) {
     return `${list.join(' + ')} = ${total}`;
   };
   const before = pCount(r.lhs);
-  const freeNeutron = target.s === 'n';
-  const ask = freeNeutron ? 'free' : b.hide === 'A' ? 'neutrons' : 'protons';
-  const nuclide = termName(target);
-  const answer = ask === 'neutrons' ? target.A - target.Z : target.Z;
+  const { ask, nuclide, answer, prompt: q } = blankQuestion(r.id, 'elements');
   const id = `count-${r.id}`;
-  const q = freeNeutron ? T.elements.question_free_neutron : fill(T.elements['question_' + ask], { nuclide });
   wrap.innerHTML = `<p class="words">${cap(sideWords(r.lhs, 'lhs'))} make ${sideWords(r.rhs, 'rhs')}.</p>
     <div class="counts"><div class="count-head">${T.elements.before}</div>
       <div class="count-row"><span class="lbl">Protons</span><span>${line(before, 'z')} protons</span></div>

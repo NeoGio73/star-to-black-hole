@@ -5,7 +5,8 @@
   "type": "module",
   "description": "A browser teaching tool: run a star's life in stages, work its nuclear equations and watch a periodic table fill in.",
   "scripts": {
-    "build": "node tools/build-app.mjs && node tools/build-prelab.mjs && node tools/build-print.mjs && node tools/build-sw.mjs"
+    "build": "node tools/build-app.mjs && node tools/build-prelab.mjs && node tools/build-print.mjs && node tools/build-worksheet.mjs && node tools/build-sw.mjs",
+    "key": "node tools/build-worksheet.mjs --key"
   },
   "dependencies": {
     "three": "0.186.1"

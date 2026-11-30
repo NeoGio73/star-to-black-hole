@@ -1,0 +1,57 @@
+{
+  "_about": {
+    "status": "draft",
+    "source": "Written during the build; the owner has not read it yet. The questions themselves, their numbers and their answers come from the other data files, exactly as the tool asks them.",
+    "note": "tools/build-worksheet.mjs writes worksheet/<mode>.html from this file; npm run key writes the answer key to answer-key/, which is not committed."
+  },
+  "title": "Worksheet",
+  "key_title": "Answer key",
+  "key_warning": "For the instructor. Not for students: keep it out of course pages and shared folders.",
+  "name_line": "Name",
+  "date_line": "Date",
+  "intro": "Open the tool in {mode} mode and run each of the three stars. Write your answers here as you go. The tool checks each answer, and after three tries it shows the worked answer.",
+  "link_text": "The tool",
+  "stages": {
+    "title": "The stages of each star",
+    "text": "From the Star tab: for each stage, the core temperature and how long the stage lasts. At the end, what the star leaves behind.",
+    "col_stage": "Stage",
+    "col_burns": "Fuel → products",
+    "col_temp": "Core temperature",
+    "col_time": "Time in this stage",
+    "left_behind": "Left behind"
+  },
+  "equations": {
+    "title": "The nuclear equations",
+    "text_elements": "For each step, answer the question about the new nucleus.",
+    "text_nuclear": "Fill in the missing part of each equation.",
+    "text_genchem": "Fill in the missing part of each equation.",
+    "stars": ["m1", "m15"],
+    "note": "The 25 solar mass star burns the same fuels by the same steps as the 15 solar mass star, so its equations are not repeated.",
+    "missing": { "A": "Mass number", "Z": "Atomic number", "symbol": "Symbol" }
+  },
+  "origin": {
+    "title": "Where the elements in you came from",
+    "text": "At the end of a run, from the origin coloring of the periodic table. Name the main source; the tool accepts any source listed for the element.",
+    "main_source": "Main source"
+  },
+  "halflife": {
+    "title": "Half-life",
+    "text": "At the supernova. Circle one answer."
+  },
+  "energy": {
+    "title": "Energy from mass",
+    "text": "Use the atomic masses below to find the energy each step releases, in MeV and in kJ/mol. The equation card in the tool shows the method.",
+    "reactions": ["he2", "c1", "o1"],
+    "masses_head": "Atomic masses",
+    "constants": { "u_to_MeV": "1 u is", "MeV_to_J": "1 MeV is", "avogadro": "Avogadro constant" },
+    "col_q": "Energy released (MeV)",
+    "col_kj": "Energy released (kJ/mol)"
+  },
+  "light": {
+    "title": "The color of each star",
+    "text": "From the Light tab: use Wien's law to find the wavelength at which each star shines brightest while it burns hydrogen.",
+    "col_star": "Star",
+    "col_temp": "Surface temperature",
+    "col_peak": "Peak wavelength"
+  }
+}

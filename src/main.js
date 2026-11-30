@@ -10,6 +10,7 @@ import { createSound } from './audio.js';
 import { createCode } from './codescreen.js';
 import { createGenchem } from './genchem.js';
 import { createPerf } from './perf.js';
+import { blankQuestion } from './questions.js';
 import {
   STARS, C, T, CONFIG, ORIGIN, MASSES, REACTIONS, BY_SYMBOL, fill, cap, esc, valueText, valueByRef, plain, nice, elementName, colorWord, setReview,
   UNVERIFIED, review, unitText,
@@ -692,11 +693,9 @@ function buildAbout() {
 
 /** The answer to an item, for the automated tests. */
 function answerOf(item) {
-  const r = REACTIONS[item.id];
-  if (!r || !r.blank) return null;
-  const t = r[r.blank.side][r.blank.index];
-  if (mode === 'elements') return t.s === 'n' ? 0 : r.blank.hide === 'A' ? t.A - t.Z : t.Z;
-  return r.blank.hide === 'A' ? t.A : r.blank.hide === 'Z' ? t.Z : t.s;
+  if (!REACTIONS[item.id]) return null;
+  const q = blankQuestion(item.id, mode);
+  return q ? q.answer : null;
 }
 
 // automated tests and debugging

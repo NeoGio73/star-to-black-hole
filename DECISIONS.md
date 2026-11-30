@@ -102,11 +102,16 @@ Your answer:
 
 ---
 
-## 7. The answer key for the worksheets (item 7)
+## 7. The answer key, and the print page
 
-**Plan.** The student worksheets are published with the site. The answer key is generated from the same data but kept out of the repository, which is public, so students cannot find it. I send it to you as a file, and `npm run key` regenerates it.
+**Now.** Three worksheets are published with the site (`worksheet/elements.html`, `nuclear.html`, `genchem.html`, linked from the About box): each star's stages, every equation of the 1 and 15 solar mass runs, and the closing questions of the mode (plus energy from mass and Wien's law in General Chemistry I). The answer key is made from the same questions by `npm run key` into `answer-key/`, which git ignores, so it is not in the public repository or on the site. I sent you the three keys as files.
 
-**Option:** publish it too. Anyone could then read it.
+**But:** `print.html`, the reviewer's page, is public and linked from the About box, and it shows every equation complete. A student who finds it has most of the nuclear-equation answers. (The tool's own code also contains every answer, as any web page that checks answers must; that takes more effort to read.)
+
+**Options**
+- **A. Keep `print.html` public** but drop its link from the About box (recommended until the review is done). It stays reachable for you and the reviewer by its address.
+- **B. Keep it as it is.** The tool already shows the worked answer after three tries, so the equations are not secret in the tool either.
+- **C. Take it off the site** and keep it in the repository for the reviewer only (it would no longer open from the published address).
 
 Your answer:
 

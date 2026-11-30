@@ -32,6 +32,12 @@ GitHub Pages publishes the `main` branch (Settings → Pages → deploy from `ma
 
 Without a `mode` the tool opens on a start screen with the three modes, and the pre-lab shows every section with a mode chooser at the top.
 
+### Worksheets and the answer key
+
+Three printable worksheets, one per mode, are published with the tool: https://neogio73.github.io/star-to-black-hole/worksheet/elements.html, `.../worksheet/nuclear.html` and `.../worksheet/genchem.html` (also linked from the About box). Each has the stages of every star, every equation of the 1 and 15 solar mass runs asked as the tool asks it, and the mode's closing questions; General Chemistry I adds energy from atomic masses and Wien's law. They are made from the same data and questions as the tool, so they change when the data does.
+
+The answer key is not published. `npm run key` writes it to `answer-key/` (ignored by git, so it never reaches the public repository): open a file there and print it.
+
 ### Embedding it in a course page
 
 In the course page's HTML editor, insert this (change the mode to suit the course):
@@ -63,7 +69,7 @@ Every number, equation and sentence of science text is in `data/*.json`; nothing
 
 ```sh
 npm install
-npm run build              # writes app.js, prelab/index.html and print.html
+npm run build              # writes app.js, prelab/index.html, print.html, worksheet/ and sw.js
 python3 tools/check.py     # must print zero failures before every commit
 python3 -m http.server     # or any static server, then open http://localhost:8000
 ```
@@ -89,6 +95,7 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `tools/build-app.mjs`, `src/formulas.js` | Builds `app.js`; turns the formulas into HTML with KaTeX at build time |
 | `tools/build-prelab.mjs`, `prelab/template.html` | The pre-lab page |
 | `tools/build-print.mjs` | The print page |
+| `tools/build-worksheet.mjs`, `data/worksheet.json`, `src/questions.js` | The worksheets (`npm run build`) and the answer key (`npm run key`), from the questions the tool asks |
 | `tools/build-sw.mjs` | Writes `sw.js`, which keeps the site's files for use without a connection |
 | `tools/check.py` | Checks the science data and the rules of the build (Python standard library only) |
 
@@ -101,13 +108,13 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/prelab.mjs` checks the pre-lab in each mode on a desktop and a phone, and without JavaScript.
 - `node test/tiers.mjs` checks the graphics check, each tier chosen by hand and reduced motion; `node test/nowebgl.mjs` checks the message without WebGL.
 - `node test/paths.mjs` covers the pause turned off, switching stars, resizing, a hidden tab, sound, review marks and the view controls.
-- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 130 views; it needs `npm install --no-save axe-core`.
+- `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 136 views, the worksheets included; it needs `npm install --no-save axe-core`.
 - `node test/perf.mjs` checks the device check (`?perf=1`).
 - `node test/offline.mjs` opens the tool, the pre-lab and the print page with the network off after one visit online.
 - `node test/screenreader.mjs` checks what a screen reader hears: how often the live regions speak, card titles, the blank, the balance sums and the clock plot.
 - `node test/tiercost.mjs` times the same views in each graphics tier, to compare their cost.
 
-GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html`, `print.html` or `sw.js` is out of date, so always commit the result of `npm run build`.
+GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html`, `print.html`, `sw.js` or a worksheet is out of date, so always commit the result of `npm run build`.
 
 ## Credits and licenses
 

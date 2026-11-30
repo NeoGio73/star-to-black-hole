@@ -9,6 +9,7 @@ import { createPeriodic, ORIGIN_STYLE } from './periodic.js';
 import { lightCurve, clockPlot, energyChart } from './plots.js';
 import { horizonKm } from './director.js';
 import { formula } from './formulas.js';
+import { halflifeQuestion, originQuestion } from './questions.js';
 
 const $ = (id) => document.getElementById(id);
 const names = (syms) => syms.map((s) => elementName(s));
@@ -169,31 +170,17 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
   }
 
   function halflifeBody(item, st, changed) {
-    const q = T.halflife.questions.find((x) => x.id === item.id);
-    const hl = C[q.half_life];
-    const n = q.half_lives;
-    const time = { value: +(hl.value * n).toFixed(6), unit: hl.unit, source: `${n} × ${q.half_life}`, status: hl.status };
-    const ctx = { half_life: hl, time: valueText(time), n };
-    let options, answer;
-    if (q.ask === 'fraction') {
-      options = [1, 2, 3, 4].map((k) => ({ html: `1/${2 ** k} of the sample`, right: k === n }));
-      answer = `1/${2 ** n} of the sample`;
-    } else {
-      options = [1, 2, 3, 8].map((k) => ({ html: valueText({ value: +(hl.value * k).toFixed(6), unit: hl.unit }), right: k === n }));
-      answer = valueText(time);
-    }
-    const why = fill(q.why, { ...ctx, answer });
-    const body = choiceBody({ prompt: fill(q.text, ctx), options, why, wrong: 'Not quite.' }, st, changed);
+    const q = halflifeQuestion(item.id);
+    const options = q.options.map((o) => ({ html: esc(o.text), right: o.right }));
+    const body = choiceBody({ prompt: esc(q.prompt), options, why: q.why, wrong: 'Not quite.' }, st, changed);
     body.insertAdjacentHTML('afterbegin', `<div class="formula">${formula('halflife')}</div>`);
     return body;
   }
   function originBody(item, st, changed) {
-    const q = T.origin_prompts.questions.find((x) => x.id === item.id);
-    const e = BY_SYMBOL[q.element], o = ORIGIN_BY_Z[e.Z];
-    const sources = o.sources.map((c) => ORIGIN.categories[c]);
-    const options = Object.entries(ORIGIN.categories).filter(([k]) => k !== 'none').map(([k, name]) => ({ html: `<i class="sw" data-origin="${k}" aria-hidden="true"></i><b>${ORIGIN_STYLE[k].letter}</b> ${esc(name)}`, right: o.sources.includes(k) }));
+    const q = originQuestion(item.id);
+    const options = q.options.map((o) => ({ html: `<i class="sw" data-origin="${o.key}" aria-hidden="true"></i><b>${ORIGIN_STYLE[o.key].letter}</b> ${esc(o.name)}`, right: o.right }));
     const draft = UNVERIFIED.has(ORIGIN._about.status) ? ' <span class="badge draft">Draft data</span>' : '';
-    const body = choiceBody({ prompt: esc(q.text) + draft, options, why: fill(T.origin_prompts.right, { name: e.name.toLowerCase(), sources: sources.join('; ') }), wrong: fill(T.origin_prompts.wrong, { name: e.name.toLowerCase() }) }, st, changed);
+    const body = choiceBody({ prompt: esc(q.prompt) + draft, options, why: q.right, wrong: q.wrong }, st, changed);
     return body;
   }
 

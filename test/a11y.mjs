@@ -1,5 +1,5 @@
 // An automated accessibility audit with axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) of the tool in
-// every mode and every panel, its dialogs, the pre-lab in every mode and the print page, on a desktop and a
+// every mode and every panel, its dialogs, the pre-lab in every mode, the print page and the worksheets, on a desktop and a
 // phone. Needs axe-core (npm install --no-save axe-core) and a static server on port 8123.
 //   node test/a11y.mjs [--verbose]
 import { createRequire } from 'module';
@@ -85,6 +85,10 @@ for (const [w, h, dev] of [[1366, 860, 'desktop'], [390, 844, 'phone']]) {
   }
   await page.goto(`${BASE}print.html`);
   await audit(page, `${dev} print page`);
+  for (const m of ['elements', 'nuclear', 'genchem']) {
+    await page.goto(`${BASE}worksheet/${m}.html`);
+    await audit(page, `${dev} worksheet ${m}`);
+  }
   await ctx.close();
 }
 await browser.close();

@@ -5,10 +5,10 @@ import { createHash } from 'crypto';
 import { ROOT } from './lib.mjs';
 
 const html = readFileSync(`${ROOT}/index.html`, 'utf8');
-// the tool's page, everything it links to or preloads, the pre-lab and the print page
+// the tool's page, everything it links to or preloads, the pre-lab, the print page and the worksheets
 const linked = [...html.matchAll(/<link[^>]+href="([^"]+)"/g), ...html.matchAll(/<script[^>]+src="([^"]+)"/g)]
   .map((m) => m[1]).filter((u) => !/^(data:|https?:|#)/.test(u));
-const FILES = ['index.html', ...new Set(linked), 'prelab/index.html', 'print.html'];
+const FILES = ['index.html', ...new Set(linked), 'prelab/index.html', 'print.html', ...['elements', 'nuclear', 'genchem'].map((m) => `worksheet/${m}.html`)];
 
 const hash = createHash('sha256');
 for (const f of FILES) { hash.update(f); hash.update(readFileSync(`${ROOT}/${f}`)); }
