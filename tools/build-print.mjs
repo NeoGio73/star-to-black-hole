@@ -28,7 +28,7 @@ const H = (s) => `<h2>${s}</h2>`;
 const MODE_NAMES = Object.fromEntries(Object.entries(config.modes).map(([k, m]) => [k, m.label]));
 
 // ---- stars --------------------------------------------------------------------------------------
-const valRow = (what, v) => `<tr><td>${esc(what)}</td><td class="num">${esc(raw(v.value))}</td><td>${esc(v.unit || '')}</td><td class="src">${esc(v.source || '')}</td><td>${status(v.status)}</td>${note}</tr>`;
+const valRow = (what, v) => `<tr><td>${esc(what)}</td><td class="num">${esc(raw(v.value))}</td><td>${esc(v.unit || '')}</td><td class="src">${esc(v.source || '')}${v.note ? `<br><i>${esc(v.note)}</i>` : ''}</td><td>${status(v.status)}</td>${note}</tr>`;
 const starHTML = STARS.map((s) => {
   const rows = [];
   s.stages.forEach((st, i) => {

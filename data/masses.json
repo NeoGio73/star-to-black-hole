@@ -3,7 +3,8 @@
     "what": "Atomic masses in unified atomic mass units (u). Atomic, not nuclear: electrons are included.",
     "source": "periodictable Python package v2.1.0 (NIST isotope mass data)",
     "status": "sourced",
-    "u_to_MeV": 931.49410242
+    "u_to_MeV": 931.49410372,
+    "u_to_MeV_note": "CODATA 2022 (NIST), checked 2026-11-30; was 931.49410242 (CODATA 2018)."
   },
   "H-1": {
     "symbol": "H",
