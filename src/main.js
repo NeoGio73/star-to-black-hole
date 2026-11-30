@@ -515,20 +515,8 @@ function overlays(o, w, h) {
     }
   }
   drawLeaders(leaders);
-  // the whole star, the cut one and the Sun: a label under each star, one above the Sun
+  // the Sun's label, above it
   const L = o.layout;
-  const below = (key, text, center, r) => {
-    const p = view.project(center, w, h);
-    if (!p) return;
-    const t = tag(key, text);
-    if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; }
-    t._fixed = { x: Math.max(6, Math.min(w - t._w - 6, p.x - t._w / 2)), y: Math.min(h - t._h - 60, p.y + r + 10) };
-  };
-  if (run && L && L.twin !== null && L.pairT > 0.6 && o.starVisible) {
-    const r = (o.starRadius / o.kmPerUnit) * ppu;
-    below('twin', T.view.whole_label, view.twinCenter(v3), r);
-    below('cut', T.view.cut_label, view.starCenter(v3), r);
-  }
   let marker = false;
   if (run && L && L.sun !== null && o.starVisible) {
     const p = view.project(view.sunCenter(v3), w, h);
@@ -606,57 +594,46 @@ function descText(o) {
     if (o.cut > 0.5) d += ' ' + fill(T.view.cutaway, { layers: o.layers.map((l) => (l.role === 'envelope' ? (l.fuel === 'He' ? T.view.layer_envelope_he : T.view.layer_envelope) : l.role === 'iron' ? T.view.layer_iron : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: elementName(l.fuel) }))).join('; ') });
     if (b.kind === 'collapse') d += ' ' + T.view.collapse;
     if (o.layout && b.kind === 'stage') {
-      if (o.layout.pairOn) d += ' ' + T.view.pair;
       if (o.layout.sunOn) d += ' ' + (st.radius.value < 1 ? T.view.sun_bigger : fill(o.layout.sunDraw ? T.view.sun : T.view.sun_tiny, { ratio: plain(st.radius.value) }));
     }
   } else d = fill(T.view[o.view] || T.view.summary, { ...endCtx(), remnant: s.ending.remnant });
   return `${d}${zoom} Scale bar: ${lastScaleLabel}.`;
 }
 
-// ---- the whole star beside the cut-open one, and the Sun at the same scale ----
-// On a wide view with the cutaway on, a stage shows the whole star on the left and the same star cut open on
-// the right, both drawn smaller so the layer labels still fit (the scale bar follows). The Sun is drawn to
-// the left at the same scale, unless the star is about its size; when it would be under a few pixels, a ring
-// marks where it would be. Everything here is placement: the sizes come from the data.
-let pairT = 0;
+// ---- the Sun beside the star, at the same scale ----
+// During a stage the Sun is drawn to the left of the star at the same scale, unless the star is about its size.
+// The two are centred together, leaving room on the right for the layer labels while the cutaway is on; the star
+// is drawn smaller only if they would not fit (the scale bar follows). When the Sun would be under a few pixels, a ring marks where it
+// would be. Everything here is placement: the sizes come from the data.
 const SUN_RGB = starRGB(C.sun_surface_temperature.value);
+let room = 0;                                         // eased, so turning the cutaway on or off slides the star
 function layout(o, dt) {
   const b = director.current;
-  if (b.kind !== 'stage' || !o.starVisible) { pairT = 0; return; }
+  if (b.kind !== 'stage' || !o.starVisible) return;
   const w = viewport.clientWidth, h = viewport.clientHeight;
-  const pairOn = o.cut > 0.5 && w >= 600 && w / h >= 1.1;
-  const goal = pairOn ? 1 : 0;
-  pairT = reduceMotion.matches ? goal : pairT + (goal - pairT) * Math.min(1, dt * 5);
-  if (Math.abs(pairT - goal) < 0.003) pairT = goal;
+  const goal = o.cut > 0.5 && w >= 520 ? 190 : 0;
+  room = reduceMotion.matches ? goal : room + (goal - room) * Math.min(1, dt * 5);
+  if (Math.abs(room - goal) < 0.5) room = goal;
   const ppu = view.pixelsPerUnit(h);
   const Rpx = (o.starRadius / o.kmPerUnit) * ppu;       // the star's radius on screen, as the director frames it
   const ratio = o.starRadius / C.solar_radius.value;    // the star's radius in solar radii
   const sunOn = ratio >= 2 || ratio < 0.9;          // not when the star is about the Sun's own size
-  const gap = 18, MARK = 14;
-  // one star, centred: smaller only if the Sun would not fit to its left
-  const f1 = sunOn ? Math.min(1, (w / 2 - 10 - gap) / (Rpx * (1 + 2 / ratio))) : 1;
-  const sun1 = -(Rpx * f1 + gap + Math.max(MARK, (2 * Rpx * f1) / ratio) / 2);
-  // two stars side by side, the cut one on the right with room for its labels
-  const SEP = 1.2;                                     // centre to centre, in star diameters
-  const A = w - (w >= 520 ? 200 : 0) - 48;
-  let D = sunOn ? (A - gap) / (1 + SEP + 1 / ratio) : A / (1 + SEP);
-  if (sunOn && D / ratio < MARK) D = (A - gap - MARK) / (1 + SEP);
-  D = Math.min(D, 2 * Rpx);
-  const sunD = sunOn ? Math.max(MARK, D / ratio) : 0;
-  const total = (sunOn ? sunD + gap : 0) + (1 + SEP) * D;
-  const left = 28 + (A - total) / 2;
-  const twinX = left + (sunOn ? sunD + gap : 0) + D / 2;
+  const gap = 18, MARK = 14, EDGE = 24;
+  const avail = w - 2 * EDGE - room;                // the room left of the layer labels
+  const fit = avail * 0.94;                         // a little to spare: a sphere off centre looks wider
+  let f = sunOn ? (fit - gap) / (2 * Rpx * (1 + 1 / ratio)) : fit / (2 * Rpx);
+  if (sunOn && (2 * Rpx * f) / ratio < MARK) f = (fit - gap - MARK) / (2 * Rpx);
+  f = Math.max(0.05, Math.min(1, f));
+  const sunD = sunOn ? Math.max(MARK, (2 * Rpx * f) / ratio) : 0;
+  const total = 2 * Rpx * f + (sunOn ? gap + sunD : 0);
+  const left = EDGE + (avail - total) / 2;
   const u = (x) => (x - w / 2) / ppu;
-  const fP = D / (2 * Rpx);
-  const lerpT = (a, c) => a + (c - a) * pairT;
-  const f = lerpT(f1, fP);
   o.kmPerUnit /= f;
   const sunR = C.solar_radius.value / o.kmPerUnit;
   o.layout = {
-    main: lerpT(0, u(twinX + SEP * D)),
-    twin: pairT > 0.01 ? lerpT(0, u(twinX)) : null,
-    sun: sunOn ? lerpT(sun1 / ppu, u(left + sunD / 2)) : null,
-    sunR, sunDraw: 2 * sunR * ppu >= 3, sunRgb: SUN_RGB, pairOn, sunOn, pairT,
+    main: u(left + (sunOn ? sunD + gap : 0) + Rpx * f),
+    sun: sunOn ? u(left + sunD / 2) : null,
+    sunR, sunDraw: 2 * sunR * ppu >= 3, sunRgb: SUN_RGB, sunOn,
   };
 }
 
