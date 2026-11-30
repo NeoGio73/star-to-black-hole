@@ -133,9 +133,11 @@ function buildStart() {
     return `<div class="mode-card${mode === m ? ' chosen' : ''}">
       <button type="button" class="btn mode-btn${!mode || mode === m ? ' primary' : ''}" data-mode="${m}" disabled><span class="mode-name">${esc(M.label)}</span><span class="mode-for">${esc(M.for)}</span></button>
       <p class="small muted">${done} of ${STARS.length} stars finished${pts} · <a href="prelab/?mode=${m}">Pre-lab for this mode</a></p>
+      ${code.enabled && code.allDone(m) ? `<button type="button" class="btn small-btn" data-code="${m}">Get your completion code</button>` : ''}
     </div>`;
   }).join('');
   modesHost.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => startRun(b.dataset.mode, starId)));
+  modesHost.querySelectorAll('[data-code]').forEach((b) => b.addEventListener('click', () => code.open(b.dataset.code)));
   const starHost = $('start-stars');
   starHost.innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="${s.id === starId}">${esc(s.label)} <small>${esc(s.like)}</small></button>`).join('');
   starHost.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {

@@ -141,7 +141,7 @@ export function createPanel({ mode, onGoto, onChange }) {
       if (item.id === 'neutronstar') wrap.insertAdjacentHTML('beforeend', `<p class="live">Mass: ${valueHTML(star.ending.remnant_mass)}. Radius: about ${valueHTML(C.neutron_star_radius)}.</p>`);
       if (item.id === 'clock') { wrap.insertAdjacentHTML('beforeend', `<div class="formula">${tex(T.formulas.clock)}</div>`); const h = document.createElement('div'); h.className = 'chart plot'; clockPlot(h); wrap.appendChild(h); }
     }
-    if (!st.done) { st.done = true; setTimeout(changed, 0); }
+    if (!st.done || item.id === 'summary') { st.done = true; setTimeout(changed, 0); }
     return wrap;
   }
   function horizonHTML() {
