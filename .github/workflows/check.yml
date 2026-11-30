@@ -27,9 +27,9 @@ jobs:
       - run: npm run build
       - name: The committed built files match the source
         run: |
-          if ! git diff --quiet -- app.js prelab/index.html print.html; then
+          if ! git diff --quiet -- app.js prelab/index.html print.html sw.js worksheet; then
             echo "::error::app.js, prelab/index.html or print.html is out of date. Run npm run build and commit the result."
-            git diff --stat -- app.js prelab/index.html print.html
+            git diff --stat -- app.js prelab/index.html print.html sw.js worksheet
             exit 1
           fi
 
@@ -59,6 +59,12 @@ jobs:
         run: node test/tiers.mjs
       - name: No WebGL
         run: node test/nowebgl.mjs
+      - name: Device check (?perf=1)
+        run: node test/perf.mjs
+      - name: Without a connection
+        run: node test/offline.mjs
+      - name: What a screen reader hears
+        run: node test/screenreader.mjs
       - name: Accessibility audit (axe-core, WCAG 2.2 A and AA)
         run: node test/a11y.mjs
       - name: Pause off, switching stars, resizing, sound, review marks

@@ -1,7 +1,8 @@
 {
   "_about": {
-    "what": "The three stars of the first build. Every duration and temperature carries its own source and status.",
-    "added": "radius and surface_temperature of each stage were added during the first build (status to-verify); see REVIEW.md."
+    "what": "The stars of the tool. Every duration and temperature carries its own source and status. The first build had three stars (1, 15 and 25 solar masses); the 5 solar mass star was added later and is optional: the completion code does not need it.",
+    "added": "radius and surface_temperature of each stage were added during the first build (status to-verify); see REVIEW.md.",
+    "optional": "A star with \"optional\": true can be run like any other but is not needed for the completion code. Remove the flag to make it required."
   },
   "stars": [
     {
@@ -95,6 +96,113 @@
           "value": 0.6,
           "unit": "solar masses",
           "source": "typical textbook figure, unchecked",
+          "status": "to-verify"
+        },
+        "status": "sourced",
+        "source": "NASA, The Lives, Times, and Deaths of Stars (stars of 8 solar masses or less leave a white dwarf)"
+      }
+    },
+    {
+      "id": "m5",
+      "label": "5 solar masses",
+      "mass_solar": 5.0,
+      "like": "a blue-white star",
+      "origin_category": "lowmass",
+      "optional": true,
+      "stages": [
+        {
+          "id": "hydrogen",
+          "fuel": "H",
+          "products": [
+            "He"
+          ],
+          "reactions": [
+            "cno1",
+            "cno2",
+            "cno3",
+            "cno4",
+            "cno5",
+            "cno6",
+            "cnonet"
+          ],
+          "core_temperature": {
+            "value": 27000000.0,
+            "unit": "K",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 100000000.0,
+            "unit": "years",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "radius": {
+            "value": 3.0,
+            "unit": "solar radii",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 16000.0,
+            "unit": "K",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "helium",
+          "fuel": "He",
+          "products": [
+            "C",
+            "O"
+          ],
+          "reactions": [
+            "he1",
+            "he2",
+            "henet",
+            "he3"
+          ],
+          "core_temperature": {
+            "value": 130000000.0,
+            "unit": "K",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 20000000.0,
+            "unit": "years",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "note": "Like the Sun, this star never gets hot enough to burn carbon.",
+          "radius": {
+            "value": 40.0,
+            "unit": "solar radii",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          },
+          "surface_temperature": {
+            "value": 5000.0,
+            "unit": "K",
+            "source": "typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet",
+            "status": "to-verify"
+          }
+        }
+      ],
+      "ending": {
+        "event": "planetary nebula",
+        "remnant": "white dwarf",
+        "remnant_mass": {
+          "value": 0.9,
+          "unit": "solar masses",
+          "source": "typical value for the white dwarf left by a star of about 5 solar masses, as remembered during the build; no reference checked yet",
+          "status": "to-verify"
+        },
+        "remnant_radius": {
+          "value": 6000.0,
+          "unit": "km",
+          "source": "estimated during the build from the Nauenberg (1972) approximation to the white dwarf mass-radius relation, as remembered; to be checked against a table of white dwarf radii",
           "status": "to-verify"
         },
         "status": "sourced",

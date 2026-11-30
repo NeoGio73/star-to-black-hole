@@ -1,11 +1,12 @@
 // Nuclear equations as accessible HTML: mass number as a superscript and atomic number as a subscript to
 // the left of the symbol, the blank as a real labeled input, the two sums underneath, and three tries
 // before the worked answer is shown. Elements mode gets a counting card instead.
-import katex from 'katex';
 import {
   REACTIONS, MASSES, C, T, BY_SYMBOL, BY_Z, fill, cap, esc, termName, termA, termZ, isNuclide, sideWords, sums, termMass,
   elementName, plain, sciHTML, valueHTML, minus,
 } from './data.js';
+import { formula } from './formulas.js';
+import { blankQuestion } from './questions.js';
 
 export const MAX_TRIES = 3;
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -20,9 +21,9 @@ function symbolOf(t) {
 function termHTML(t, side, hide, inputId) {
   const A = termA(t), Z = termZ(t), sym = symbolOf(t);
   const coef = t.n > 1 ? `<span class="coef">${t.n}</span>` : '';
-  const a = hide === 'A' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Mass number of the missing nucleus">` : `<span>${A}</span>`;
-  const z = hide === 'Z' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Atomic number of the missing nucleus">` : `<span>${zText(t, Z)}</span>`;
-  const s = hide === 'symbol' ? `<input class="blank sym" id="${inputId}" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Symbol of the missing nucleus">` : `<span class="s">${sym}</span>`;
+  const a = hide === 'A' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Mass number of the missing nucleus">` : `<span aria-hidden="true">${A}</span>`;
+  const z = hide === 'Z' ? `<input class="blank num" id="${inputId}" inputmode="numeric" autocomplete="off" aria-label="Atomic number of the missing nucleus">` : `<span aria-hidden="true">${zText(t, Z)}</span>`;
+  const s = hide === 'symbol' ? `<input class="blank sym" id="${inputId}" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Symbol of the missing nucleus">` : `<span class="s" aria-hidden="true">${sym}</span>`;
   // what a screen reader hears: the name, unless the blank would give it away
   let label;
   if (hide) {
@@ -64,8 +65,8 @@ function checkHTML(r, blank, guess) {
     };
     const l = side('lhs'), rr = side('rhs');
     const ready = l.total !== null && rr.total !== null;
-    const state = !ready ? '' : l.total === rr.total ? `<span class="ok">${T.nuclear.balanced}</span>` : `<span class="no">${T.nuclear.not_balanced}</span>`;
-    return `<div class="sumrow"><span class="lbl">${name}</span><span class="vs">left</span><span class="side">${l.text} = ${l.total === null ? '?' : minus(l.total)}</span><span class="vs">right</span><span class="side">${rr.text} = ${rr.total === null ? '?' : minus(rr.total)}</span>${state}</div>`;
+    const state = !ready ? '' : l.total === rr.total ? `<span class="ok"><span class="sr-only">;</span> ${T.nuclear.balanced}</span>` : `<span class="no"><span class="sr-only">;</span> ${T.nuclear.not_balanced}</span>`;
+    return `<div class="sumrow"><span class="lbl">${name}<span class="sr-only">:</span></span> <span class="vs">left</span> <span class="side">${l.text} = ${l.total === null ? '?' : minus(l.total)}<span class="sr-only">;</span></span> <span class="vs">right</span> <span class="side">${rr.text} = ${rr.total === null ? '?' : minus(rr.total)}</span>${state}<span class="sr-only">.</span></div>`;
   };
   return row('A', T.nuclear.check_A) + row('Z', T.nuclear.check_Z);
 }
@@ -78,14 +79,13 @@ export function energyHTML(r) {
   const kj = (q * C.MeV_to_J.value * C.avogadro.value) / 1000;
   const qObj = { value: r.q_MeV, unit: 'MeV', source: r.q_note, status: r.q_status };
   const kObj = { value: r.q_kJ_per_mol, unit: 'kJ/mol', source: r.q_note, status: r.q_status };
-  const tex = (s) => katex.renderToString(s, { throwOnError: false, displayMode: false });
   const mT = (terms) => terms.filter((t) => !('p' in t)).map((t) => `${t.n > 1 ? t.n + ' × ' : ''}${massOf(t)} u`).join(' + ');
   return `<div class="energy">
     <div class="card-label">${T.equation_energy.title}: ${valueHTML(qObj, { sig: 4 })} = ${valueHTML(kObj, { sig: 4 })}</div>
-    <div class="formula">${tex(T.formulas.q)}</div>
+    <div class="formula">${formula('q', false)}</div>
     <p class="live">${T.equation_energy.mass_line}: (${mT(r.lhs)}) − (${mT(r.rhs)}) = ${plain(dm, 6)} u<br>
     Q = ${plain(dm, 6)} u × ${plain(C.u_to_MeV.value, 9)} MeV/u = ${plain(q, 4)} MeV</p>
-    <div class="formula">${tex(T.formulas.molar)}</div>
+    <div class="formula">${formula('molar', false)}</div>
     <p class="live">${plain(q, 4)} MeV × ${sciHTML(C.MeV_to_J.value, 4)} J/MeV × ${sciHTML(C.avogadro.value, 4)} /mol ÷ 1000 J/kJ = ${sciHTML(kj, 4)} kJ/mol</p>
     <p class="note">${q < 0 ? T.equation_energy.absorb + ' ' + T.cards.endothermic : T.equation_energy.release} ${esc(r.q_note)}</p>
   </div>`;
@@ -206,12 +206,8 @@ function countingBody(r, wrap, st, onChange, note) {
     return `${list.join(' + ')} = ${total}`;
   };
   const before = pCount(r.lhs);
-  const freeNeutron = target.s === 'n';
-  const ask = freeNeutron ? 'free' : b.hide === 'A' ? 'neutrons' : 'protons';
-  const nuclide = termName(target);
-  const answer = ask === 'neutrons' ? target.A - target.Z : target.Z;
+  const { ask, nuclide, answer, prompt: q } = blankQuestion(r.id, 'elements');
   const id = `count-${r.id}`;
-  const q = freeNeutron ? T.elements.question_free_neutron : fill(T.elements['question_' + ask], { nuclide });
   wrap.innerHTML = `<p class="words">${cap(sideWords(r.lhs, 'lhs'))} make ${sideWords(r.rhs, 'rhs')}.</p>
     <div class="counts"><div class="count-head">${T.elements.before}</div>
       <div class="count-row"><span class="lbl">Protons</span><span>${line(before, 'z')} protons</span></div>

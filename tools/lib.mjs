@@ -1,5 +1,5 @@
-// Shared by the build scripts: loads the data through src/data.js (bundled for Node with esbuild), so the
-// pre-lab and the print page format values exactly as the tool does.
+// Shared by the build scripts: loads the data through src/data.js and src/questions.js (bundled for Node with
+// esbuild), so the pre-lab, the print page and the worksheets format values and ask questions exactly as the tool does.
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
@@ -10,7 +10,8 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export async function loadData() {
   const res = await esbuild.build({
-    entryPoints: [`${ROOT}/src/data.js`], bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'error',
+    stdin: { contents: "export * from './src/data.js'; export * from './src/questions.js'; export { buildRun } from './src/director.js';", resolveDir: ROOT },
+    bundle: true, platform: 'node', format: 'cjs', write: false, logLevel: 'error',
   });
   const code = res.outputFiles[0].text;
   const mod = { exports: {} };

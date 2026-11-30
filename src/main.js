@@ -9,9 +9,11 @@ import { createTimeline } from './timeline.js';
 import { createSound } from './audio.js';
 import { createCode } from './codescreen.js';
 import { createGenchem } from './genchem.js';
+import { createPerf } from './perf.js';
+import { blankQuestion } from './questions.js';
 import {
   STARS, C, T, CONFIG, ORIGIN, MASSES, REACTIONS, BY_SYMBOL, fill, cap, esc, valueText, valueByRef, plain, nice, elementName, colorWord, setReview,
-  UNVERIFIED, review, unitText,
+  UNVERIFIED, review, unitText, REQUIRED, whiteDwarfRadius, starRGB,
 } from './data.js';
 
 const $ = (id) => document.getElementById(id);
@@ -52,6 +54,8 @@ if (!webglAvailable()) {
 
 const canvas = $('gl'), viewport = $('viewport');
 const renderer = createRenderer(canvas);
+const perfOn = params.get('perf') === '1';
+renderer.info.autoReset = !perfOn;    // the device check counts every pass of a frame together
 const view = createScene(renderer);
 const camera = view.camera;
 
@@ -98,7 +102,7 @@ function pickTier(k) {
 
 // ---- the start-screen check: about 90 frames at Medium, then High if fast or Low if slow ----
 const frameTimes = [];
-let benchmarking = false;
+let benchmarking = false, benchMs = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function measure(n) {
   frameTimes.length = 0; benchmarking = true;
@@ -132,6 +136,7 @@ async function runBenchmark(first) {
       if (ms2 !== null) ms = ms2;
     }
   }
+  benchMs = ms || 0;
   statusText = ms === null ? `Graphics: ${TIERS[tierKey].label} (could not measure the frame rate)` : `Graphics: ${TIERS[tierKey].label} (${Math.round(1000 / ms)} frames per second measured)`;
   refreshTierButtons();
   setStartEnabled(true);
@@ -143,18 +148,18 @@ function buildStart() {
   const modesHost = $('start-modes');
   modesHost.innerHTML = MODES.map((m) => {
     const M = CONFIG.modes[m];
-    const done = progress[m].length;
+    const done = REQUIRED.filter((s) => progress[m].includes(s.id)).length;
     const pts = CONFIG.features.completion_code ? ` · ${M.extra_credit_points} ${M.extra_credit_points === 1 ? 'point' : 'points'} of extra credit` : '';
     return `<div class="mode-card${mode === m ? ' chosen' : ''}">
       <button type="button" class="btn mode-btn${!mode || mode === m ? ' primary' : ''}" data-mode="${m}" disabled><span class="mode-name">${esc(M.label)}</span><span class="mode-for">${esc(M.for)}</span></button>
-      <p class="small muted">${done} of ${STARS.length} stars finished${pts} · <a href="prelab/?mode=${m}">Pre-lab for this mode</a></p>
+      <p class="small muted">${done} of ${REQUIRED.length} stars finished${pts} · <a href="prelab/?mode=${m}">Pre-lab for this mode</a></p>
       ${code.enabled && code.allDone(m) ? `<button type="button" class="btn small-btn" data-code="${m}">Get your completion code</button>` : ''}
     </div>`;
   }).join('');
   modesHost.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => startRun(b.dataset.mode, starId)));
   modesHost.querySelectorAll('[data-code]').forEach((b) => b.addEventListener('click', () => code.open(b.dataset.code)));
   const starHost = $('start-stars');
-  starHost.innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="${s.id === starId}">${esc(s.label)} <small>${esc(s.like)}</small></button>`).join('');
+  starHost.innerHTML = STARS.map((s) => `<button type="button" class="chip" data-star="${s.id}" aria-pressed="${s.id === starId}">${esc(s.label)} <small>${esc(s.like)}${s.optional ? ' · extra' : ''}</small></button>`).join('');
   starHost.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
     starId = b.dataset.star;
     starHost.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -201,7 +206,7 @@ function startRun(m, sId) {
   $('mode-label').textContent = CONFIG.modes[mode].label;
   $('prelab-link').href = `prelab/?mode=${mode}`;
   document.querySelectorAll('#star-pick button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.star === starId)));
-  maxBeat = 0; lastDesc = ''; lastCaption = '';
+  maxBeat = 0; lastDesc = ''; lastCaption = ''; saidKey = '';
   director.playing = true;
   sync();
   applySize();
@@ -416,6 +421,8 @@ function placeCamera(L, time) {
 // ---- overlays: scale bar, labels, badges, flash ----
 const labelHost = $('labels'), badges = $('badges'), scalebar = $('scalebar'), flashEl = $('flash');
 const tags = new Map();
+const sunMarker = document.createElement('div');
+sunMarker.className = 'sun-marker'; labelHost.appendChild(sunMarker);
 // leader lines from each layer to its label, in one SVG over the view
 const leaderSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 leaderSvg.setAttribute('class', 'leaders'); leaderSvg.setAttribute('aria-hidden', 'true');
@@ -484,7 +491,7 @@ function overlays(o, w, h) {
       if (anchor) list.push({ key: 'layer' + i, name, anchor, order: l.role === 'iron' ? 1e3 : i });
     });
     list.sort((a, b) => a.order - b.order);
-    const c = view.project(v3.set(0, 0, 0), w, h);
+    const c = view.project(view.starCenter(v3), w, h);
     const rPx = (o.starRadius / o.kmPerUnit) * ppu;
     if (c && w >= 520) {
       const tagsNow = list.map((x) => { const t = tag(x.key, x.name); if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; } return t; });
@@ -504,6 +511,33 @@ function overlays(o, w, h) {
     }
   }
   drawLeaders(leaders);
+  // the whole star, the cut one and the Sun: a label under each star, one above the Sun
+  const L = o.layout;
+  const below = (key, text, center, r) => {
+    const p = view.project(center, w, h);
+    if (!p) return;
+    const t = tag(key, text);
+    if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; }
+    t._fixed = { x: Math.max(6, Math.min(w - t._w - 6, p.x - t._w / 2)), y: Math.min(h - t._h - 60, p.y + r + 10) };
+  };
+  if (run && L && L.twin !== null && L.pairT > 0.6 && o.starVisible) {
+    const r = (o.starRadius / o.kmPerUnit) * ppu;
+    below('twin', T.view.whole_label, view.twinCenter(v3), r);
+    below('cut', T.view.cut_label, view.starCenter(v3), r);
+  }
+  let marker = false;
+  if (run && L && L.sun !== null && o.starVisible) {
+    const p = view.project(view.sunCenter(v3), w, h);
+    if (p) {
+      const t = tag('sun', L.sunDraw ? T.view.sun_label : T.view.sun_tiny_label);
+      t.classList.add('sun-tag');
+      if (!t._w) { t._w = t.offsetWidth; t._h = t.offsetHeight; }
+      const r = L.sunDraw ? L.sunR * ppu : 7;
+      t._fixed = { x: Math.max(6, Math.min(w - t._w - 6, p.x - t._w / 2)), y: Math.max(56, p.y - r - 10 - t._h) };
+      if (!L.sunDraw) { marker = true; sunMarker.style.transform = `translate(${(p.x - 7).toFixed(1)}px, ${(p.y - 7).toFixed(1)}px)`; }
+    }
+  }
+  sunMarker.style.opacity = marker ? '1' : '0';
   if (o.earthLabel) {
     // the Earth sits to the viewer's right of the white dwarf
     v3.set(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(o.earthOffset / o.kmPerUnit);
@@ -543,11 +577,11 @@ function overlays(o, w, h) {
 }
 
 // ---- captions and the description of the view ----
-let lastCaption = '', lastDesc = '';
+let lastCaption = '', lastDesc = '', saidKey = '', descSince = 0;
 const capEl = $('caption'), descEl = $('view-desc'), descVis = $('view-desc-visible');
 function endCtx() {
   const s = run.star;
-  return { remnant_mass: s.ending.remnant_mass, horizon_radius: { value: Number(horizonKm(s).toPrecision(3)), unit: 'km', status: 'calculated' } };
+  return { remnant_mass: s.ending.remnant_mass, white_dwarf_radius: whiteDwarfRadius(s), horizon_radius: { value: Number(horizonKm(s).toPrecision(3)), unit: 'km', status: 'calculated' } };
 }
 function captionText() {
   const b = director.current;
@@ -560,15 +594,66 @@ function captionText() {
 }
 function descText(o) {
   const b = director.current, s = run.star;
-  const zoom = o.zoom ? ' ' + fill(o.zoom.factor > 1 ? T.view.zoom_in : T.view.zoom_out, { factor: '×' + plain(Number((o.zoom.factor > 1 ? o.zoom.factor : 1 / o.zoom.factor).toPrecision(2))) }) : '';
+  const zoom = o.zoom ? ' ' + fill(o.zoom.factor > 1 ? T.view.zoom_in : T.view.zoom_out, { factor: '×' + plain(Number((o.zoom.factor > 1 ? o.zoom.factor : 1 / o.zoom.factor).toPrecision(2))) }) + '.' : '';
   let d;
   if (b.kind === 'stage' || b.kind === 'collapse') {
     const st = b.kind === 'stage' ? b.stage : run.lastStage.stage;
-    d = fill(T.view.star, { like: cap(s.like), stage: (b.kind === 'stage' ? b.name : T.endings.collapse.name).toLowerCase(), color: colorWord(st.surface_temperature.value), radius: st.radius });
+    d = fill(T.view.star, { mass: s.label, stage: b.kind === 'stage' ? b.name : T.endings.collapse.name, color: colorWord(st.surface_temperature.value), radius: st.radius });
     if (o.cut > 0.5) d += ' ' + fill(T.view.cutaway, { layers: o.layers.map((l) => (l.role === 'envelope' ? T.view.layer_envelope : l.role === 'iron' ? T.view.layer_iron : fill(l.role === 'core' ? T.view.layer_core : T.view.layer_shell, { fuel: elementName(l.fuel) }))).join('; ') });
     if (b.kind === 'collapse') d += ' ' + T.view.collapse;
+    if (o.layout && b.kind === 'stage') {
+      if (o.layout.pairOn) d += ' ' + T.view.pair;
+      if (o.layout.sunOn) d += ' ' + fill(o.layout.sunDraw ? T.view.sun : T.view.sun_tiny, { ratio: plain(st.radius.value) });
+    }
   } else d = fill(T.view[o.view] || T.view.summary, { ...endCtx(), remnant: s.ending.remnant });
   return `${d}${zoom} Scale bar: ${lastScaleLabel}.`;
+}
+
+// ---- the whole star beside the cut-open one, and the Sun at the same scale ----
+// On a wide view with the cutaway on, a stage shows the whole star on the left and the same star cut open on
+// the right, both drawn smaller so the layer labels still fit (the scale bar follows). The Sun is drawn to
+// the left at the same scale, unless the star is about its size; when it would be under a few pixels, a ring
+// marks where it would be. Everything here is placement: the sizes come from the data.
+let pairT = 0;
+const SUN_RGB = starRGB(C.sun_surface_temperature.value);
+function layout(o, dt) {
+  const b = director.current;
+  if (b.kind !== 'stage' || !o.starVisible) { pairT = 0; return; }
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  const pairOn = o.cut > 0.5 && w >= 600 && w / h >= 1.1;
+  const goal = pairOn ? 1 : 0;
+  pairT = reduceMotion.matches ? goal : pairT + (goal - pairT) * Math.min(1, dt * 5);
+  if (Math.abs(pairT - goal) < 0.003) pairT = goal;
+  const ppu = view.pixelsPerUnit(h);
+  const Rpx = (o.starRadius / o.kmPerUnit) * ppu;       // the star's radius on screen, as the director frames it
+  const ratio = o.starRadius / C.solar_radius.value;    // the star's radius in solar radii
+  const sunOn = ratio >= 2;
+  const gap = 18, MARK = 14;
+  // one star, centred: smaller only if the Sun would not fit to its left
+  const f1 = sunOn ? Math.min(1, (w / 2 - 10 - gap) / (Rpx * (1 + 2 / ratio))) : 1;
+  const sun1 = -(Rpx * f1 + gap + Math.max(MARK, (2 * Rpx * f1) / ratio) / 2);
+  // two stars side by side, the cut one on the right with room for its labels
+  const SEP = 1.2;                                     // centre to centre, in star diameters
+  const A = w - (w >= 520 ? 200 : 0) - 48;
+  let D = sunOn ? (A - gap) / (1 + SEP + 1 / ratio) : A / (1 + SEP);
+  if (sunOn && D / ratio < MARK) D = (A - gap - MARK) / (1 + SEP);
+  D = Math.min(D, 2 * Rpx);
+  const sunD = sunOn ? Math.max(MARK, D / ratio) : 0;
+  const total = (sunOn ? sunD + gap : 0) + (1 + SEP) * D;
+  const left = 28 + (A - total) / 2;
+  const twinX = left + (sunOn ? sunD + gap : 0) + D / 2;
+  const u = (x) => (x - w / 2) / ppu;
+  const fP = D / (2 * Rpx);
+  const lerpT = (a, c) => a + (c - a) * pairT;
+  const f = lerpT(f1, fP);
+  o.kmPerUnit /= f;
+  const sunR = C.solar_radius.value / o.kmPerUnit;
+  o.layout = {
+    main: lerpT(0, u(twinX + SEP * D)),
+    twin: pairT > 0.01 ? lerpT(0, u(twinX)) : null,
+    sun: sunOn ? lerpT(sun1 / ppu, u(left + sunD / 2)) : null,
+    sunR, sunDraw: 2 * sunR * ppu >= 3, sunRgb: SUN_RGB, pairOn, sunOn, pairT,
+  };
 }
 
 // ---- render loop ----
@@ -586,6 +671,7 @@ function adapt(dt) {
   }
 }
 const sim = { freeze: false };
+let poseOverride = null;    // the device check shows its own views for a moment
 function tick(now) {
   requestAnimationFrame(tick);
   const raw = Math.max(0, (now - lastT) / 1000), dt = Math.min(0.1, raw); lastT = now;
@@ -594,13 +680,16 @@ function tick(now) {
   time += dt * (reduceMotion.matches ? 0.35 : 1);
   if (!document.hidden && raw < 0.5) adapt(raw);
   let o;
-  if (director) {
+  if (poseOverride) { o = poseOverride.frame(0); placeCamera(poseOverride.look, time); }
+  else if (director) {
     o = director.frame(dt);
     if (director.beat > maxBeat) { maxBeat = director.beat; if (maxBeat === run.beats.length - 1) checkFinished(); }
     if (director.beat !== syncedBeat) { syncedBeat = director.beat; sync(); }
     placeCamera(director.look, time);
+    layout(o, dt);
   } else { o = startPose(); placeCamera(look, time); }
   view.update(dt, time, o);
+  if (perfOn) renderer.info.reset();
   view.render();
   const w = viewport.clientWidth, h = viewport.clientHeight;
   overlays(o, w, h);
@@ -610,8 +699,12 @@ function tick(now) {
     const held = director.held && !director.playing;
     const cap0 = held ? (heldNudge && !panel.currentDone() ? HELD_OPEN : HELD) : captionText();
     if (cap0 !== lastCaption) { lastCaption = cap0; capEl.innerHTML = held ? cap0 : esc(cap0); }
-    const d = descText(o);
-    if (d !== lastDesc) { lastDesc = d; descEl.textContent = d; descVis.textContent = d; }
+    const d = poseOverride ? lastDesc : descText(o);
+    if (d !== lastDesc) { lastDesc = d; descVis.textContent = d; descSince = now; }
+    // the hidden copy is read out: once per beat (and when the cutaway is turned on or off), after the view
+    // has settled, not at every step of a zoom
+    const key = `${director.beat}|${director.cutaway}|${o.view || ''}`;
+    if (key !== saidKey && !o.zoom && !poseOverride && now - descSince > 700) { saidKey = key; if (descEl.textContent !== d) descEl.textContent = d; }
     if (!director.playing && btnPlay.getAttribute('aria-label') === 'Pause') sync();
     sound.update(director.current.kind, director.p, director.playing, director.current.kind === 'stage' ? director.current.stage.id : null);
     if (genchem) genchem.update(director);
@@ -634,6 +727,39 @@ requestAnimationFrame((t) => { lastT = t; tick(t); });
 if (auto) runBenchmark(true); else setStartEnabled(true);
 refreshTierButtons();
 
+// ---- use without a connection: sw.js keeps the site's files once the page has been opened online ----
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+  const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
+}
+
+// ---- the device check (?perf=1) ----
+const perf = perfOn ? createPerf({
+  renderer, title: CONFIG.title, tiers: TIERS,
+  state: () => ({ tier: tierKey, auto, scale: renderScale, status: statusText, benchMs }),
+  busy: () => benchmarking,
+  begin() {
+    const saved = { tier: tierKey, auto, scale: renderScale, playing: !!director && director.playing };
+    auto = false;
+    if (director) director.playing = false;
+    return () => {
+      setTier(saved.tier); renderScale = saved.scale; applySize();
+      auto = saved.auto;
+      if (director) { director.playing = saved.playing; sync(); }
+      refreshTierButtons();
+    };
+  },
+  setTier,
+  pose(d) { poseOverride = d; },
+  makePose(star, beat, p) {
+    const d = new Director(buildRun(star, 'nuclear'));
+    d.goto(typeof beat === 'number' ? beat : d.beats.findIndex((x) => x.kind === beat), p);
+    d.playing = false;
+    d.label = `${STARS.find((s) => s.id === star).label}: ${d.current.name}`;
+    return d;
+  },
+}) : null;
+
 function buildAbout() {
   const sources = new Set();
   const walk = (n) => {
@@ -648,13 +774,11 @@ function buildAbout() {
 
 /** The answer to an item, for the automated tests. */
 function answerOf(item) {
-  const r = REACTIONS[item.id];
-  if (!r || !r.blank) return null;
-  const t = r[r.blank.side][r.blank.index];
-  if (mode === 'elements') return t.s === 'n' ? 0 : r.blank.hide === 'A' ? t.A - t.Z : t.Z;
-  return r.blank.hide === 'A' ? t.A : r.blank.hide === 'Z' ? t.Z : t.s;
+  if (!REACTIONS[item.id]) return null;
+  const q = blankQuestion(item.id, mode);
+  return q ? q.answer : null;
 }
 
 // automated tests and debugging
-Object.defineProperties(sim, Object.getOwnPropertyDescriptors({ get director() { return director; }, get run() { return run; }, get panel() { return panel; }, setTier, TIERS, renderer, view, startRun, get tier() { return tierKey; }, get status() { return statusText; }, progress, answer: answerOf }));
+Object.defineProperties(sim, Object.getOwnPropertyDescriptors({ get director() { return director; }, get run() { return run; }, get panel() { return panel; }, setTier, TIERS, renderer, view, startRun, get tier() { return tierKey; }, get status() { return statusText; }, progress, answer: answerOf, perf }));
 window.__sim = sim;

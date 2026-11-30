@@ -208,6 +208,10 @@
 <script>
 (function () {
   'use strict';
+  // use without a connection: the site's sw.js keeps its files once a page has been opened online
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
+  }
   var DATA = JSON.parse(document.getElementById('data').textContent);
   var $ = function (id) { return document.getElementById(id); };
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };

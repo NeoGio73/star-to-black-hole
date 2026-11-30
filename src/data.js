@@ -24,6 +24,10 @@ export const BY_SYMBOL = Object.fromEntries(ELEMENTS.map((e) => [e.symbol, e]));
 export const BY_Z = Object.fromEntries(ELEMENTS.map((e) => [e.Z, e]));
 export const ORIGIN_BY_Z = Object.fromEntries(ORIGIN.elements.map((e) => [e.Z, e]));
 export const starById = (id) => STARS.find((s) => s.id === id);
+/** The stars the completion code needs: all but those marked optional in the data. */
+export const REQUIRED = STARS.filter((s) => !s.optional);
+/** A white dwarf's radius: the star's own value if the data gives one, otherwise the general figure. */
+export const whiteDwarfRadius = (star) => (star.ending && star.ending.remnant_radius) || C.white_dwarf_radius;
 
 // ---- review marks ----------------------------------------------------------------------------------
 export const UNVERIFIED = new Set(['to-verify', 'draft']);

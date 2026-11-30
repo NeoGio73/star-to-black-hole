@@ -364,16 +364,38 @@ export function createScene(renderer) {
   starGroup.add(caps);
 
   // glow: up to two billboards
-  const glows = [0, 1].map((i) => {
+  const makeGlow = (fall) => {
     const m = new THREE.ShaderMaterial({
-      uniforms: { uColor: { value: new THREE.Color() }, uStrength: { value: 0 }, uFall: { value: i ? 2.2 : 5.5 }, uTime: { value: 0 }, uRays: { value: 0 } },
+      uniforms: { uColor: { value: new THREE.Color() }, uStrength: { value: 0 }, uFall: { value: fall }, uTime: { value: 0 }, uRays: { value: 0 } },
       vertexShader: BILL_VERT, fragmentShader: GLOW_FRAG, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
     });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
     mesh.renderOrder = 2; mesh.visible = false;
     scene.add(mesh);
     return mesh;
-  });
+  };
+  const glows = [makeGlow(5.5), makeGlow(2.2)];
+
+  // the whole star beside the cut-open one, and the Sun at the same scale for size. They share the star's
+  // surface shader; main.js decides where they go (state.layout), along the camera's right.
+  const twinMat = new THREE.ShaderMaterial({ uniforms: { ...starUniforms, uCut: { value: 0 } }, vertexShader: STAR_VERT, fragmentShader: STAR_FRAG, defines: { OCTAVES: 3 } });
+  const twin = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), twinMat);   // drawn smaller than the main star, so fewer triangles
+  twin.visible = false; scene.add(twin);
+  const twinGlow = makeGlow(5.5);
+  const sunUniforms = { uColor: { value: new THREE.Color(1, 1, 1) }, uTime: starUniforms.uTime, uCut: { value: 0 }, uBright: { value: 1.1 }, uSpots: { value: 0.5 }, uCells: { value: 12 }, uConv: { value: 1 } };
+  const sunMat = new THREE.ShaderMaterial({ uniforms: sunUniforms, vertexShader: STAR_VERT, fragmentShader: STAR_FRAG, defines: { OCTAVES: 2 } });
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), sunMat);
+  sun.visible = false; scene.add(sun);
+  const sunGlow = makeGlow(5.5);
+  const rightV = new THREE.Vector3(), toV = new THREE.Vector3();
+  let curLay = null;
+  /** A glow billboard just behind a sphere's centre, scaled so it looks the right size from the camera. */
+  function glowBehind(mesh, center, R, k) {
+    toV.copy(center).sub(camera.position);
+    const d = toV.length(), back = Math.min(R, d * 0.5);
+    toV.normalize().multiplyScalar(back).add(center);
+    bill(mesh, R * k * ((d + back) / d), toV);
+  }
 
   // ending shells: a glowing shell mesh, and particles for texture
   let nebula = null, snShell = null;
@@ -461,6 +483,8 @@ export function createScene(renderer) {
     if (T.spots) starMat.defines.SPOTS = 1;
     if (T.cells) starMat.defines.CELLS = 1;
     starMat.needsUpdate = true;
+    twinMat.defines = { ...starMat.defines }; twinMat.needsUpdate = true;
+    sunMat.defines = { OCTAVES: Math.min(2, T.surface) }; if (T.spots) sunMat.defines.SPOTS = 1; sunMat.needsUpdate = true;
     for (const s of [nebula, snShell]) if (s) { scene.remove(s); s.geometry.dispose(); s.material.dispose(); }
     nebula = makeShell(T.particles, 'nebula'); scene.add(nebula);
     for (const g of [nebulaGlow, snGlow, remnant]) { g.material.defines = { OCTAVES: Math.max(2, Math.min(4, T.surface - 1)) }; if (T.surface <= 1) g.material.defines.NO_RIDGE = 1; g.material.needsUpdate = true; }
@@ -480,6 +504,10 @@ export function createScene(renderer) {
     Object.assign(state, s);
     const K = state.kmPerUnit;
     const R = state.starRadius / K;
+    const lay = s.layout || null;
+    curLay = lay;
+    rightV.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    starGroup.position.copy(rightV).multiplyScalar(lay ? lay.main : 0);
     starGroup.visible = state.starVisible && R > 1e-4;
     starGroup.scale.setScalar(Math.max(R, 1e-4));
     starUniforms.uTime.value = time;
@@ -509,14 +537,41 @@ export function createScene(renderer) {
       mesh.visible = on;
       if (!on) return;
       // behind the star's centre, scaled up to look the same size: the sphere and the cut faces hide its middle
-      const d = camera.position.length(), back = Math.min(R, d * 0.5);
-      tmpV.copy(camera.position).normalize().multiplyScalar(-back);
-      bill(mesh, R * (i ? 5.2 : 2.7) * ((d + back) / d), tmpV.clone());
+      glowBehind(mesh, starGroup.position, R, i ? 5.2 : 2.7);
       const u = mesh.material.uniforms;
       u.uColor.value.setRGB(rgb[0], rgb[1], rgb[2]);
       u.uStrength.value = g * (T.bloom ? (i ? 0.07 : 0.45) : (i ? 0.3 : 0.8)) * state.bright;
       u.uTime.value = time; u.uRays.value = T.rays ? 0.55 : 0;
     });
+
+    // the whole star, and the Sun for size
+    twin.visible = !!(lay && lay.twin !== null) && starGroup.visible;
+    // on Low the extra glows are left out: each is a large see-through square, costly on a weak device
+    twinGlow.visible = twin.visible && T.glow > 1;
+    if (twin.visible) {
+      twin.position.copy(rightV).multiplyScalar(lay.twin);
+      twin.scale.setScalar(Math.max(R, 1e-4));
+      twin.quaternion.copy(starGroup.quaternion);
+      glowBehind(twinGlow, twin.position, R, 2.7);
+      const u = twinGlow.material.uniforms;   // (drawn only when visible)
+      u.uColor.value.setRGB(rgb[0], rgb[1], rgb[2]);
+      u.uStrength.value = g * (T.bloom ? 0.45 : 0.8) * state.bright;
+      u.uTime.value = time; u.uRays.value = T.rays ? 0.55 : 0;
+    }
+    const sr = lay && lay.sun !== null ? lay.sunR : 0;
+    sun.visible = !!(lay && lay.sun !== null && lay.sunDraw) && starGroup.visible;
+    sunGlow.visible = sun.visible && T.glow > 1;
+    if (sun.visible) {
+      sun.position.copy(rightV).multiplyScalar(lay.sun);
+      sun.scale.setScalar(Math.max(sr, 1e-5));
+      sunUniforms.uColor.value.setRGB(lay.sunRgb[0], lay.sunRgb[1], lay.sunRgb[2]);
+      sunUniforms.uBright.value = T.bloom ? 1.0 : 1.12;
+      glowBehind(sunGlow, sun.position, sr, 2.7);
+      const u = sunGlow.material.uniforms;
+      u.uColor.value.setRGB(lay.sunRgb[0], lay.sunRgb[1], lay.sunRgb[2]);
+      u.uStrength.value = T.bloom ? 0.45 : 0.8;
+      u.uTime.value = time; u.uRays.value = 0;
+    }
 
     // shells (sizes in scene units; point size from the viewport height)
     const pxScale = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
@@ -586,8 +641,12 @@ export function createScene(renderer) {
     const R = state.starRadius / state.kmPerUnit;
     const r = ((inner + outer) / 2) * R;
     const ang = THREE.MathUtils.degToRad(62 - i * 19);
-    return out.set(r * Math.cos(ang), r * Math.sin(ang), 0);
+    return out.set(r * Math.cos(ang), r * Math.sin(ang), 0).add(starGroup.position);
   }
+  /** Centres of the star, the whole star beside it and the Sun (world coordinates). */
+  const starCenter = (out = new THREE.Vector3()) => out.copy(starGroup.position);
+  const twinCenter = (out = new THREE.Vector3()) => out.copy(twin.position);
+  const sunCenter = (out = new THREE.Vector3()) => out.copy(rightV).multiplyScalar(curLay && curLay.sun !== null ? curLay.sun : 0);
 
   function render() {
     if (composer) {
@@ -626,5 +685,5 @@ export function createScene(renderer) {
     renderer.render(lensScene, lensCam);
   }
 
-  return { scene, camera, setTier, update, render, resize, pixelsPerUnit, project, layerAnchor, get tier() { return T; } };
+  return { scene, camera, setTier, update, render, resize, pixelsPerUnit, project, layerAnchor, starCenter, twinCenter, sunCenter, get tier() { return T; } };
 }

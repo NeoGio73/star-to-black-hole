@@ -185,7 +185,7 @@
     },
     "endothermic": "This step absorbs energy: the products have more mass than the nuclei that went in. The heat of the core drives it.",
     "net": "A net equation adds up the steps above it. It has no blank: read it and check that it balances.",
-    "elements_note": "Count the protons and neutrons before and after."
+    "no_item": "Nothing to answer at this point of the run. Every item of the run is listed below."
   },
   "particles": {
     "positron": {
@@ -315,7 +315,7 @@
     "fuel_note": "This star starts with it as fuel."
   },
   "view": {
-    "star": "{like}, {stage}. The star appears {color} and its radius is about {radius}.",
+    "star": "{stage}: the star of {mass} appears {color} and its radius is about {radius}.",
     "cutaway": "The cutaway shows the layers inside, from the outside in: {layers}. The thickness of the layers is not to scale.",
     "nebula": "The outer layers drift away from the star as a glowing shell. The shell is an illustration, not to scale. In the middle is the star's small, hot core.",
     "whitedwarf": "A small white dwarf, about {white_dwarf_radius} in radius, beside an outline of Earth for size.",
@@ -335,7 +335,14 @@
     "layer_shell": "{fuel} shell",
     "layer_iron": "Iron-group core: no fuel left",
     "shell_label": "Glowing shell",
-    "sound_note": "Sound is added for effect: space carries no sound."
+    "sound_note": "Sound is added for effect: space carries no sound.",
+    "whole_label": "The whole star",
+    "cut_label": "Cut open",
+    "sun_label": "The Sun, same scale",
+    "sun_tiny_label": "The Sun, same scale: here smaller than a dot",
+    "pair": "On the left is the whole star; on the right, the same star cut open.",
+    "sun": "The Sun is drawn to the left at the same scale: this star is about {ratio} times as wide.",
+    "sun_tiny": "At this scale the Sun would be smaller than a dot, so a small ring marks where it would be: this star is about {ratio} times as wide."
   },
   "colors": {
     "_note": "Words for the star's color by surface temperature, used in the text description of the view. Lower bound of each band in kelvin.",

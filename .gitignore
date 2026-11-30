@@ -1,2 +1,4 @@
 node_modules/
 .DS_Store
+# the answer key is for the instructor only: npm run key writes it here
+answer-key/

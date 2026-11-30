@@ -43,9 +43,10 @@ const starHTML = STARS.map((s) => {
   rows.push(`<tr class="grp"><th colspan="6">Ending</th></tr>`);
   rows.push(`<tr><td>Event and remnant</td><td colspan="2">${esc(e.event)}; ${esc(e.remnant)}</td><td class="src">${esc(e.source)}</td><td>${status(e.status)}</td>${note}</tr>`);
   rows.push(valRow('Remnant mass', e.remnant_mass));
+  if (e.remnant_radius) rows.push(valRow('Remnant radius (this star only)', e.remnant_radius));
   const endIds = e.remnant === 'white dwarf' ? [] : ['ec1', 'd1', 'd2'];
   rows.push(`<tr><td>Equations at the end</td><td colspan="4">${[...endIds, 'n1', 'n2'].join(', ')} (n1 and n2 are on the “Beyond iron” card in every run)</td>${note}</tr>`);
-  return `<section class="star"><h2>${esc(s.label)}: ${esc(s.like)}</h2>
+  return `<section class="star"><h2>${esc(s.label)}: ${esc(s.like)}${s.optional ? ' (optional: the completion code does not need it)' : ''}</h2>
     <p>Id <code>${s.id}</code> · starting mass ${plain(s.mass_solar)} solar masses · origin category “${esc(ORIGIN.categories[s.origin_category])}”</p>
     <table class="vals"><thead><tr><th>Quantity</th><th>Value</th><th>Unit</th><th>Source</th><th>Status</th><th class="notes">Reviewer notes</th></tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
 }).join('');

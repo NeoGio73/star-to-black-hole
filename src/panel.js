@@ -1,17 +1,17 @@
 // The panel beside the 3D view: tabs, the card marked "Now", the live lines that work a formula out with
 // the current values, the list of this run's items, and the summary at the end.
-import katex from 'katex';
 import {
   C, T, REACTIONS, ORIGIN, ORIGIN_BY_Z, ELEMENTS, BY_SYMBOL, CONFIG, fill, cap, esc, valueHTML, valueText, plain, sciHTML,
-  elementName, UNVERIFIED, review,
+  elementName, UNVERIFIED, review, whiteDwarfRadius,
 } from './data.js';
 import { reactionBody, choiceBody } from './equations.js';
 import { createPeriodic, ORIGIN_STYLE } from './periodic.js';
 import { lightCurve, clockPlot, energyChart } from './plots.js';
 import { horizonKm } from './director.js';
+import { formula } from './formulas.js';
+import { halflifeQuestion, originQuestion } from './questions.js';
 
 const $ = (id) => document.getElementById(id);
-const tex = (s, display = true) => katex.renderToString(s, { throwOnError: false, displayMode: display });
 const names = (syms) => syms.map((s) => elementName(s));
 const listWords = (arr) => (arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`);
 
@@ -103,7 +103,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
   }
   /** Called each frame with the director's item; switches the card unless the student is typing in it. */
   function follow(item) {
-    if (!item) { if (shownItem && shownItem.beat !== director.current) { shownItem = null; itemHost.innerHTML = `<p class="muted">${esc(T.cards.elements_note)}</p>`; } return; }
+    if (!item) { if (shownItem && shownItem.beat !== director.current) { shownItem = null; itemHost.innerHTML = `<p class="muted">${esc(T.cards.no_item)}</p>`; } return; }
     if (item === shownItem) { const c = itemHost.firstElementChild; if (c) c.classList.toggle('focus', true); return; }
     const c = itemHost.firstElementChild;
     if (c && shownItem && c.contains(document.activeElement) && !stOf(shownItem).done) { pending = item; return; }
@@ -121,9 +121,9 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
       const items = b.items.map((it) => {
         const st = run.state.get(it.key);
         const done = st && st.done;
-        const mark = it.needs ? (done ? (st.revealed ? 'shown' : 'done') : 'open') : (done ? 'read' : 'not yet');
+        const mark = it.needs ? (done ? (st.revealed ? 'shown' : 'done') : 'to do') : (done ? 'read' : 'not yet');
         const { title } = itemTitle(it);
-        return `<li><button type="button" class="itembtn${it === shownItem ? ' current' : ''}" data-key="${it.key}"><span class="st st-${mark.replace(' ', '')}">${mark}</span>${esc(title)}</button></li>`;
+        return `<li><button type="button" class="itembtn${it === shownItem ? ' current' : ''}" data-key="${it.key}"><span class="st st-${mark.replace(' ', '')}">${mark}<span class="sr-only">:</span></span>${esc(title)}</button></li>`;
       }).join('');
       rows.push(`<li class="grp"><span class="grp-name">${esc(b.name)}</span><ul>${items}</ul></li>`);
     }
@@ -144,7 +144,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     if (item.id === 'summary') { wrap.innerHTML = summaryHTML(); bindSummary(wrap); }
     else {
       wrap.innerHTML = `<p>${fill(c.text, {}, { html: true })}</p>`;
-      if (item.id === 'pressure') wrap.insertAdjacentHTML('beforeend', `<div class="formula">${tex(T.formulas.ideal_gas)}</div><p class="note">${fill(c.after, {}, { html: true })}</p>`);
+      if (item.id === 'pressure') wrap.insertAdjacentHTML('beforeend', `<div class="formula">${formula('ideal_gas')}</div><p class="note">${fill(c.after, {}, { html: true })}</p>`);
       if (item.id === 'pauli') wrap.insertAdjacentHTML('beforeend', `<p class="note">${fill(c.after, {}, { html: true })}</p><p class="live">Limit: ${valueHTML(C.chandrasekhar_limit)}. This white dwarf: ${valueHTML(star.ending.remnant_mass)}.</p>`);
       if (item.id === 'iron_limit' && mode === 'genchem') {
         const h = document.createElement('div'); h.className = 'chart';
@@ -154,7 +154,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
       if (item.id === 'lightcurve') { const h = document.createElement('div'); h.className = 'chart'; lightCurve(h); wrap.appendChild(h); }
       if (item.id === 'horizon') wrap.insertAdjacentHTML('beforeend', horizonHTML());
       if (item.id === 'neutronstar') wrap.insertAdjacentHTML('beforeend', `<p class="live">Mass: ${valueHTML(star.ending.remnant_mass)}. Radius: about ${valueHTML(C.neutron_star_radius)}.</p>`);
-      if (item.id === 'clock') { wrap.insertAdjacentHTML('beforeend', `<div class="formula">${tex(T.formulas.clock)}</div>`); const h = document.createElement('div'); h.className = 'chart plot'; clockPlot(h); wrap.appendChild(h); }
+      if (item.id === 'clock') { wrap.insertAdjacentHTML('beforeend', `<div class="formula">${formula('clock')}</div>`); const h = document.createElement('div'); h.className = 'chart plot'; clockPlot(h); wrap.appendChild(h); }
     }
     if (!st.done || item.id === 'summary') { st.done = true; setTimeout(changed, 0); }
     return wrap;
@@ -163,38 +163,24 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     const star = run.star, M = star.ending.remnant_mass;
     const r = horizonKm(star);
     const G = C.gravitational_constant, c = C.speed_of_light, Ms = C.solar_mass;
-    return `<div class="formula">${tex(T.formulas.horizon)}</div>
+    return `<div class="formula">${formula('horizon')}</div>
       <p class="live">M = ${valueHTML(M)} × ${sciHTML(Ms.value, 6)} kg = ${sciHTML(M.value * Ms.value, 4)} kg<br>
       r<sub>s</sub> = 2 × ${sciHTML(G.value, 5)} m<sup>3</sup> kg<sup>−1</sup> s<sup>−2</sup> × ${sciHTML(M.value * Ms.value, 4)} kg ÷ (${plain(c.value, 9)} m/s)<sup>2</sup> = ${plain(r * 1000, 4)} m = ${plain(r, 3)} km</p>
       <p class="note">Check: ${valueHTML(C.horizon_radius_per_solar_mass)} × ${plain(M.value)} = ${plain(C.horizon_radius_per_solar_mass.value * M.value, 3)} km.</p>`;
   }
 
   function halflifeBody(item, st, changed) {
-    const q = T.halflife.questions.find((x) => x.id === item.id);
-    const hl = C[q.half_life];
-    const n = q.half_lives;
-    const time = { value: +(hl.value * n).toFixed(6), unit: hl.unit, source: `${n} × ${q.half_life}`, status: hl.status };
-    const ctx = { half_life: hl, time: valueText(time), n };
-    let options, answer;
-    if (q.ask === 'fraction') {
-      options = [1, 2, 3, 4].map((k) => ({ html: `1/${2 ** k} of the sample`, right: k === n }));
-      answer = `1/${2 ** n} of the sample`;
-    } else {
-      options = [1, 2, 3, 8].map((k) => ({ html: valueText({ value: +(hl.value * k).toFixed(6), unit: hl.unit }), right: k === n }));
-      answer = valueText(time);
-    }
-    const why = fill(q.why, { ...ctx, answer });
-    const body = choiceBody({ prompt: fill(q.text, ctx), options, why, wrong: 'Not quite.' }, st, changed);
-    body.insertAdjacentHTML('afterbegin', `<div class="formula">${tex(T.formulas.halflife)}</div>`);
+    const q = halflifeQuestion(item.id);
+    const options = q.options.map((o) => ({ html: esc(o.text), right: o.right }));
+    const body = choiceBody({ prompt: esc(q.prompt), options, why: q.why, wrong: 'Not quite.' }, st, changed);
+    body.insertAdjacentHTML('afterbegin', `<div class="formula">${formula('halflife')}</div>`);
     return body;
   }
   function originBody(item, st, changed) {
-    const q = T.origin_prompts.questions.find((x) => x.id === item.id);
-    const e = BY_SYMBOL[q.element], o = ORIGIN_BY_Z[e.Z];
-    const sources = o.sources.map((c) => ORIGIN.categories[c]);
-    const options = Object.entries(ORIGIN.categories).filter(([k]) => k !== 'none').map(([k, name]) => ({ html: `<i class="sw" data-origin="${k}" aria-hidden="true"></i><b>${ORIGIN_STYLE[k].letter}</b> ${esc(name)}`, right: o.sources.includes(k) }));
+    const q = originQuestion(item.id);
+    const options = q.options.map((o) => ({ html: `<i class="sw" data-origin="${o.key}" aria-hidden="true"></i><b>${ORIGIN_STYLE[o.key].letter}</b> ${esc(o.name)}`, right: o.right }));
     const draft = UNVERIFIED.has(ORIGIN._about.status) ? ' <span class="badge draft">Draft data</span>' : '';
-    const body = choiceBody({ prompt: esc(q.text) + draft, options, why: fill(T.origin_prompts.right, { name: e.name.toLowerCase(), sources: sources.join('; ') }), wrong: fill(T.origin_prompts.wrong, { name: e.name.toLowerCase() }) }, st, changed);
+    const body = choiceBody({ prompt: esc(q.prompt) + draft, options, why: q.right, wrong: q.wrong }, st, changed);
     return body;
   }
 
@@ -258,7 +244,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
     } else {
       const e = star.ending;
       let extra = '';
-      if (['whitedwarf', 'beyond', 'summary', 'nebula'].includes(beat.kind) && e.remnant === 'white dwarf') extra = `<div class="row"><span class="name">Radius</span><span class="num">${valueHTML(C.white_dwarf_radius)}</span></div><div class="row"><span class="name">Earth's radius, for size</span><span class="num">${valueHTML(C.earth_radius)}</span></div>`;
+      if (['whitedwarf', 'beyond', 'summary', 'nebula'].includes(beat.kind) && e.remnant === 'white dwarf') extra = `<div class="row"><span class="name">Radius</span><span class="num">${valueHTML(whiteDwarfRadius(star))}</span></div><div class="row"><span class="name">Earth's radius, for size</span><span class="num">${valueHTML(C.earth_radius)}</span></div>`;
       if (e.remnant === 'neutron star' && ['neutronstar', 'beyond', 'summary'].includes(beat.kind)) extra = `<div class="row"><span class="name">Radius</span><span class="num">${valueHTML(C.neutron_star_radius)}</span></div>`;
       if (e.remnant === 'black hole' && ['blackhole', 'beyond', 'summary'].includes(beat.kind)) extra = `<div class="row"><span class="name">Horizon radius</span><span class="num">${plain(horizonKm(star), 3)} km</span></div>`;
       host.innerHTML = `<div class="card">
@@ -280,7 +266,7 @@ export function createPanel({ mode, onGoto, onChange, reachedEnd = () => false }
       }
       if (mode === 'genchem' && e.remnant === 'black hole' && ['blackhole', 'beyond', 'summary'].includes(beat.kind)) {
         const h = document.createElement('div'); h.className = 'card';
-        h.innerHTML = `<h3 class="card-label">${esc(T.cards.clock.title)}</h3><p class="note">${esc(T.cards.clock.text)}</p><div class="formula">${tex(T.formulas.clock)}</div>`;
+        h.innerHTML = `<h3 class="card-label">${esc(T.cards.clock.title)}</h3><p class="note">${esc(T.cards.clock.text)}</p><div class="formula">${formula('clock')}</div>`;
         const c = document.createElement('div'); c.className = 'chart plot'; clockPlot(c); h.appendChild(c);
         host.appendChild(h);
       }

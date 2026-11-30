@@ -1,6 +1,8 @@
 # Review notes
 
-**Branch:** `claude/focused-allen-olkf6y`. The environment allowed only this working branch, so all of the build is on it; nothing has been merged into `main`, and no repository settings or hosting were changed.
+**Branch:** `claude/focused-allen-olkf6y`. The build is done on this working branch and reaches `main` through pull requests that the owner merges. The build changed no repository settings; the owner turned on GitHub Pages.
+
+**Decisions waiting for the owner** are gathered, with options and a recommendation for each, in `DECISIONS.md`.
 
 This file is for the owner and the physics reviewer. It lists every value that is still marked `to-verify` or `draft`, everything added to the data during the build, the text written during the build that the owner has not read yet, and the decisions the brief did not settle.
 
@@ -8,7 +10,7 @@ This file is for the owner and the physics reviewer. It lists every value that i
 
 - **On paper:** open `print.html` and print it (about 34 pages, black and white). It lists, for each star, every stage, value, unit, source and status; every equation with its energy; the constants, atomic masses and origin table; every sentence of science text the tool shows; the pre-lab readings and questions; and every flagged value, each with a notes column.
 - **In the tool:** add `?review=1` to the address (for example `index.html?mode=nuclear&star=m15&review=1`). Every value marked `to-verify` or `draft` gets a ⚑ and its source inline. Every value is a button: select it for “About this value” (source and status). The same parameter works on the pre-lab page.
-- **Regenerating this list:** `python3 tools/check.py --list` prints the flagged values. The count below matches the check script at the time of writing: **68**.
+- **Regenerating this list:** `python3 tools/check.py --list` prints the flagged values. The count below matches the check script at the time of writing: **79**.
 
 ## 1. Values marked to-verify or draft
 
@@ -19,6 +21,7 @@ This file is for the owner and the physics reviewer. It lists every value that i
 | to-verify | `constants/gravitational_constant` | 6.6743e-11 m^3 kg^-1 s^-2 | CODATA 2018 |  |
 | to-verify | `constants/solar_mass` | 1.98847e+30 kg | IAU nominal value GM_sun divided by CODATA 2018 G |  |
 | to-verify | `constants/solar_radius` | 695700.0 km | IAU 2015 nominal solar radius |  |
+| to-verify | `constants/sun_surface_temperature` | 5772.0 K | IAU 2015 nominal solar values (Resolution B3): effective temperature 5772 K; added during the build for the Sun drawn beside each star | yes |
 | to-verify | `constants/earth_radius` | 6371.0 km | mean Earth radius, textbook value |  |
 | to-verify | `constants/u_to_MeV` | 931.49410242 MeV/u | CODATA 2018 |  |
 | to-verify | `constants/wien_constant` | 0.002897771955 m K | CODATA 2018 (exact from SI constants) |  |
@@ -42,46 +45,56 @@ This file is for the owner and the physics reviewer. It lists every value that i
 | to-verify | `stars[0]/stages[1]/radius (m1 helium)` | 10.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
 | to-verify | `stars[0]/stages[1]/surface_temperature (m1 helium)` | 4700.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
 | to-verify | `stars[0]/ending/remnant_mass (m1)` | 0.6 solar masses | typical textbook figure, unchecked |  |
-| to-verify | `stars[1]/stages[0]/core_temperature (m15 hydrogen)` | 35000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[0]/duration (m15 hydrogen)` | 11000000.0 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[0]/radius (m15 hydrogen)` | 6.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[0]/surface_temperature (m15 hydrogen)` | 30000.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[1]/core_temperature (m15 helium)` | 180000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[1]/duration (m15 helium)` | 2000000.0 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[1]/radius (m15 helium)` | 500.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[1]/surface_temperature (m15 helium)` | 4000.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[2]/core_temperature (m15 carbon)` | 830000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[2]/duration (m15 carbon)` | 2000.0 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[2]/radius (m15 carbon)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[2]/surface_temperature (m15 carbon)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[3]/core_temperature (m15 neon)` | 1600000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[3]/duration (m15 neon)` | 0.7 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[3]/radius (m15 neon)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[3]/surface_temperature (m15 neon)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[4]/core_temperature (m15 oxygen)` | 1900000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[4]/duration (m15 oxygen)` | 2.6 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[4]/radius (m15 oxygen)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[4]/surface_temperature (m15 oxygen)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[5]/core_temperature (m15 silicon)` | 3300000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[5]/duration (m15 silicon)` | 18.0 days | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
-| to-verify | `stars[1]/stages[5]/radius (m15 silicon)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/stages[5]/surface_temperature (m15 silicon)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[1]/ending (m15)` | core-collapse supernova, neutron star | Standard textbook outcome for this mass; reviewer to confirm |  |
-| to-verify | `stars[1]/ending/remnant_mass (m15)` | 1.4 solar masses | typical textbook figure, unchecked |  |
-| to-verify | `stars[2]/stages[0]/radius (m25 hydrogen)` | 8.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[0]/surface_temperature (m25 hydrogen)` | 37000.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[1]/radius (m25 helium)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[1]/surface_temperature (m25 helium)` | 3800.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[2]/radius (m25 carbon)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[2]/surface_temperature (m25 carbon)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[3]/radius (m25 neon)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[3]/surface_temperature (m25 neon)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[4]/radius (m25 oxygen)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[4]/surface_temperature (m25 oxygen)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[5]/radius (m25 silicon)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| to-verify | `stars[2]/stages[5]/surface_temperature (m25 silicon)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
-| draft | `stars[2]/ending (m25)` | core-collapse supernova, black hole | Whether a star of 25 solar masses leaves a black hole depends on the model. Reviewer to rule, or to pick a different starting mass for the black hole case. |  |
-| draft | `stars[2]/ending/remnant_mass (m25)` | 5.0 solar masses | placeholder; the reviewer sets this |  |
+| to-verify | `stars[1]/stages[0]/core_temperature (m5 hydrogen)` | 27000000.0 K | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[0]/duration (m5 hydrogen)` | 100000000.0 years | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[0]/radius (m5 hydrogen)` | 3.0 solar radii | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[0]/surface_temperature (m5 hydrogen)` | 16000.0 K | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[1]/core_temperature (m5 helium)` | 130000000.0 K | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[1]/duration (m5 helium)` | 20000000.0 years | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[1]/radius (m5 helium)` | 40.0 solar radii | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/stages[1]/surface_temperature (m5 helium)` | 5000.0 K | typical value for a star of about 5 solar masses, added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[1]/ending/remnant_mass (m5)` | 0.9 solar masses | typical value for the white dwarf left by a star of about 5 solar masses, as remembered during the build; no reference checked yet | yes |
+| to-verify | `stars[1]/ending/remnant_radius (m5)` | 6000.0 km | estimated during the build from the Nauenberg (1972) approximation to the white dwarf mass-radius relation, as remembered; to be checked against a table of white dwarf radii | yes |
+| to-verify | `stars[2]/stages[0]/core_temperature (m15 hydrogen)` | 35000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[0]/duration (m15 hydrogen)` | 11000000.0 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[0]/radius (m15 hydrogen)` | 6.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[0]/surface_temperature (m15 hydrogen)` | 30000.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[1]/core_temperature (m15 helium)` | 180000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[1]/duration (m15 helium)` | 2000000.0 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[1]/radius (m15 helium)` | 500.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[1]/surface_temperature (m15 helium)` | 4000.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[2]/core_temperature (m15 carbon)` | 830000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[2]/duration (m15 carbon)` | 2000.0 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[2]/radius (m15 carbon)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[2]/surface_temperature (m15 carbon)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[3]/core_temperature (m15 neon)` | 1600000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[3]/duration (m15 neon)` | 0.7 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[3]/radius (m15 neon)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[3]/surface_temperature (m15 neon)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[4]/core_temperature (m15 oxygen)` | 1900000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[4]/duration (m15 oxygen)` | 2.6 years | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[4]/radius (m15 oxygen)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[4]/surface_temperature (m15 oxygen)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[5]/core_temperature (m15 silicon)` | 3300000000.0 K | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[5]/duration (m15 silicon)` | 18.0 days | Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper |  |
+| to-verify | `stars[2]/stages[5]/radius (m15 silicon)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/stages[5]/surface_temperature (m15 silicon)` | 3600.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[2]/ending (m15)` | core-collapse supernova, neutron star | Standard textbook outcome for this mass; reviewer to confirm |  |
+| to-verify | `stars[2]/ending/remnant_mass (m15)` | 1.4 solar masses | typical textbook figure, unchecked |  |
+| to-verify | `stars[3]/stages[0]/radius (m25 hydrogen)` | 8.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[0]/surface_temperature (m25 hydrogen)` | 37000.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[1]/radius (m25 helium)` | 800.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[1]/surface_temperature (m25 helium)` | 3800.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[2]/radius (m25 carbon)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[2]/surface_temperature (m25 carbon)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[3]/radius (m25 neon)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[3]/surface_temperature (m25 neon)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[4]/radius (m25 oxygen)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[4]/surface_temperature (m25 oxygen)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[5]/radius (m25 silicon)` | 1100.0 solar radii | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| to-verify | `stars[3]/stages[5]/surface_temperature (m25 silicon)` | 3500.0 K | typical value added during the build from general textbook ranges; no reference checked yet | yes |
+| draft | `stars[3]/ending (m25)` | core-collapse supernova, black hole | Whether a star of 25 solar masses leaves a black hole depends on the model. Reviewer to rule, or to pick a different starting mass for the black hole case. |  |
+| draft | `stars[3]/ending/remnant_mass (m25)` | 5.0 solar masses | placeholder; the reviewer sets this |  |
 | to-verify | `spectral_lines (all nine lines)` | nm | Air wavelengths as printed in general chemistry textbooks; unchecked against NIST. One field per line, so vacuum values can be swapped in. |  |
 | draft | `origin (data/origin/origin.json, all 118 elements)` | categories | Draft assignment written from memory of Jennifer Johnson's Origin of the Elements chart. It has NOT been transcribed from the chart. Replace it with a checked transcription before any student sees the tool. |  |
 
@@ -89,8 +102,9 @@ This file is for the owner and the physics reviewer. It lists every value that i
 
 All additions carry a `source` and a status of `to-verify` or `draft`. No source was invented: where no reference was checked, the source says so.
 
+- **`data/stars.json`**, a fourth star: **5 solar masses** (`m5`), added on the owner's request for more stars. It is marked `optional`, so the completion code still needs only the first three; every value is `to-verify`, with a source that says no reference was checked. It also brings `ending.remnant_radius`, a white dwarf radius for this star (about 6,000 km for 0.9 solar masses, from the Nauenberg approximation as remembered): a heavier white dwarf is smaller, so the general `white_dwarf_radius` (7,000 km) is used only where a star has no value of its own.
 - **`data/stars.json`**: a `radius` (solar radii) and a `surface_temperature` (K) for every stage of every star, because the brief asks for the star's color and size to change by stage and for Wien's law from the surface temperature. The Sun's values follow the IAU 2015 nominal values; the others are typical textbook figures, marked as such. The giant and supergiant radii are the least certain.
-- **`data/constants.json`**: `planck_constant` and `boltzmann_constant` (SI, for the blackbody curve), `hydrogen_molar_mass` (1.00794 g/mol, the value `tools/check.py` uses) and `h2_molar_mass`, `days_per_year` and `days_per_month` (for the timeline's log scale), `visible_range`, and `display_rgb_wavelengths` (a rendering choice for the star's on-screen color, marked `draft`).
+- **`data/constants.json`**: `sun_surface_temperature` (5772 K, IAU 2015 nominal, for the color of the Sun drawn beside each star), `planck_constant` and `boltzmann_constant` (SI, for the blackbody curve), `hydrogen_molar_mass` (1.00794 g/mol, the value `tools/check.py` uses) and `h2_molar_mass`, `days_per_year` and `days_per_month` (for the timeline's log scale), `visible_range`, and `display_rgb_wavelengths` (a rendering choice for the star's on-screen color, marked `draft`).
 - **`data/text.json`** (new file): every sentence of science text the tool shows (captions, cards, feedback, questions, the description of the 3D view, the About box) and the formulas as TeX. Status `draft`.
 - **`data/prelab.json`**: a `reading` for each section (the pre-lab prose), `diagram` labels and explorer `help` text. The `points`, explorers and questions are unchanged.
 - **`data/config.json`**: `minutes_per_star` (15, an estimate for the pre-lab's “Before you start”), with a note.
@@ -103,10 +117,12 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 - `tools/build-prelab.mjs`: the text descriptions (`aria-label`) of the seven pre-lab diagrams.
 - `index.html`: the start screen, the Graphics and About dialogs, and the privacy note.
 - `src/codescreen.js`: the code screen.
+- `data/worksheet.json`: the worksheets' headings, instructions and the choice of what they cover (the equations of the 1 and 15 solar mass runs; three reactions for the energy part). The questions and answers themselves are the tool's own (`src/questions.js`).
+- `index.html`: the “Without a connection” note in the About box.
 
 ## 4. Open questions for the reviewer
 
-- **25 solar masses:** the data leaves open whether this star leaves a black hole (`stars[2]/ending`, `draft`) and sets a placeholder remnant mass of 5 solar masses. The horizon radius on screen (14.8 km) follows from that mass.
+- **25 solar masses:** the data leaves open whether this star leaves a black hole (`stars[3]/ending`, `draft`) and sets a placeholder remnant mass of 5 solar masses. The horizon radius on screen (14.8 km) follows from that mass.
 - **Nickel-56 decay (`d1`):** the data notes that electron capture is the main channel and that the reviewer decides which form the tool shows. The tool shows the equation as it is in the data (electron capture).
 - **Origin table:** draft data written from memory of the published chart. The periodic table shows a “Draft data” badge on the origin coloring, and the closing prompts in Elements mode are answered from it.
 - **Reaction energies** include positron annihilation (atomic masses); the tool says so wherever an energy appears. Steps with negative energies (`he1`, `c3`, `ne1`, `ec1`) are shown as steps that absorb energy.
@@ -114,7 +130,7 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 
 ## 5. Rendering choices (not science values)
 
-These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
+The Sun beside each star and the whole star beside the cut-open one are drawn at the true scale of the data (the scale bar follows when both stars are made smaller to fit); only their placement is chosen. When the Sun would be under 3 pixels across, a ring marks where it would be and the label says it would be smaller than a dot. When the star is less than twice the Sun's radius, the Sun is not drawn. These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
 
 ## 6. Proofreading notes (second night)
 
@@ -152,12 +168,14 @@ Left for the owner or the reviewer, because they are simplifications rather than
 - The code is also offered on the start screen once all three stars in a mode are finished.
 - Switching stars in the top bar asks first if answered work on an unfinished star would be lost.
 - Below 560 px the periodic table scrolls sideways instead of shrinking its cells below reading size.
-- KaTeX stays, for the formula cards (as in the earlier lab).
+- KaTeX stays, for the formula cards (as in the earlier lab), but it runs when `app.js` is built (`tools/build-app.mjs`): the page loads KaTeX's style sheet and fonts and none of its code, which makes the first load about a quarter smaller. A formula KaTeX cannot read stops the build.
 - The test scripts in `test/` need Playwright and a static server; they are not part of `npm run build`.
 - Sound is added for effect (space carries no sound), and the tool says so when sound is turned on. It is off by default.
 - With `prefers-reduced-motion`, the zooms between scales and the star's change of size happen at once instead of sweeping; the supernova gets a dim fade instead of a flash.
 - If the graphics check cannot collect 90 frames within its time limit, it judges the device on the frames it did get (at least 15), so a weak device lands on Low instead of staying on Medium.
 - Every font the page can use is preloaded, so nothing is requested after the page has loaded.
+- Screen readers: the hidden description of the 3D view is read once per beat (and when the cutaway is turned on or off), after the view has settled, instead of at every step of a zoom; the visible copy in the Star tab still follows the view. It now names the star by its mass (“Helium burning: the star of 15 solar masses appears orange-red…”) instead of its main-sequence description, which was wrong after the first stage. The “Now” badge is read as “, now”; the visible digits of the blank are not read twice; the balance sums are read with pauses; the item list says “to do” instead of “open”; the clock plot is a slider whose value is read out; the periodic table's card is no longer a live region, since each cell's name already says everything on the card. Checked with the accessibility tree in Chromium, not with a screen reader on a real device.
+- Use without a connection: `sw.js` keeps the site's own files once a page has been opened online. Online it always fetches the newest files first and uses its copy only when the network is off or takes longer than four seconds, so a corrected value reaches students on their next load. The About box says so under “Without a connection”.
 - The origin colors are lighter than a first draft so the dark symbols in colored cells keep at least 4.5:1 contrast, even on a pattern stripe.
 - The cutaway's layer names sit in a column beside the star with leader lines to each layer.
 - On High and Medium the view goes through three.js post-processing (render, light bending, bloom, tone mapping); Low renders directly and skips bloom.

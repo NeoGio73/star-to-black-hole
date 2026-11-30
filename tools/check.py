@@ -129,6 +129,15 @@ for s in stars:
         for sym in [st["fuel"]] + st["products"]:
             ok(sym in symbols, "%s/%s: unknown element %s" % (s["id"], st["id"], sym))
 ok(remnants == {"white dwarf", "neutron star", "black hole"}, "the three endings are not all present: %s" % sorted(remnants))
+required = [s for s in stars if not s.get("optional")]
+ok(all(isinstance(s.get("optional", False), bool) for s in stars), "a star's optional flag must be true or false")
+ok(len(required) >= 3, "the completion code needs at least three stars")
+ok({s["ending"]["remnant"] for s in required} == {"white dwarf", "neutron star", "black hole"}, "the stars the code needs must reach all three endings")
+ok(len({s["id"] for s in stars}) == len(stars), "two stars share an id")
+for s in stars:
+    rr = s["ending"].get("remnant_radius")
+    if rr is not None:
+        ok(s["ending"]["remnant"] == "white dwarf" and rr.get("unit") == "km", "%s: remnant_radius is for a white dwarf, in km" % s["id"])
 
 
 # 6: every value object has a source and a status
@@ -189,6 +198,23 @@ for m_, cfg in config["modes"].items():
 ok(len(prefixes) == 3, "the three modes must have different code prefixes")
 ok(not prefixes & {"DA", "LM", "RR", "SL", "TR"}, "a code prefix repeats one used by an earlier game")
 ok(bool(config.get("title")), "config has no title")
+
+# 11: worksheets
+ws = load("worksheet.json")
+star_ids = {s_["id"] for s_ in stars}
+ok(ws.get("_about", {}).get("status") in ("draft", "to-verify", "sourced"), "worksheet.json has no status")
+for sid in ws["equations"]["stars"]:
+    ok(sid in star_ids, "worksheet: unknown star %s" % sid)
+for rid in ws["energy"]["reactions"]:
+    ok(rid in by_id, "worksheet: unknown reaction %s" % rid)
+    if rid in by_id:
+        ok(all("p" not in t or t["p"] == "gamma" for t in by_id[rid]["lhs"] + by_id[rid]["rhs"]), "worksheet: energy reaction %s has a lepton; its atomic-mass sum needs electron bookkeeping" % rid)
+        for t in by_id[rid]["lhs"] + by_id[rid]["rhs"]:
+            if "s" in t:
+                ok("%s-%d" % (t["s"], t["A"]) in masses, "worksheet: no atomic mass for %s-%d" % (t["s"], t["A"]))
+for c in ws["energy"]["constants"]:
+    ok(c in constants, "worksheet: unknown constant %s" % c)
+ok(set(ws["equations"]["missing"]) == {"A", "Z", "symbol"}, "worksheet: a label for each kind of blank")
 
 # 8: no film or franchise words
 def scan(path):
