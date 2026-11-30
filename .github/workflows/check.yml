@@ -61,6 +61,8 @@ jobs:
         run: node test/nowebgl.mjs
       - name: Accessibility audit (axe-core, WCAG 2.2 A and AA)
         run: node test/a11y.mjs
+      - name: Pause off, switching stars, resizing, sound, review marks
+        run: node test/paths.mjs
       - name: Every star in every mode, by keyboard only
         run: node test/keyboard.mjs
       - name: Wrong answers never trap the student

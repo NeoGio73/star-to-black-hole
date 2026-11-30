@@ -190,7 +190,7 @@ function startRun(m, sId) {
   director.onHold = onHold;
   director.onBeatChange = () => { if (panel) panel.beatChanged(); sound.beat(director.current.kind); };
   if (!panel) {
-    panel = createPanel({ mode, onGoto: gotoItem, onChange: onItemChange });
+    panel = createPanel({ mode, onGoto: gotoItem, onChange: onItemChange, reachedEnd: () => !!run && maxBeat >= run.beats.length - 1 });
     if (mode === 'genchem') genchem = createGenchem({ host: $('panel-energy'), light: $('panel-light') });
   }
   panel.setRun(run, director);
@@ -223,7 +223,8 @@ function onHold(item) {
 function onItemChange(item, st) {
   if (st.done && item.needs) {
     sound[st.revealed ? 'reveal' : 'right']();
-    if (director.held && director.item === item && lastInput === 'key') setTimeout(() => $('btn-play').focus({ preventScroll: true }), 60);
+    // keyboard users go on to Continue, or, once the run has reached its end, to the next open item
+    if (director.held && director.item === item && lastInput === 'key') setTimeout(() => (document.querySelector('#eq-now .after-actions button') || $('btn-play')).focus({ preventScroll: true }), 60);
   } else if (item.needs && st.tries) sound.wrong();
   checkFinished();
   sync();
