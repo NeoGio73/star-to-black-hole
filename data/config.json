@@ -1,0 +1,34 @@
+{
+  "title": "Star to Black Hole",
+  "title_note": "Working title. Change it here only; nothing else in the repository spells it out.",
+  "modes": {
+    "elements": {
+      "label": "Elements",
+      "for": "Introductory chemistry: the periodic table",
+      "extra_credit_points": 3,
+      "code_prefix": "BE",
+      "code_secret": "K1oE8E3vCARzFefNm9m9SadY"
+    },
+    "nuclear": {
+      "label": "Nuclear equations",
+      "for": "Introductory chemistry: nuclear chemistry",
+      "extra_credit_points": 3,
+      "code_prefix": "BN",
+      "code_secret": "A9davwtRhmTABaUvkrBLymnv"
+    },
+    "genchem": {
+      "label": "Energy and light",
+      "for": "General Chemistry I",
+      "extra_credit_points": 6,
+      "code_prefix": "BG",
+      "code_secret": "uSFXXxprJBqUgf4wgTZ7tEMj"
+    }
+  },
+  "extra_credit_note": "Owner's first figure is 6 points for the whole tool, possibly more later. Split here as 3 + 3 for the two introductory visits and 6 for General Chemistry I. The owner confirms or changes these numbers.",
+  "features": {
+    "completion_code": true,
+    "code_registered": false,
+    "code_note": "Same scheme as the owner's other games. The three prefixes and secrets are new and are not yet in the instructor's private checker; set code_registered to true once they are."
+  },
+  "prelab_minutes": 15
+}

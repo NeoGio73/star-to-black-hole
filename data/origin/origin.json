@@ -1,0 +1,883 @@
+{
+  "_about": {
+    "status": "draft",
+    "what": "Main cosmic source or sources of each element, most important first.",
+    "source": "Draft assignment written from memory of Jennifer Johnson's Origin of the Elements chart. It has NOT been transcribed from the chart. Replace it with a checked transcription before any student sees the tool.",
+    "license": "CC BY-SA 4.0 (this folder only); see LICENSE and CREDITS.md here."
+  },
+  "categories": {
+    "bigbang": "Big Bang fusion",
+    "cosmicray": "Cosmic ray fission",
+    "lowmass": "Dying low-mass stars",
+    "massive": "Exploding massive stars",
+    "whitedwarf": "Exploding white dwarfs",
+    "merger": "Merging neutron stars",
+    "none": "No stable isotopes (made by radioactive decay or in the laboratory)"
+  },
+  "elements": [
+    {
+      "Z": 1,
+      "symbol": "H",
+      "sources": [
+        "bigbang"
+      ]
+    },
+    {
+      "Z": 2,
+      "symbol": "He",
+      "sources": [
+        "bigbang",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 3,
+      "symbol": "Li",
+      "sources": [
+        "lowmass",
+        "bigbang",
+        "cosmicray"
+      ]
+    },
+    {
+      "Z": 4,
+      "symbol": "Be",
+      "sources": [
+        "cosmicray"
+      ]
+    },
+    {
+      "Z": 5,
+      "symbol": "B",
+      "sources": [
+        "cosmicray"
+      ]
+    },
+    {
+      "Z": 6,
+      "symbol": "C",
+      "sources": [
+        "lowmass",
+        "massive"
+      ]
+    },
+    {
+      "Z": 7,
+      "symbol": "N",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 8,
+      "symbol": "O",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 9,
+      "symbol": "F",
+      "sources": [
+        "massive",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 10,
+      "symbol": "Ne",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 11,
+      "symbol": "Na",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 12,
+      "symbol": "Mg",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 13,
+      "symbol": "Al",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 14,
+      "symbol": "Si",
+      "sources": [
+        "massive",
+        "whitedwarf"
+      ]
+    },
+    {
+      "Z": 15,
+      "symbol": "P",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 16,
+      "symbol": "S",
+      "sources": [
+        "massive",
+        "whitedwarf"
+      ]
+    },
+    {
+      "Z": 17,
+      "symbol": "Cl",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 18,
+      "symbol": "Ar",
+      "sources": [
+        "massive",
+        "whitedwarf"
+      ]
+    },
+    {
+      "Z": 19,
+      "symbol": "K",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 20,
+      "symbol": "Ca",
+      "sources": [
+        "massive",
+        "whitedwarf"
+      ]
+    },
+    {
+      "Z": 21,
+      "symbol": "Sc",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 22,
+      "symbol": "Ti",
+      "sources": [
+        "massive",
+        "whitedwarf"
+      ]
+    },
+    {
+      "Z": 23,
+      "symbol": "V",
+      "sources": [
+        "whitedwarf",
+        "massive"
+      ]
+    },
+    {
+      "Z": 24,
+      "symbol": "Cr",
+      "sources": [
+        "whitedwarf",
+        "massive"
+      ]
+    },
+    {
+      "Z": 25,
+      "symbol": "Mn",
+      "sources": [
+        "whitedwarf",
+        "massive"
+      ]
+    },
+    {
+      "Z": 26,
+      "symbol": "Fe",
+      "sources": [
+        "whitedwarf",
+        "massive"
+      ]
+    },
+    {
+      "Z": 27,
+      "symbol": "Co",
+      "sources": [
+        "massive",
+        "whitedwarf"
+      ]
+    },
+    {
+      "Z": 28,
+      "symbol": "Ni",
+      "sources": [
+        "whitedwarf",
+        "massive"
+      ]
+    },
+    {
+      "Z": 29,
+      "symbol": "Cu",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 30,
+      "symbol": "Zn",
+      "sources": [
+        "massive"
+      ]
+    },
+    {
+      "Z": 31,
+      "symbol": "Ga",
+      "sources": [
+        "massive",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 32,
+      "symbol": "Ge",
+      "sources": [
+        "massive",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 33,
+      "symbol": "As",
+      "sources": [
+        "massive",
+        "merger"
+      ]
+    },
+    {
+      "Z": 34,
+      "symbol": "Se",
+      "sources": [
+        "massive",
+        "merger"
+      ]
+    },
+    {
+      "Z": 35,
+      "symbol": "Br",
+      "sources": [
+        "merger",
+        "massive"
+      ]
+    },
+    {
+      "Z": 36,
+      "symbol": "Kr",
+      "sources": [
+        "massive",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 37,
+      "symbol": "Rb",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 38,
+      "symbol": "Sr",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 39,
+      "symbol": "Y",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 40,
+      "symbol": "Zr",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 41,
+      "symbol": "Nb",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 42,
+      "symbol": "Mo",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 43,
+      "symbol": "Tc",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 44,
+      "symbol": "Ru",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 45,
+      "symbol": "Rh",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 46,
+      "symbol": "Pd",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 47,
+      "symbol": "Ag",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 48,
+      "symbol": "Cd",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 49,
+      "symbol": "In",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 50,
+      "symbol": "Sn",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 51,
+      "symbol": "Sb",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 52,
+      "symbol": "Te",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 53,
+      "symbol": "I",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 54,
+      "symbol": "Xe",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 55,
+      "symbol": "Cs",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 56,
+      "symbol": "Ba",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 57,
+      "symbol": "La",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 58,
+      "symbol": "Ce",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 59,
+      "symbol": "Pr",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 60,
+      "symbol": "Nd",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 61,
+      "symbol": "Pm",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 62,
+      "symbol": "Sm",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 63,
+      "symbol": "Eu",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 64,
+      "symbol": "Gd",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 65,
+      "symbol": "Tb",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 66,
+      "symbol": "Dy",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 67,
+      "symbol": "Ho",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 68,
+      "symbol": "Er",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 69,
+      "symbol": "Tm",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 70,
+      "symbol": "Yb",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 71,
+      "symbol": "Lu",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 72,
+      "symbol": "Hf",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 73,
+      "symbol": "Ta",
+      "sources": [
+        "merger",
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 74,
+      "symbol": "W",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 75,
+      "symbol": "Re",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 76,
+      "symbol": "Os",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 77,
+      "symbol": "Ir",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 78,
+      "symbol": "Pt",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 79,
+      "symbol": "Au",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 80,
+      "symbol": "Hg",
+      "sources": [
+        "lowmass",
+        "merger"
+      ]
+    },
+    {
+      "Z": 81,
+      "symbol": "Tl",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 82,
+      "symbol": "Pb",
+      "sources": [
+        "lowmass"
+      ]
+    },
+    {
+      "Z": 83,
+      "symbol": "Bi",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 84,
+      "symbol": "Po",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 85,
+      "symbol": "At",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 86,
+      "symbol": "Rn",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 87,
+      "symbol": "Fr",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 88,
+      "symbol": "Ra",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 89,
+      "symbol": "Ac",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 90,
+      "symbol": "Th",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 91,
+      "symbol": "Pa",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 92,
+      "symbol": "U",
+      "sources": [
+        "merger"
+      ]
+    },
+    {
+      "Z": 93,
+      "symbol": "Np",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 94,
+      "symbol": "Pu",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 95,
+      "symbol": "Am",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 96,
+      "symbol": "Cm",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 97,
+      "symbol": "Bk",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 98,
+      "symbol": "Cf",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 99,
+      "symbol": "Es",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 100,
+      "symbol": "Fm",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 101,
+      "symbol": "Md",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 102,
+      "symbol": "No",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 103,
+      "symbol": "Lr",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 104,
+      "symbol": "Rf",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 105,
+      "symbol": "Db",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 106,
+      "symbol": "Sg",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 107,
+      "symbol": "Bh",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 108,
+      "symbol": "Hs",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 109,
+      "symbol": "Mt",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 110,
+      "symbol": "Ds",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 111,
+      "symbol": "Rg",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 112,
+      "symbol": "Cn",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 113,
+      "symbol": "Nh",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 114,
+      "symbol": "Fl",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 115,
+      "symbol": "Mc",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 116,
+      "symbol": "Lv",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 117,
+      "symbol": "Ts",
+      "sources": [
+        "none"
+      ]
+    },
+    {
+      "Z": 118,
+      "symbol": "Og",
+      "sources": [
+        "none"
+      ]
+    }
+  ]
+}

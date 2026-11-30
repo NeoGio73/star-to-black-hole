@@ -1,0 +1,1399 @@
+{
+  "_about": {
+    "what": "Every nuclear equation the tool shows. Terms with 's' are nuclides (symbol, mass number A, atomic number Z, coefficient n); terms with 'p' are particles. 'blank' names the term and the part hidden for the student in the nuclear-equation modes.",
+    "particles": {
+      "positron": {
+        "A": 0,
+        "Z": 1
+      },
+      "electron": {
+        "A": 0,
+        "Z": -1
+      },
+      "neutrino": {
+        "A": 0,
+        "Z": 0
+      },
+      "antineutrino": {
+        "A": 0,
+        "Z": 0
+      },
+      "gamma": {
+        "A": 0,
+        "Z": 0
+      }
+    }
+  },
+  "reactions": [
+    {
+      "id": "pp1",
+      "stage": "hydrogen-pp",
+      "kind": "fusion",
+      "label": "Two protons fuse; one becomes a neutron by positron emission",
+      "lhs": [
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "H",
+          "A": 2,
+          "Z": 1,
+          "n": 1
+        },
+        {
+          "p": "positron",
+          "n": 1
+        },
+        {
+          "p": "neutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": 1.442,
+      "q_kJ_per_mol": 139200000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "pp2",
+      "stage": "hydrogen-pp",
+      "kind": "fusion",
+      "label": "Deuterium captures a proton",
+      "lhs": [
+        {
+          "s": "H",
+          "A": 2,
+          "Z": 1,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "He",
+          "A": 3,
+          "Z": 2,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 5.493,
+      "q_kJ_per_mol": 530000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "pp3",
+      "stage": "hydrogen-pp",
+      "kind": "fusion",
+      "label": "Two helium-3 nuclei make helium-4 and return two protons",
+      "lhs": [
+        {
+          "s": "He",
+          "A": 3,
+          "Z": 2,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 2
+        }
+      ],
+      "q_MeV": 12.86,
+      "q_kJ_per_mol": 1241000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "ppnet",
+      "stage": "hydrogen-pp",
+      "kind": "net",
+      "label": "Net result of hydrogen burning",
+      "lhs": [
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 4
+        }
+      ],
+      "rhs": [
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        },
+        {
+          "p": "positron",
+          "n": 2
+        },
+        {
+          "p": "neutrino",
+          "n": 2
+        }
+      ],
+      "q_MeV": 26.731,
+      "q_kJ_per_mol": 2579000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "note": "Equal to 2 x pp1 + 2 x pp2 + pp3. The check script confirms the sum."
+    },
+    {
+      "id": "cno1",
+      "stage": "hydrogen-cno",
+      "kind": "fusion",
+      "label": "Carbon-12 captures a proton",
+      "lhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "N",
+          "A": 13,
+          "Z": 7,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 1.943,
+      "q_kJ_per_mol": 187500000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "cno2",
+      "stage": "hydrogen-cno",
+      "kind": "decay",
+      "label": "Nitrogen-13 decays by positron emission",
+      "lhs": [
+        {
+          "s": "N",
+          "A": 13,
+          "Z": 7,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "C",
+          "A": 13,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "p": "positron",
+          "n": 1
+        },
+        {
+          "p": "neutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": 2.22,
+      "q_kJ_per_mol": 214200000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      }
+    },
+    {
+      "id": "cno3",
+      "stage": "hydrogen-cno",
+      "kind": "fusion",
+      "label": "Carbon-13 captures a proton",
+      "lhs": [
+        {
+          "s": "C",
+          "A": 13,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "N",
+          "A": 14,
+          "Z": 7,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.551,
+      "q_kJ_per_mol": 728500000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "cno4",
+      "stage": "hydrogen-cno",
+      "kind": "fusion",
+      "label": "Nitrogen-14 captures a proton (the slowest step)",
+      "lhs": [
+        {
+          "s": "N",
+          "A": 14,
+          "Z": 7,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "O",
+          "A": 15,
+          "Z": 8,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.297,
+      "q_kJ_per_mol": 704000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "cno5",
+      "stage": "hydrogen-cno",
+      "kind": "decay",
+      "label": "Oxygen-15 decays by positron emission",
+      "lhs": [
+        {
+          "s": "O",
+          "A": 15,
+          "Z": 8,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "N",
+          "A": 15,
+          "Z": 7,
+          "n": 1
+        },
+        {
+          "p": "positron",
+          "n": 1
+        },
+        {
+          "p": "neutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": 2.754,
+      "q_kJ_per_mol": 265700000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      }
+    },
+    {
+      "id": "cno6",
+      "stage": "hydrogen-cno",
+      "kind": "fusion",
+      "label": "Nitrogen-15 captures a proton and releases helium-4; carbon-12 is returned",
+      "lhs": [
+        {
+          "s": "N",
+          "A": 15,
+          "Z": 7,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "q_MeV": 4.965,
+      "q_kJ_per_mol": 479100000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 1,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "cnonet",
+      "stage": "hydrogen-cno",
+      "kind": "net",
+      "label": "Net result of the CNO cycle: carbon is a catalyst",
+      "lhs": [
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 4
+        }
+      ],
+      "rhs": [
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        },
+        {
+          "p": "positron",
+          "n": 2
+        },
+        {
+          "p": "neutrino",
+          "n": 2
+        }
+      ],
+      "q_MeV": 26.731,
+      "q_kJ_per_mol": 2579000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "note": "Equal to the sum of cno1 to cno6. The check script confirms the sum."
+    },
+    {
+      "id": "he1",
+      "stage": "helium",
+      "kind": "fusion",
+      "label": "Two helium-4 nuclei form beryllium-8, which is unstable",
+      "lhs": [
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Be",
+          "A": 8,
+          "Z": 4,
+          "n": 1
+        }
+      ],
+      "q_MeV": -0.092,
+      "q_kJ_per_mol": -8861000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      },
+      "note": "Slightly endothermic: beryllium-8 falls apart again unless a third helium-4 arrives first."
+    },
+    {
+      "id": "he2",
+      "stage": "helium",
+      "kind": "fusion",
+      "label": "Beryllium-8 captures a third helium-4",
+      "lhs": [
+        {
+          "s": "Be",
+          "A": 8,
+          "Z": 4,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.367,
+      "q_kJ_per_mol": 710800000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "henet",
+      "stage": "helium",
+      "kind": "net",
+      "label": "Net result: the triple-alpha process",
+      "lhs": [
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 3
+        }
+      ],
+      "rhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.275,
+      "q_kJ_per_mol": 701900000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "note": "Equal to he1 + he2."
+    },
+    {
+      "id": "he3",
+      "stage": "helium",
+      "kind": "fusion",
+      "label": "Carbon-12 captures helium-4",
+      "lhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "O",
+          "A": 16,
+          "Z": 8,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.162,
+      "q_kJ_per_mol": 691000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "c1",
+      "stage": "carbon",
+      "kind": "fusion",
+      "label": "Two carbon-12 nuclei make neon-20 and helium-4",
+      "lhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Ne",
+          "A": 20,
+          "Z": 10,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "q_MeV": 4.617,
+      "q_kJ_per_mol": 445500000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "c2",
+      "stage": "carbon",
+      "kind": "fusion",
+      "label": "Two carbon-12 nuclei make sodium-23 and a proton",
+      "lhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Na",
+          "A": 23,
+          "Z": 11,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "q_MeV": 2.241,
+      "q_kJ_per_mol": 216200000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "c3",
+      "stage": "carbon",
+      "kind": "fusion",
+      "label": "Two carbon-12 nuclei make magnesium-23 and a neutron",
+      "lhs": [
+        {
+          "s": "C",
+          "A": 12,
+          "Z": 6,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Mg",
+          "A": 23,
+          "Z": 12,
+          "n": 1
+        },
+        {
+          "s": "n",
+          "A": 1,
+          "Z": 0,
+          "n": 1
+        }
+      ],
+      "q_MeV": -2.598,
+      "q_kJ_per_mol": -250600000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      },
+      "note": "Endothermic branch; optional in the tool."
+    },
+    {
+      "id": "ne1",
+      "stage": "neon",
+      "kind": "photodisintegration",
+      "label": "A gamma ray breaks neon-20 into oxygen-16 and helium-4",
+      "lhs": [
+        {
+          "s": "Ne",
+          "A": 20,
+          "Z": 10,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "O",
+          "A": 16,
+          "Z": 8,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "q_MeV": -4.73,
+      "q_kJ_per_mol": -456400000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      },
+      "note": "Endothermic. The helium-4 released is captured by another neon-20 (ne2), and the pair together release energy."
+    },
+    {
+      "id": "ne2",
+      "stage": "neon",
+      "kind": "fusion",
+      "label": "Neon-20 captures helium-4",
+      "lhs": [
+        {
+          "s": "Ne",
+          "A": 20,
+          "Z": 10,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Mg",
+          "A": 24,
+          "Z": 12,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 9.317,
+      "q_kJ_per_mol": 898900000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "o1",
+      "stage": "oxygen",
+      "kind": "fusion",
+      "label": "Two oxygen-16 nuclei make silicon-28 and helium-4",
+      "lhs": [
+        {
+          "s": "O",
+          "A": 16,
+          "Z": 8,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Si",
+          "A": 28,
+          "Z": 14,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "q_MeV": 9.594,
+      "q_kJ_per_mol": 925700000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "o2",
+      "stage": "oxygen",
+      "kind": "fusion",
+      "label": "Two oxygen-16 nuclei make phosphorus-31 and a proton",
+      "lhs": [
+        {
+          "s": "O",
+          "A": 16,
+          "Z": 8,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "P",
+          "A": 31,
+          "Z": 15,
+          "n": 1
+        },
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.678,
+      "q_kJ_per_mol": 740800000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "o3",
+      "stage": "oxygen",
+      "kind": "fusion",
+      "label": "Two oxygen-16 nuclei make sulfur-31 and a neutron",
+      "lhs": [
+        {
+          "s": "O",
+          "A": 16,
+          "Z": 8,
+          "n": 2
+        }
+      ],
+      "rhs": [
+        {
+          "s": "S",
+          "A": 31,
+          "Z": 16,
+          "n": 1
+        },
+        {
+          "s": "n",
+          "A": 1,
+          "Z": 0,
+          "n": 1
+        }
+      ],
+      "q_MeV": 1.497,
+      "q_kJ_per_mol": 144500000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      }
+    },
+    {
+      "id": "si1",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Silicon-28 captures helium-4",
+      "lhs": [
+        {
+          "s": "Si",
+          "A": 28,
+          "Z": 14,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "S",
+          "A": 32,
+          "Z": 16,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 6.948,
+      "q_kJ_per_mol": 670300000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      },
+      "note": "Simplification: real silicon burning is a rearrangement in which gamma rays break some nuclei apart and the pieces are captured by others. The ladder shows the net climb to nickel-56."
+    },
+    {
+      "id": "si2",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Sulfur-32 captures helium-4",
+      "lhs": [
+        {
+          "s": "S",
+          "A": 32,
+          "Z": 16,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Ar",
+          "A": 36,
+          "Z": 18,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 6.641,
+      "q_kJ_per_mol": 640800000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "si3",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Argon-36 captures helium-4",
+      "lhs": [
+        {
+          "s": "Ar",
+          "A": 36,
+          "Z": 18,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Ca",
+          "A": 40,
+          "Z": 20,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.04,
+      "q_kJ_per_mol": 679200000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      }
+    },
+    {
+      "id": "si4",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Calcium-40 captures helium-4",
+      "lhs": [
+        {
+          "s": "Ca",
+          "A": 40,
+          "Z": 20,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Ti",
+          "A": 44,
+          "Z": 22,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 5.127,
+      "q_kJ_per_mol": 494700000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "si5",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Titanium-44 captures helium-4",
+      "lhs": [
+        {
+          "s": "Ti",
+          "A": 44,
+          "Z": 22,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Cr",
+          "A": 48,
+          "Z": 24,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.698,
+      "q_kJ_per_mol": 742700000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "si6",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Chromium-48 captures helium-4",
+      "lhs": [
+        {
+          "s": "Cr",
+          "A": 48,
+          "Z": 24,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Fe",
+          "A": 52,
+          "Z": 26,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 7.935,
+      "q_kJ_per_mol": 765600000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      }
+    },
+    {
+      "id": "si7",
+      "stage": "silicon",
+      "kind": "fusion",
+      "label": "Iron-52 captures helium-4",
+      "lhs": [
+        {
+          "s": "Fe",
+          "A": 52,
+          "Z": 26,
+          "n": 1
+        },
+        {
+          "s": "He",
+          "A": 4,
+          "Z": 2,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Ni",
+          "A": 56,
+          "Z": 28,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 8.0,
+      "q_kJ_per_mol": 771900000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    },
+    {
+      "id": "ec1",
+      "stage": "collapse",
+      "kind": "electron-capture",
+      "label": "Electrons are forced into protons, making neutrons",
+      "lhs": [
+        {
+          "s": "H",
+          "A": 1,
+          "Z": 1,
+          "n": 1
+        },
+        {
+          "p": "electron",
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "n",
+          "A": 1,
+          "Z": 0,
+          "n": 1
+        },
+        {
+          "p": "neutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": -0.782,
+      "q_kJ_per_mol": -75490000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      },
+      "note": "Endothermic for free protons; in the collapsing core the electrons have the energy to do it."
+    },
+    {
+      "id": "d1",
+      "stage": "supernova",
+      "kind": "decay",
+      "label": "Nickel-56 decays to cobalt-56 by electron capture",
+      "lhs": [
+        {
+          "s": "Ni",
+          "A": 56,
+          "Z": 28,
+          "n": 1
+        },
+        {
+          "p": "electron",
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Co",
+          "A": 56,
+          "Z": 27,
+          "n": 1
+        },
+        {
+          "p": "neutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": 2.133,
+      "q_kJ_per_mol": 205800000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "Z"
+      },
+      "note": "Electron capture is the main channel. The atomic-number bookkeeping is the same as for positron emission. Reviewer to decide which form the tool shows."
+    },
+    {
+      "id": "d2",
+      "stage": "supernova",
+      "kind": "decay",
+      "label": "Cobalt-56 decays to iron-56",
+      "lhs": [
+        {
+          "s": "Co",
+          "A": 56,
+          "Z": 27,
+          "n": 1
+        },
+        {
+          "p": "electron",
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Fe",
+          "A": 56,
+          "Z": 26,
+          "n": 1
+        },
+        {
+          "p": "neutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": 4.567,
+      "q_kJ_per_mol": 440600000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      },
+      "note": "Mostly electron capture, with a positron-emission branch."
+    },
+    {
+      "id": "n1",
+      "stage": "beyond-iron",
+      "kind": "neutron-capture",
+      "label": "Iron-58 captures a neutron",
+      "lhs": [
+        {
+          "s": "Fe",
+          "A": 58,
+          "Z": 26,
+          "n": 1
+        },
+        {
+          "s": "n",
+          "A": 1,
+          "Z": 0,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Fe",
+          "A": 59,
+          "Z": 26,
+          "n": 1
+        },
+        {
+          "p": "gamma",
+          "n": 1
+        }
+      ],
+      "q_MeV": 6.581,
+      "q_kJ_per_mol": 635000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "A"
+      }
+    },
+    {
+      "id": "n2",
+      "stage": "beyond-iron",
+      "kind": "decay",
+      "label": "Iron-59 decays by beta emission to cobalt-59",
+      "lhs": [
+        {
+          "s": "Fe",
+          "A": 59,
+          "Z": 26,
+          "n": 1
+        }
+      ],
+      "rhs": [
+        {
+          "s": "Co",
+          "A": 59,
+          "Z": 27,
+          "n": 1
+        },
+        {
+          "p": "electron",
+          "n": 1
+        },
+        {
+          "p": "antineutrino",
+          "n": 1
+        }
+      ],
+      "q_MeV": 1.565,
+      "q_kJ_per_mol": 151000000.0,
+      "q_status": "calculated",
+      "q_note": "Atomic-mass difference times 931.494 MeV/u. Includes the energy from positron annihilation; neutrino losses are not subtracted.",
+      "blank": {
+        "side": "rhs",
+        "index": 0,
+        "hide": "symbol"
+      }
+    }
+  ]
+}

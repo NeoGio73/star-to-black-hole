@@ -1,0 +1,450 @@
+{
+  "_about": {
+    "what": "The three stars of the first build. Every duration and temperature carries its own source and status."
+  },
+  "stars": [
+    {
+      "id": "m1",
+      "label": "1 solar mass",
+      "mass_solar": 1.0,
+      "like": "a star like the Sun",
+      "origin_category": "lowmass",
+      "stages": [
+        {
+          "id": "hydrogen",
+          "fuel": "H",
+          "products": [
+            "He"
+          ],
+          "reactions": [
+            "pp1",
+            "pp2",
+            "pp3",
+            "ppnet"
+          ],
+          "core_temperature": {
+            "value": 15000000.0,
+            "unit": "K",
+            "source": "textbook figure for a star like the Sun, unchecked",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 10000000000.0,
+            "unit": "years",
+            "source": "textbook figure for a star like the Sun, unchecked",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "helium",
+          "fuel": "He",
+          "products": [
+            "C",
+            "O"
+          ],
+          "reactions": [
+            "he1",
+            "he2",
+            "henet",
+            "he3"
+          ],
+          "core_temperature": {
+            "value": 100000000.0,
+            "unit": "K",
+            "source": "textbook figure for a star like the Sun, unchecked",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 100000000.0,
+            "unit": "years",
+            "source": "textbook figure for a star like the Sun, unchecked",
+            "status": "to-verify"
+          },
+          "note": "The star never gets hot enough to burn carbon."
+        }
+      ],
+      "ending": {
+        "event": "planetary nebula",
+        "remnant": "white dwarf",
+        "remnant_mass": {
+          "value": 0.6,
+          "unit": "solar masses",
+          "source": "typical textbook figure, unchecked",
+          "status": "to-verify"
+        },
+        "status": "sourced",
+        "source": "NASA, The Lives, Times, and Deaths of Stars (stars of 8 solar masses or less leave a white dwarf)"
+      }
+    },
+    {
+      "id": "m15",
+      "label": "15 solar masses",
+      "mass_solar": 15.0,
+      "like": "a blue giant",
+      "origin_category": "massive",
+      "stages": [
+        {
+          "id": "hydrogen",
+          "fuel": "H",
+          "products": [
+            "He"
+          ],
+          "reactions": [
+            "cno1",
+            "cno2",
+            "cno3",
+            "cno4",
+            "cno5",
+            "cno6",
+            "cnonet"
+          ],
+          "core_temperature": {
+            "value": 35000000.0,
+            "unit": "K",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 11000000.0,
+            "unit": "years",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "helium",
+          "fuel": "He",
+          "products": [
+            "C",
+            "O"
+          ],
+          "reactions": [
+            "he1",
+            "he2",
+            "henet",
+            "he3"
+          ],
+          "core_temperature": {
+            "value": 180000000.0,
+            "unit": "K",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 2000000.0,
+            "unit": "years",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "carbon",
+          "fuel": "C",
+          "products": [
+            "Ne",
+            "Na",
+            "Mg"
+          ],
+          "reactions": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "core_temperature": {
+            "value": 830000000.0,
+            "unit": "K",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 2000.0,
+            "unit": "years",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "neon",
+          "fuel": "Ne",
+          "products": [
+            "O",
+            "Mg"
+          ],
+          "reactions": [
+            "ne1",
+            "ne2"
+          ],
+          "core_temperature": {
+            "value": 1600000000.0,
+            "unit": "K",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 0.7,
+            "unit": "years",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "oxygen",
+          "fuel": "O",
+          "products": [
+            "Si",
+            "P",
+            "S"
+          ],
+          "reactions": [
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "core_temperature": {
+            "value": 1900000000.0,
+            "unit": "K",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 2.6,
+            "unit": "years",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          }
+        },
+        {
+          "id": "silicon",
+          "fuel": "Si",
+          "products": [
+            "S",
+            "Ar",
+            "Ca",
+            "Ti",
+            "Cr",
+            "Fe",
+            "Ni"
+          ],
+          "reactions": [
+            "si1",
+            "si2",
+            "si3",
+            "si4",
+            "si5",
+            "si6",
+            "si7"
+          ],
+          "core_temperature": {
+            "value": 3300000000.0,
+            "unit": "K",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          },
+          "duration": {
+            "value": 18.0,
+            "unit": "days",
+            "source": "Woosley, Heger and Weaver, Rev. Mod. Phys. 74, 1015 (2002), Table 1 - remembered values, to be checked against the paper",
+            "status": "to-verify"
+          }
+        }
+      ],
+      "ending": {
+        "event": "core-collapse supernova",
+        "remnant": "neutron star",
+        "remnant_mass": {
+          "value": 1.4,
+          "unit": "solar masses",
+          "source": "typical textbook figure, unchecked",
+          "status": "to-verify"
+        },
+        "status": "to-verify",
+        "source": "Standard textbook outcome for this mass; reviewer to confirm"
+      }
+    },
+    {
+      "id": "m25",
+      "label": "25 solar masses",
+      "mass_solar": 25.0,
+      "like": "a blue supergiant",
+      "origin_category": "massive",
+      "stages": [
+        {
+          "id": "hydrogen",
+          "fuel": "H",
+          "products": [
+            "He"
+          ],
+          "reactions": [
+            "cno1",
+            "cno2",
+            "cno3",
+            "cno4",
+            "cno5",
+            "cno6",
+            "cnonet"
+          ],
+          "core_temperature": {
+            "value": 58000000.0,
+            "unit": "K",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (5 keV)",
+            "status": "sourced"
+          },
+          "duration": {
+            "value": 7000000.0,
+            "unit": "years",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
+            "status": "sourced"
+          }
+        },
+        {
+          "id": "helium",
+          "fuel": "He",
+          "products": [
+            "C",
+            "O"
+          ],
+          "reactions": [
+            "he1",
+            "he2",
+            "henet",
+            "he3"
+          ],
+          "core_temperature": {
+            "value": 230000000.0,
+            "unit": "K",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (20 keV)",
+            "status": "sourced"
+          },
+          "duration": {
+            "value": 500000.0,
+            "unit": "years",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
+            "status": "sourced"
+          }
+        },
+        {
+          "id": "carbon",
+          "fuel": "C",
+          "products": [
+            "Ne",
+            "Na",
+            "Mg"
+          ],
+          "reactions": [
+            "c1",
+            "c2",
+            "c3"
+          ],
+          "core_temperature": {
+            "value": 930000000.0,
+            "unit": "K",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (80 keV)",
+            "status": "sourced"
+          },
+          "duration": {
+            "value": 600.0,
+            "unit": "years",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
+            "status": "sourced"
+          }
+        },
+        {
+          "id": "neon",
+          "fuel": "Ne",
+          "products": [
+            "O",
+            "Mg"
+          ],
+          "reactions": [
+            "ne1",
+            "ne2"
+          ],
+          "core_temperature": {
+            "value": 1700000000.0,
+            "unit": "K",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (150 keV)",
+            "status": "sourced"
+          },
+          "duration": {
+            "value": 1.0,
+            "unit": "years",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
+            "status": "sourced"
+          }
+        },
+        {
+          "id": "oxygen",
+          "fuel": "O",
+          "products": [
+            "Si",
+            "P",
+            "S"
+          ],
+          "reactions": [
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "core_temperature": {
+            "value": 2300000000.0,
+            "unit": "K",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (200 keV)",
+            "status": "sourced"
+          },
+          "duration": {
+            "value": 6.0,
+            "unit": "months",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
+            "status": "sourced"
+          }
+        },
+        {
+          "id": "silicon",
+          "fuel": "Si",
+          "products": [
+            "S",
+            "Ar",
+            "Ca",
+            "Ti",
+            "Cr",
+            "Fe",
+            "Ni"
+          ],
+          "reactions": [
+            "si1",
+            "si2",
+            "si3",
+            "si4",
+            "si5",
+            "si6",
+            "si7"
+          ],
+          "core_temperature": {
+            "value": 4100000000.0,
+            "unit": "K",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html) (350 keV)",
+            "status": "sourced"
+          },
+          "duration": {
+            "value": 1.0,
+            "unit": "days",
+            "source": "LBNL Nuclear Science Wall Chart, ch. 10, Table 10-1 (www2.lbl.gov/abc/wallchart/chapters/10/2.html)",
+            "status": "sourced"
+          }
+        }
+      ],
+      "ending": {
+        "event": "core-collapse supernova",
+        "remnant": "black hole",
+        "remnant_mass": {
+          "value": 5.0,
+          "unit": "solar masses",
+          "source": "placeholder; the reviewer sets this",
+          "status": "draft"
+        },
+        "status": "draft",
+        "source": "Whether a star of 25 solar masses leaves a black hole depends on the model. Reviewer to rule, or to pick a different starting mass for the black hole case."
+      }
+    }
+  ]
+}

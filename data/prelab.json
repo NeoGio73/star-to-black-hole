@@ -1,0 +1,419 @@
+{
+  "_about": {
+    "status": "draft",
+    "source": "Written for the first build. The owner reviews the chemistry; the physics reviewer sees it on the print page.",
+    "what": "Sections and self-check questions of the pre-lab page. 'points' are the ideas each section must teach; the builder writes the prose from them at the reading level of an introductory chemistry textbook. Tokens in braces are filled from constants.json at build time, value and unit together."
+  },
+  "sections": [
+    {
+      "id": "star",
+      "title": "What a star is",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "A star is a ball of hot gas, mostly hydrogen, held together by its own gravity.",
+        "Gravity pulls inward; the pressure of the hot gas pushes outward. While the two balance, the star is stable.",
+        "The heat comes from fusion in the core. When a fuel runs out, the core shrinks and heats until the next fuel can fuse.",
+        "A star's starting mass decides how hot its core gets, how fast it burns, and how it ends."
+      ]
+    },
+    {
+      "id": "nuclide",
+      "title": "Reading a nucleus",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "The atomic number is the number of protons and names the element.",
+        "The mass number is protons plus neutrons.",
+        "Isotopes of an element have the same atomic number and different mass numbers.",
+        "Nuclear notation: mass number at the top left of the symbol, atomic number at the bottom left."
+      ],
+      "explorer": {
+        "id": "build",
+        "title": "Build a nucleus",
+        "what": "Add or remove protons and neutrons; the page names the nucleus and writes its symbol."
+      }
+    },
+    {
+      "id": "fusion",
+      "title": "Fusion: making bigger nuclei",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "In fusion, small nuclei join to make a larger one.",
+        "Protons and neutrons are counted before and after: none appear from nowhere, none vanish.",
+        "Hydrogen fuses to helium; helium fuses to carbon and oxygen; heavier stars go further.",
+        "Each new fuel needs a hotter core than the one before, and lasts a shorter time."
+      ],
+      "explorer": {
+        "id": "fuse",
+        "title": "Fuse it",
+        "what": "Pick two nuclei from a short list; the page shows the product and the count of protons and neutrons on each side."
+      }
+    },
+    {
+      "id": "equations",
+      "title": "Writing nuclear equations",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "A nuclear equation balances when the mass numbers add up to the same total on both sides, and so do the atomic numbers.",
+        "Particles that appear in a star's equations: the positron, the beta particle, the gamma ray, the neutron and the proton, each with its mass number and charge.",
+        "In positron emission a proton becomes a neutron: the atomic number drops by one and the mass number stays the same.",
+        "A missing term is found by subtraction, first the mass number, then the atomic number, then the symbol from the periodic table."
+      ],
+      "explorer": {
+        "id": "balance",
+        "title": "Find the missing nucleus",
+        "what": "An equation with one blank; the page shows the two sums as the student fills it in."
+      }
+    },
+    {
+      "id": "halflife",
+      "title": "Half-life",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "A half-life is the time for half of a radioactive sample to decay.",
+        "After two half-lives a quarter is left; after three, an eighth.",
+        "A supernova keeps glowing for months because nickel-56 made in the explosion decays, with a half-life of {ni56_half_life}, to cobalt-56, which decays with a half-life of {co56_half_life} to stable iron-56."
+      ],
+      "explorer": {
+        "id": "clock",
+        "title": "Decay clock",
+        "what": "A sample of nickel-56 decays as a slider moves through time; the fraction left is shown as a number and a bar."
+      }
+    },
+    {
+      "id": "iron",
+      "title": "Fission, fusion and the iron limit",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "Light nuclei release energy when they fuse. Very heavy nuclei release energy when they split.",
+        "The iron group sits in between: fusing those nuclei absorbs energy instead of releasing it.",
+        "When a massive star's core has turned to iron-group nuclei it has no fuel left, and it collapses."
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "Where the energy comes from",
+      "modes": [
+        "genchem"
+      ],
+      "points": [
+        "The products of fusion have slightly less mass than the nuclei that went in; the missing mass leaves as energy.",
+        "Making helium from hydrogen releases {hydrogen_fusion_per_mol_he}.",
+        "Per gram of hydrogen, fusion releases {hydrogen_fusion_per_g_h}; burning hydrogen releases {h2_combustion_per_g}.",
+        "A few steps in a star absorb energy; they are driven by the heat of the core."
+      ],
+      "explorer": {
+        "id": "compare",
+        "title": "Fusion against burning",
+        "what": "Enter a mass of hydrogen in grams; the page works out the energy from fusion and from combustion, every step shown with units."
+      }
+    },
+    {
+      "id": "light",
+      "title": "Reading starlight",
+      "modes": [
+        "genchem"
+      ],
+      "points": [
+        "A hotter surface glows bluer and a cooler one redder.",
+        "Each element in a star's outer layers absorbs light at its own wavelengths, leaving dark lines in the spectrum.",
+        "Matching the lines to elements is how the composition of a star is known."
+      ],
+      "explorer": {
+        "id": "lines",
+        "title": "Whose line is it?",
+        "what": "A spectrum with dark lines; the student matches each line to an element using the wavelengths in the data."
+      }
+    },
+    {
+      "id": "origin",
+      "title": "Where the elements come from",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "Hydrogen and most helium date from the first minutes of the universe.",
+        "Stars make the elements up to the iron group by fusion and release them when they die.",
+        "Elements heavier than the iron group are built by neutron capture, in dying stars and in collisions of neutron stars.",
+        "The periodic table in the tool is colored by these sources. That coloring is draft data in this build."
+      ]
+    },
+    {
+      "id": "ending",
+      "title": "How a star ends",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "points": [
+        "A star of up to about {low_high_mass_boundary} sheds its outer layers and leaves a white dwarf, about the size of Earth.",
+        "A heavier star's core collapses and the star explodes as a supernova, leaving a neutron star or a black hole.",
+        "A black hole is a region whose gravity is so strong that light cannot leave it. Its size is set by its mass: about {horizon_radius_per_solar_mass}."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "A carbon-12 nucleus has how many protons and how many neutrons?",
+      "options": [
+        "6 protons and 6 neutrons",
+        "12 protons and no neutrons",
+        "6 protons and 12 neutrons",
+        "12 protons and 6 neutrons"
+      ],
+      "correct": 0,
+      "why": "Carbon's atomic number is 6, so it has 6 protons. The mass number 12 is protons plus neutrons, so 12 − 6 = 6 neutrons."
+    },
+    {
+      "id": "q2",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Three helium-4 nuclei fuse into one nucleus. Which nucleus is it?",
+      "options": [
+        "Carbon-12",
+        "Oxygen-16",
+        "Beryllium-8",
+        "Neon-20"
+      ],
+      "correct": 0,
+      "why": "Three nuclei with 2 protons each give 6 protons, which is carbon. Three mass numbers of 4 add up to 12."
+    },
+    {
+      "id": "q3",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "What holds a star up against its own gravity while it burns hydrogen?",
+      "options": [
+        "The pressure of its hot gas, heated by fusion in the core",
+        "The speed of its spin",
+        "Chemical burning of hydrogen with oxygen",
+        "The pull of nearby stars"
+      ],
+      "correct": 0,
+      "why": "Fusion heats the core, and the pressure of the hot gas balances gravity."
+    },
+    {
+      "id": "q4",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Which star lives longer?",
+      "options": [
+        "A star of 1 solar mass",
+        "A star of 25 solar masses",
+        "They live equally long"
+      ],
+      "correct": 0,
+      "why": "A heavier star has a hotter core and burns through its fuel far faster, even though it starts with more."
+    },
+    {
+      "id": "q5",
+      "modes": [
+        "elements",
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Which of these elements is not made by fusion inside a star and needs a different source?",
+      "options": [
+        "Gold",
+        "Carbon",
+        "Oxygen",
+        "Helium"
+      ],
+      "correct": 0,
+      "why": "Fusion stops paying at the iron group. Heavier elements such as gold are built by neutron capture."
+    },
+    {
+      "id": "q6",
+      "modes": [
+        "elements"
+      ],
+      "text": "What does an element's atomic number tell you?",
+      "options": [
+        "The number of protons in its nucleus",
+        "The number of neutrons in its nucleus",
+        "Protons plus neutrons",
+        "The mass of one atom in grams"
+      ],
+      "correct": 0,
+      "why": "The atomic number is the number of protons, and it is what makes an atom that element."
+    },
+    {
+      "id": "q7",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Nitrogen-14 (atomic number 7) captures a proton and gives off a gamma ray. What nucleus is made?",
+      "options": [
+        "Oxygen-15",
+        "Nitrogen-15",
+        "Oxygen-14",
+        "Oxygen-16"
+      ],
+      "correct": 0,
+      "why": "Mass numbers: 14 + 1 = 15. Atomic numbers: 7 + 1 = 8, which is oxygen."
+    },
+    {
+      "id": "q8",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Nitrogen-13 (atomic number 7) decays to carbon-13 (atomic number 6). What particle is given off?",
+      "options": [
+        "A positron",
+        "A beta particle",
+        "An alpha particle",
+        "A neutron"
+      ],
+      "correct": 0,
+      "why": "The mass number stays at 13 and the atomic number drops by one, so the particle has mass number 0 and charge 1+: a positron."
+    },
+    {
+      "id": "q9",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Nickel-56 has a half-life of {ni56_half_life}. What fraction of a sample is left after two half-lives?",
+      "options": [
+        "One quarter",
+        "One half",
+        "One eighth",
+        "None"
+      ],
+      "correct": 0,
+      "why": "Half is left after one half-life, and half of that, one quarter, after two."
+    },
+    {
+      "id": "q10",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Fusion and fission both release energy. Which statement is right?",
+      "options": [
+        "Light nuclei release energy by fusing, and very heavy nuclei by splitting",
+        "All nuclei release energy by fusing",
+        "All nuclei release energy by splitting",
+        "Only uranium can release nuclear energy"
+      ],
+      "correct": 0,
+      "why": "Nuclei in the iron group are the most stable. Lighter nuclei move toward them by fusing and much heavier ones by splitting."
+    },
+    {
+      "id": "q11",
+      "modes": [
+        "nuclear",
+        "genchem"
+      ],
+      "text": "Why does a massive star's core collapse after silicon burning?",
+      "options": [
+        "Fusing iron-group nuclei absorbs energy, so nothing is left to heat the core",
+        "The star has run out of protons",
+        "The core has become too cold to hold any gas",
+        "The outer layers have burned away"
+      ],
+      "correct": 0,
+      "why": "With no energy-releasing fuel left, the pressure that held the core up falls and gravity wins."
+    },
+    {
+      "id": "q12",
+      "modes": [
+        "genchem"
+      ],
+      "text": "Gram for gram, about how much more energy does fusing hydrogen release than burning it?",
+      "options": [
+        "Millions of times more",
+        "About ten times more",
+        "About a thousand times more",
+        "The same"
+      ],
+      "correct": 0,
+      "why": "Fusion releases {hydrogen_fusion_per_g_h} and burning releases {h2_combustion_per_g}, a ratio of {fusion_to_combustion_ratio}."
+    },
+    {
+      "id": "q13",
+      "modes": [
+        "genchem"
+      ],
+      "text": "A star's spectrum has a close pair of dark lines at 589.0 nm and 589.6 nm. Which element is in its outer layers?",
+      "options": [
+        "Sodium",
+        "Hydrogen",
+        "Calcium",
+        "Magnesium"
+      ],
+      "correct": 0,
+      "why": "Those two wavelengths are the pair of lines that sodium absorbs."
+    },
+    {
+      "id": "q14",
+      "modes": [
+        "genchem"
+      ],
+      "text": "Two stars are the same size. One has a hotter surface. How does it look?",
+      "options": [
+        "Bluer",
+        "Redder",
+        "The same color, only dimmer",
+        "Darker"
+      ],
+      "correct": 0,
+      "why": "A hotter surface gives off more of its light at shorter wavelengths, toward the blue."
+    },
+    {
+      "id": "q15",
+      "modes": [
+        "genchem"
+      ],
+      "text": "What keeps a white dwarf from collapsing further?",
+      "options": [
+        "Electrons cannot all crowd into the lowest energy states",
+        "Fusion of carbon in its core",
+        "The heat of its gas alone",
+        "Its rapid spin"
+      ],
+      "correct": 0,
+      "why": "This is the Pauli exclusion principle at work. It holds only up to {chandrasekhar_limit}."
+    }
+  ]
+}
