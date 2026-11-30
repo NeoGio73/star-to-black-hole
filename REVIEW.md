@@ -160,6 +160,7 @@ Left for the owner or the reviewer, because they are simplifications rather than
 - With `prefers-reduced-motion`, the zooms between scales and the star's change of size happen at once instead of sweeping; the supernova gets a dim fade instead of a flash.
 - If the graphics check cannot collect 90 frames within its time limit, it judges the device on the frames it did get (at least 15), so a weak device lands on Low instead of staying on Medium.
 - Every font the page can use is preloaded, so nothing is requested after the page has loaded.
+- Use without a connection: `sw.js` keeps the site's own files once a page has been opened online. Online it always fetches the newest files first and uses its copy only when the network is off or takes longer than four seconds, so a corrected value reaches students on their next load. The About box says so under “Without a connection”.
 - The origin colors are lighter than a first draft so the dark symbols in colored cells keep at least 4.5:1 contrast, even on a pattern stripe.
 - The cutaway's layer names sit in a column beside the star with leader lines to each layer.
 - On High and Medium the view goes through three.js post-processing (render, light bending, bloom, tone mapping); Low renders directly and skips bloom.

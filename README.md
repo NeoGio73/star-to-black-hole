@@ -47,7 +47,7 @@ Below 900 px wide the panel moves under the 3D view and the page scrolls, so the
 
 ### What students need
 
-A phone, tablet, Chromebook or computer with a current browser. The first load is about 1 MB (about 370 kB as the server sends it, compressed). The start screen measures the device and picks a graphics setting (High, Medium or Low); students can change it. Progress (which stars are finished in each mode) and settings stay in the browser. Nothing about the student is recorded or sent.
+A phone, tablet, Chromebook or computer with a current browser. The first load is about 1 MB (about 370 kB as the server sends it, compressed). The start screen measures the device and picks a graphics setting (High, Medium or Low); students can change it. Progress (which stars are finished in each mode) and settings stay in the browser. Nothing about the student is recorded or sent. Once a page has been opened online, the tool, the pre-lab and the print page also open without a connection in that browser (`sw.js`, written by the build, keeps the site's files; online, the newest files are always used, so a corrected value reaches students at once).
 
 ### Extra credit
 
@@ -89,6 +89,7 @@ python3 -m http.server     # or any static server, then open http://localhost:80
 | `tools/build-app.mjs`, `src/formulas.js` | Builds `app.js`; turns the formulas into HTML with KaTeX at build time |
 | `tools/build-prelab.mjs`, `prelab/template.html` | The pre-lab page |
 | `tools/build-print.mjs` | The print page |
+| `tools/build-sw.mjs` | Writes `sw.js`, which keeps the site's files for use without a connection |
 | `tools/check.py` | Checks the science data and the rules of the build (Python standard library only) |
 
 ### Tests
@@ -102,9 +103,10 @@ With a static server on port 8123 (`python3 -m http.server 8123`) and Playwright
 - `node test/paths.mjs` covers the pause turned off, switching stars, resizing, a hidden tab, sound, review marks and the view controls.
 - `node test/a11y.mjs` runs an axe-core accessibility audit (WCAG 2.2 A and AA) over 130 views; it needs `npm install --no-save axe-core`.
 - `node test/perf.mjs` checks the device check (`?perf=1`).
+- `node test/offline.mjs` opens the tool, the pre-lab and the print page with the network off after one visit online.
 - `node test/tiercost.mjs` times the same views in each graphics tier, to compare their cost.
 
-GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html` or `print.html` is out of date, so always commit the result of `npm run build`.
+GitHub runs `tools/check.py`, the build and all of these tests except the timing on every push to `main` and every pull request (`.github/workflows/check.yml`). The build check fails if the committed `app.js`, `prelab/index.html`, `print.html` or `sw.js` is out of date, so always commit the result of `npm run build`.
 
 ## Credits and licenses
 

@@ -641,6 +641,12 @@ requestAnimationFrame((t) => { lastT = t; tick(t); });
 if (auto) runBenchmark(true); else setStartEnabled(true);
 refreshTierButtons();
 
+// ---- use without a connection: sw.js keeps the site's files once the page has been opened online ----
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+  const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
+}
+
 // ---- the device check (?perf=1) ----
 const perf = perfOn ? createPerf({
   renderer, title: CONFIG.title, tiers: TIERS,
