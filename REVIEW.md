@@ -199,6 +199,15 @@ Left for the owner or the reviewer, because they are simplifications rather than
 - **Pressure card:** uses the ideal gas law for the core. Late in a massive star's life, and in a white dwarf, the core is partly or wholly degenerate; the Pauli card covers the white dwarf.
 - **The iron-group limit** is kept qualitative in every mode, as the brief asks for the two introductory modes; the `genchem` chart shows the energies.
 
+## 7. Library versions
+
+- **three.js 0.187.0 (r187)**, upgraded from 0.186.1 on 1 December 2026 by the steps in `CLAUDE.md`. 0.187.0 is the latest release on npm.
+  - **Migration Guide, r186 to r187:** none of its changes touch what the tool uses. There is no TSL, PMREM, XR, `setViewport` or `setScissor` in `src/`, and the post-processing add-ons do not call the last two. Every `THREE` name and shader chunk the tool uses is still there, and the three.js license is unchanged.
+  - **Checks:** every star ran through every beat at High, Medium and Low (270 views), on 0.186.1 and on 0.187.0. Neither version printed any three.js warning.
+  - **Pictures:** the supernova and black-hole screenshots at each tier match the 0.186.1 ones, apart from the animated particles.
+  - **Tests:** `python3 tools/check.py` and all 13 browser test suites in `test/` pass on 0.187.0 (the timing tests aside).
+  - **What changed:** only `app.js` and `sw.js` were rebuilt. No science value or text changed.
+
 ## Decisions made during the build
 
 - Science text lives in `data/text.json`, so nothing scientific is typed into `src/`; the pre-lab readings live in `data/prelab.json` beside the points they teach.
