@@ -12,7 +12,7 @@ Read this at the start of every session, before changing any code.
 
 Your training data may be older than the three.js this repository uses, and three.js renames and removes APIs often. Do not write three.js code from memory alone.
 
-1. **Find the pinned version.** It is in `package.json` (`"three": "0.186.1"`, which is r186, as of 30 November 2026). Code must work with that version, not with whatever version you remember.
+1. **Find the pinned version.** It is in `package.json` (`"three": "0.187.0"`, which is r187, as of 1 December 2026). Code must work with that version, not with whatever version you remember.
 2. **Find the latest release.** Check https://github.com/mrdoob/three.js/releases. If it is newer than the pinned version, tell the owner, but do not upgrade unless asked (see below).
 3. **Read the current docs.** https://threejs.org/docs/llms.txt is the official guide written for AI models; https://threejs.org/docs/llms-full.txt has the full API. For anything that changed between versions, read the matching entries in https://github.com/mrdoob/three.js/wiki/Migration-Guide.
 4. **When unsure, read the installed source.** `node_modules/three/src/` and `node_modules/three/examples/jsm/` are the version that actually ships. Check a class, method or shader chunk there before using it.
@@ -43,4 +43,4 @@ Do it as its own commit, never as a side effect of another change:
 4. Run every star through every beat at each graphics tier and check the console for three.js warnings. Compare screenshots of the supernova and the black-hole ending before and after.
 5. Commit `package.json`, `package-lock.json` and every built file that changed (`app.js`, `sw.js`, and any of `prelab/index.html`, `print.html`, `worksheet/`), and note the upgrade in `REVIEW.md`.
 
-Last checked: 30 November 2026. On r186.1, every star ran through every beat on the high and low tiers with no three.js warnings. A test copy upgraded to r187 ran the same way, with no warnings and the same pictures, so upgrading to r187 is expected to be safe.
+Last checked: 1 December 2026, after the upgrade from r186.1 to r187 (0.187.0, the latest release). On r187, every star ran through every beat on the high, medium and low tiers with no three.js warnings, and the supernova and black-hole pictures matched r186.1 (`REVIEW.md`, section 7).
