@@ -376,12 +376,8 @@ export function createScene(renderer) {
   };
   const glows = [makeGlow(5.5), makeGlow(2.2)];
 
-  // the whole star beside the cut-open one, and the Sun at the same scale for size. They share the star's
-  // surface shader; main.js decides where they go (state.layout), along the camera's right.
-  const twinMat = new THREE.ShaderMaterial({ uniforms: { ...starUniforms, uCut: { value: 0 } }, vertexShader: STAR_VERT, fragmentShader: STAR_FRAG, defines: { OCTAVES: 3 } });
-  const twin = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), twinMat);   // drawn smaller than the main star, so fewer triangles
-  twin.visible = false; scene.add(twin);
-  const twinGlow = makeGlow(5.5);
+  // the Sun at the same scale for size. It uses the star's surface shader; main.js decides where it goes
+  // (state.layout), along the camera's right.
   const sunUniforms = { uColor: { value: new THREE.Color(1, 1, 1) }, uTime: starUniforms.uTime, uCut: { value: 0 }, uBright: { value: 1.1 }, uSpots: { value: 0.5 }, uCells: { value: 12 }, uConv: { value: 1 } };
   const sunMat = new THREE.ShaderMaterial({ uniforms: sunUniforms, vertexShader: STAR_VERT, fragmentShader: STAR_FRAG, defines: { OCTAVES: 2 } });
   const sun = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), sunMat);
@@ -483,7 +479,6 @@ export function createScene(renderer) {
     if (T.spots) starMat.defines.SPOTS = 1;
     if (T.cells) starMat.defines.CELLS = 1;
     starMat.needsUpdate = true;
-    twinMat.defines = { ...starMat.defines }; twinMat.needsUpdate = true;
     sunMat.defines = { OCTAVES: Math.min(2, T.surface) }; if (T.spots) sunMat.defines.SPOTS = 1; sunMat.needsUpdate = true;
     for (const s of [nebula, snShell]) if (s) { scene.remove(s); s.geometry.dispose(); s.material.dispose(); }
     nebula = makeShell(T.particles, 'nebula'); scene.add(nebula);
@@ -544,20 +539,7 @@ export function createScene(renderer) {
       u.uTime.value = time; u.uRays.value = T.rays ? 0.55 : 0;
     });
 
-    // the whole star, and the Sun for size
-    twin.visible = !!(lay && lay.twin !== null) && starGroup.visible;
-    // on Low the extra glows are left out: each is a large see-through square, costly on a weak device
-    twinGlow.visible = twin.visible && T.glow > 1;
-    if (twin.visible) {
-      twin.position.copy(rightV).multiplyScalar(lay.twin);
-      twin.scale.setScalar(Math.max(R, 1e-4));
-      twin.quaternion.copy(starGroup.quaternion);
-      glowBehind(twinGlow, twin.position, R, 2.7);
-      const u = twinGlow.material.uniforms;   // (drawn only when visible)
-      u.uColor.value.setRGB(rgb[0], rgb[1], rgb[2]);
-      u.uStrength.value = g * (T.bloom ? 0.45 : 0.8) * state.bright;
-      u.uTime.value = time; u.uRays.value = T.rays ? 0.55 : 0;
-    }
+    // the Sun for size; on Low its glow is left out: a large see-through square, costly on a weak device
     const sr = lay && lay.sun !== null ? lay.sunR : 0;
     sun.visible = !!(lay && lay.sun !== null && lay.sunDraw) && starGroup.visible;
     sunGlow.visible = sun.visible && T.glow > 1;
@@ -643,9 +625,8 @@ export function createScene(renderer) {
     const ang = THREE.MathUtils.degToRad(62 - i * 19);
     return out.set(r * Math.cos(ang), r * Math.sin(ang), 0).add(starGroup.position);
   }
-  /** Centres of the star, the whole star beside it and the Sun (world coordinates). */
+  /** Centres of the star and of the Sun beside it (world coordinates). */
   const starCenter = (out = new THREE.Vector3()) => out.copy(starGroup.position);
-  const twinCenter = (out = new THREE.Vector3()) => out.copy(twin.position);
   const sunCenter = (out = new THREE.Vector3()) => out.copy(rightV).multiplyScalar(curLay && curLay.sun !== null ? curLay.sun : 0);
 
   function render() {
@@ -685,5 +666,5 @@ export function createScene(renderer) {
     renderer.render(lensScene, lensCam);
   }
 
-  return { scene, camera, setTier, update, render, resize, pixelsPerUnit, project, layerAnchor, starCenter, twinCenter, sunCenter, get tier() { return T; } };
+  return { scene, camera, setTier, update, render, resize, pixelsPerUnit, project, layerAnchor, starCenter, sunCenter, get tier() { return T; } };
 }

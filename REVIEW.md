@@ -182,7 +182,7 @@ All additions carry a `source` and a status of `to-verify` or `draft`. No source
 
 - **HR diagram tab** (all modes): each star's brightness is worked out from its radius and surface temperature in the data, L = R² T⁴ in units of the Sun's, so the diagram has no values of its own; it is as good as those radii and temperatures. For the 1 solar mass star's helium stage this gives 48 times the Sun (OpenStax Table 22.4 gives 50); for the 60 solar mass star it gives back Limongi and Chieffi's luminosities. The "main sequence" band joins the five stars' hydrogen-burning points; the dashed lines join points of equal radius. The stars' remnants are not drawn.
 
-The Sun beside each star and the whole star beside the cut-open one are drawn at the true scale of the data (the scale bar follows when both stars are made smaller to fit); only their placement is chosen. When the Sun would be under 3 pixels across, a ring marks where it would be and the label says it would be smaller than a dot. When the star is less than twice the Sun's radius, the Sun is not drawn. These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
+The Sun beside each star is drawn at the true scale of the data (the scale bar follows when the star is made smaller to fit); only its placement is chosen. When the Sun would be under 3 pixels across, a ring marks where it would be and the label says it would be smaller than a dot. When the star is less than twice the Sun's radius, the Sun is not drawn. These are drawn for effect and are labeled in the tool where they appear: the radii of the layers in the cutaway (“Shell thickness not to scale”), the colors of the layers, the size and shape of the glowing shells at the endings (“Illustration”), the strength of the light bending around the black hole (“Illustration”), the faint band of distant starlight behind the scene, and the display colors of the white dwarf and the neutron star (the data has no temperatures for them).
 
 ## 6. Proofreading notes (second night)
 
@@ -198,6 +198,15 @@ Left for the owner or the reviewer, because they are simplifications rather than
 - **1 solar mass, nebula caption:** "never gets hot enough to burn carbon" comes from the note in `stars.json`; the star does burn helium in a shell late in life, which the tool does not show.
 - **Pressure card:** uses the ideal gas law for the core. Late in a massive star's life, and in a white dwarf, the core is partly or wholly degenerate; the Pauli card covers the white dwarf.
 - **The iron-group limit** is kept qualitative in every mode, as the brief asks for the two introductory modes; the `genchem` chart shows the energies.
+
+## 7. Library versions
+
+- **three.js 0.187.0 (r187)**, upgraded from 0.186.1 on 1 December 2026 by the steps in `CLAUDE.md`. 0.187.0 is the latest release on npm.
+  - **Migration Guide, r186 to r187:** none of its changes touch what the tool uses. There is no TSL, PMREM, XR, `setViewport` or `setScissor` in `src/`, and the post-processing add-ons do not call the last two. Every `THREE` name and shader chunk the tool uses is still there, and the three.js license is unchanged.
+  - **Checks:** every star ran through every beat at High, Medium and Low (270 views), on 0.186.1 and on 0.187.0. Neither version printed any three.js warning.
+  - **Pictures:** the supernova and black-hole screenshots at each tier match the 0.186.1 ones, apart from the animated particles.
+  - **Tests:** `python3 tools/check.py` and all 13 browser test suites in `test/` pass on 0.187.0 (the timing tests aside).
+  - **What changed:** only `app.js` and `sw.js` were rebuilt. No science value or text changed.
 
 ## Decisions made during the build
 
